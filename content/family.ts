@@ -84,10 +84,10 @@ export const familyPage = {
   cta: {
     title: { en: 'Meet Mateo.', hr: 'Upoznajte Matea.' }, // REVIEW
     body: {
-      en: 'Dingač Private is a morning in the vineyard and the cellar with Mateo himself.',
-      hr: 'Dingač Private je jutro u vinogradu i podrumu s Mateom osobno.', // REVIEW
+      en: 'The Vineyard Table: four wines and a private lunch or dinner among the vines, with the story of the family.',
+      hr: 'The Vineyard Table: četiri vina i privatni ručak ili večera među trsovima, uz priču o obitelji.', // REVIEW
     },
-    book: { en: 'Book Dingač Private', hr: 'Rezervirajte Dingač Private' },
+    book: { en: 'Book The Vineyard Table', hr: 'Rezervirajte The Vineyard Table' },
     all: { en: 'All tastings', hr: 'Sve degustacije' },
   },
 };

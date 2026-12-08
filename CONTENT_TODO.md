@@ -31,22 +31,20 @@ Each claim has a `source` field (currently TODO) and `verified: false`. The home
 - 🟡 Altitude range of the slope used by "the descent" (currently 350 m → 0 m)
 
 ## Tastings (content/experiences.ts, content/availability.ts, content/booking.ts)
-Proposal values chosen for the pitch. The owner must confirm them all.
-- 🔴 Prices: The Terroir €45 · The Keeper's Table €95 · Dingač Private €220 (per person)
-- 🔴 Wines per tier: 3 / 3 / 4
-- 🔴 Durations, min/max guests, slot times, capacity per slot
+✅ From the owner's 2025 list: two tastings — The Vineyard Tasting (€70, 90 min, 4 wines + olive oil with snacks)
+and The Vineyard Table (€150, 120 min, 4 wines with a private lunch/dinner). Prices VAT included; wines and pairings as listed.
+The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owner calls both "Wine, vineyard and food pairing").
+- 🔴 Min/max guests, time slots, capacity per slot, season (currently proposal values)
 - 🔴 Cancellation policy (proposal: full payment, full refund up to 48 h before)
-- 🟡 Food for The Keeper's Table (proposal: Pelješac cheese, prosciutto, Ston oysters)
 - 🟡 Children welcome, grape juice, free (proposal)
-- 🟡 Transport partner name, contact and price for the Dubrovnik/Ston transfer
-- 🔴 Real driving time from Dubrovnik and from Ston
-- 🔴 "What to expect" minute-by-minute schedule for each tasting (proposal text)
-- 🔴 Can two tastings run at the same time? (currently yes — separate capacity; `sharedCapacity` in availability.ts)
-- 🟡 Blackout dates (harvest, holidays) and winter slot times
-- 🟡 Lead time (12 h) and how far ahead guests may book (270 days)
+- 🟡 The owner's HR text gives 90 min for the lunch/dinner, the EN text 120 min — site uses 120 min
+- 🟡 Is the lunch/dinner held in the vineyard all year? Where in winter?
+- 🟡 Helicopter transfer from Dubrovnik: partner, price
+- 🟡 Transport partner for the Dubrovnik/Ston transfer; real driving times
 - 🔴 FAQ: accessibility answer (TODO in content/booking.ts)
-- 🟡 FAQ: dietary, cancellation, transport, designated driver — confirm wording
+- 🟡 Blackout dates (harvest, holidays); lead time (12 h); booking horizon (270 days)
 - 🟡 Trade enquiries: who answers, and the promised reply time (one working day)
+- 🟡 Archive Dingač Selection 2018 — sell it in the shop too?
 
 ## Wines & shop (stages 5–6)
 - ✅ Bottle prices from the owner: Dingač €30, Plavac Mali €15, Opolo Rosé €15

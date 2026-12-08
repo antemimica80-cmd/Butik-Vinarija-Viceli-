@@ -9,7 +9,7 @@ const host = new URL(base).hostname;
 await c.addCookies([{ name: 'vicelic_age', value: '1', domain: host, path: '/' }, { name: 'vicelic_consent', value: 'necessary', domain: host, path: '/' }]);
 const p = await c.newPage();
 const t0 = Date.now();
-await p.goto(`${base}/en/experience#book=the-slope`, { waitUntil: 'networkidle' });
+await p.goto(`${base}/en/experience#book=vineyard-tasting`, { waitUntil: 'networkidle' });
 await p.waitForTimeout(600);
 await shot(p, '1-widget');
 // first open day

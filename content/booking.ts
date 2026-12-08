@@ -9,14 +9,15 @@ export const experiencePage = {
   title: { en: 'The Experience', hr: 'Degustacije' }, // REVIEW — used for the page title / SEO
   heroTitle: { en: ['Taste Dingač', 'where it is born.'], hr: ['Kušajte Dingač', 'ondje gdje nastaje.'] }, // REVIEW
   heroLede: {
-    en: 'Three tastings on the Dingač terroir, above the Adriatic. Choose a date, pay securely, and the family will be waiting.',
-    hr: 'Tri degustacije na terroiru Dingača, iznad Jadrana. Odaberite datum, platite sigurno, a obitelj vas čeka.', // REVIEW
+    en: 'The most organic of wine-tasting experiences: two tastings in the Dingač vineyards, above the Adriatic. Choose a date and the family will be waiting.',
+    hr: 'Najorganskije vinsko iskustvo: dvije degustacije u vinogradima Dingača, iznad Jadrana. Odaberite datum, a obitelj vas čeka.', // first clause from the estate brochure 2025; REVIEW
   },
   heroCta: { en: 'Book a tasting', hr: 'Rezerviraj degustaciju' },
-  heroSecondary: { en: 'The three tastings', hr: 'Tri degustacije' }, // REVIEW
+  heroSecondary: { en: 'The two tastings', hr: 'Dvije degustacije' }, // REVIEW
+  archiveWine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' },
   metaWines: { en: 'wines', hr: 'vina' },
   metaGuests: { en: 'guests', hr: 'gostiju' },
-  metaFood: { en: 'local food', hr: 'domaća hrana' }, // REVIEW
+  metaFood: { en: 'food pairing', hr: 'sparivanje s hranom' }, // REVIEW
   metaPrivate: { en: 'private', hr: 'privatno' },
   bookNamed: { en: 'Book {name}', hr: 'Rezerviraj {name}' },
   viewExperience: { en: 'View the experience', hr: 'Pogledajte iskustvo' }, // REVIEW
@@ -58,7 +59,7 @@ export const experiencePage = {
   noFood: { en: 'Wine only', hr: 'Samo vino' },
   expect: { en: 'What to expect', hr: 'Što vas očekuje' }, // REVIEW
   book: { en: 'Book this tasting', hr: 'Rezerviraj ovu degustaciju' }, // REVIEW
-  proposal: { en: 'Proposal prices and times — to be confirmed by the estate.', hr: 'Predložene cijene i termini — potvrđuje vinarija.' },
+  proposal: { en: 'Prices from the estate’s 2025 list, VAT included. Times and group sizes to be confirmed by the estate.', hr: 'Cijene iz cjenika vinarije za 2025., PDV uključen. Termine i veličinu grupe potvrđuje vinarija.' }, // REVIEW
   langNames: { en: { en: 'English', hr: 'Croatian' }, hr: { en: 'engleski', hr: 'hrvatski' } },
   where: {
     eyebrow: { en: 'Where', hr: 'Gdje' },
@@ -223,8 +224,8 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Dietary requirements', hr: 'Posebna prehrana' }, // REVIEW
     a: {
-      en: "Tell us in the booking notes — vegetarian, no shellfish, allergies. The Keeper's Table is adapted for you.",
-      hr: 'Navedite u napomeni uz rezervaciju — vegetarijanska prehrana, bez školjaka, alergije. Keeper’s Table prilagodit ćemo vama.', // REVIEW
+      en: "Tell us in the booking notes — vegetarian, no shellfish, allergies. Both tastings are adapted for you.",
+      hr: 'Navedite u napomeni uz rezervaciju — vegetarijanska prehrana, bez školjaka, alergije. Obje degustacije prilagodit ćemo vama.', // REVIEW
     },
   },
   {

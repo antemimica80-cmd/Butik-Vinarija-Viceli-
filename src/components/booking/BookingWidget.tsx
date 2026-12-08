@@ -68,7 +68,7 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
     }
   }, [builtToday]);
 
-  // Pre-select a tasting from the URL hash (#book=the-slope) — used by the tier cards and the home page.
+  // Pre-select a tasting from the URL hash (#book=vineyard-tasting) — used by the tier cards and the home page.
   useEffect(() => {
     const read = () => {
       const m = location.hash.match(/^#book=([a-z0-9-]+)/);

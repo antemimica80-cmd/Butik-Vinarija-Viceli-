@@ -198,7 +198,7 @@ export const imageSlots = {
     kind: 'image',
     ratio: '4/5',
     tone: 'sun',
-    shot: 'Overhead: Pelješac cheese, prosciutto, Ston oysters beside a glass of Plavac.',
+    shot: 'Cheese and prosciutto served with the wines (estate photo).',
     light: 'Natural daylight, soft shadows.',
     alt: {
       en: 'Local cheese and prosciutto being served above the vineyards and the sea.',

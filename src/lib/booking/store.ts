@@ -52,7 +52,7 @@ async function takenFor(q: Query, keys: string[]) {
   return taken;
 }
 
-/** Blocked keys are either a whole date ('2026-10-11') or one slot ('the-slope|2026-10-11|11:00'). */
+/** Blocked keys are either a whole date ('2026-10-11') or one slot ('vineyard-tasting|2026-10-11|11:00'). */
 async function blockedSet(q: Query, datePrefix: string) {
   const rows = await q<{ key: string }>(`SELECT key FROM blocked WHERE key LIKE $1`, [`%${datePrefix}%`]);
   return new Set(rows.map((r) => r.key));

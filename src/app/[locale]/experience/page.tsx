@@ -43,19 +43,23 @@ function clock(minute: number) {
 
 type L = { en: string; hr: string };
 
+/** The highest tier is presented as the signature experience. */
+const signatureTier = Math.max(...experiences.map((e) => e.tier));
+
 /** "75 MIN · 3 WINES · 1–12 GUESTS" */
 function metaLine(e: Experience, locale: Locale) {
   const l = (x: L) => x[locale];
   const parts = [duration(e.durationMinutes, locale), `${e.winesIncluded} ${l(P.metaWines)}`];
   if (e.food) parts.push(l(P.metaFood));
-  parts.push(e.tier === 3 ? `${l(P.metaPrivate)} · ${e.minGuests}–${e.maxGuests}` : `${e.minGuests}–${e.maxGuests} ${l(P.metaGuests)}`);
+  parts.push(e.tier === signatureTier ? `${l(P.metaPrivate)} · ${e.minGuests}–${e.maxGuests}` : `${e.minGuests}–${e.maxGuests} ${l(P.metaGuests)}`);
   return parts.join(' · ');
 }
 
 /** The detail that used to crowd the page, now behind "View the experience". */
 function Details({ e, locale, dark }: { e: Experience; locale: Locale; dark?: boolean }) {
   const l = (x: L) => x[locale];
-  const wineName = (slug: string) => wines.find((w) => w.slug === slug)?.name ?? (locale === 'hr' ? 'Uzorak iz bačve' : 'Barrel sample');
+  const wineName = (slug: string) =>
+    wines.find((w) => w.slug === slug)?.name ?? (slug === 'dingac-archive' ? l(P.archiveWine) : locale === 'hr' ? 'Uzorak iz bačve' : 'Barrel sample');
   const muted = dark ? 'text-bone/70' : 'text-ink-soft';
   const accent = dark ? 'text-sun' : 'text-sun-deep';
   const rule = dark ? 'border-bone/15' : 'border-basalt/15';
@@ -137,8 +141,8 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
 
   const faqOrder = ['Can we bring children?', 'Dietary requirements', 'Getting here', 'Cancellation'];
   const faqOrdered = [...faq].sort((a, b) => (faqOrder.indexOf(a.q.en) + 1 || 99) - (faqOrder.indexOf(b.q.en) + 1 || 99));
-  const editorial = experiences.filter((e) => e.tier < 3);
-  const signature = experiences.find((e) => e.tier === 3);
+  const signature = experiences.length > 1 ? experiences.find((e) => e.tier === signatureTier) : undefined;
+  const editorial = experiences.filter((e) => e !== signature);
 
   return (
     <>
@@ -236,7 +240,7 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
               <div className="lg:col-span-5">
                 <Reveal>
                   <p className="label text-sun-pale">
-                    <span className="font-mono tracking-normal">III</span> — {metaLine(signature, locale)}
+                    <span className="font-mono tracking-normal">{['I', 'II', 'III'][signature.tier - 1]}</span> — {metaLine(signature, locale)}
                   </p>
                   <h2 className="mt-6 text-display-l font-light">{signature.name}</h2>
                   <p className="mt-5 text-display-s font-light text-bone/75 italic">{l(signature.tagline)}</p>

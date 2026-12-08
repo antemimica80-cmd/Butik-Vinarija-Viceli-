@@ -31,9 +31,9 @@ export const accolades: Accolade[] = [
   },
 ];
 
-export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' };
+export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' | 'opolo-rose' };
 
-/** Quotes as printed in the estate catalogue (English originals; typos in the catalogue corrected). */
+/** Quotes as printed in the estate catalogue and brochure (2025) (English originals; typos in the catalogue corrected). */
 export const pressQuotes: PressQuote[] = [
   {
     quote: 'A full-bodied red wine made from the local Plavac Mali grape, a parent of Zinfandel. Red plum fruit, nuanced spice and oak are underpinned by a firm but ripe tannic structure. A real find from Croatia’s beautiful limestone coast.',
@@ -64,6 +64,12 @@ export const pressQuotes: PressQuote[] = [
     author: 'Grape Nomad',
     role: 'Wine review',
     wine: 'plavac-mali',
+  },
+  {
+    quote: 'Simple and fresh, true to the authentic, traditional character of rosé: a fresh, subtle, unpretentious aroma reminiscent of red fruits, dried red figs, herbs, Mediterranean shrubs and red apple.',
+    author: 'Lucija Vicelić',
+    role: 'WSET Level 2',
+    wine: 'opolo-rose',
   },
 ];
 

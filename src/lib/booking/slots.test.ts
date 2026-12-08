@@ -4,7 +4,7 @@ import { checkBookable, dayAvailability, slotKey, type Rules } from './slots';
 import { inSeason, zonedToUtc } from './time';
 
 const rules: Rules = { timezone: 'Europe/Zagreb', leadTimeHours: 12, maxAdvanceDays: 270, blackoutDates: ['2026-10-20'], sharedCapacity: false };
-const slope = experiences.find((e) => e.slug === 'the-slope')!;
+const slope = experiences.find((e) => e.slug === 'vineyard-tasting')!;
 const ctx = (now: string, taken: [string, number][] = [], blocked: string[] = []) => ({
   rules,
   now: new Date(now),
@@ -51,8 +51,8 @@ describe('availability', () => {
 
   it('subtracts seats taken and marks full slots', () => {
     const c = ctx('2026-09-25T08:00:00Z', [
-      [slotKey('the-slope', '2026-10-10', '11:00'), 12],
-      [slotKey('the-slope', '2026-10-10', '14:00'), 9],
+      [slotKey('vineyard-tasting', '2026-10-10', '11:00'), 12],
+      [slotKey('vineyard-tasting', '2026-10-10', '14:00'), 9],
     ]);
     const d = dayAvailability(slope, '2026-10-10', c);
     expect(d.slots[0]).toMatchObject({ status: 'full', remaining: 0 });
@@ -60,13 +60,13 @@ describe('availability', () => {
   });
 
   it('respects slots and dates blocked by the admin', () => {
-    const c = ctx('2026-09-25T08:00:00Z', [], [slotKey('the-slope', '2026-10-10', '17:30'), '2026-10-11']);
+    const c = ctx('2026-09-25T08:00:00Z', [], [slotKey('vineyard-tasting', '2026-10-10', '17:30'), '2026-10-11']);
     expect(dayAvailability(slope, '2026-10-10', c).slots[2].status).toBe('blocked');
     expect(dayAvailability(slope, '2026-10-11', c).status).toBe('closed');
   });
 
   it('re-checks a booking server-side', () => {
-    const c = ctx('2026-09-25T08:00:00Z', [[slotKey('the-slope', '2026-10-10', '11:00'), 10]]);
+    const c = ctx('2026-09-25T08:00:00Z', [[slotKey('vineyard-tasting', '2026-10-10', '11:00'), 10]]);
     expect(checkBookable(slope, '2026-10-10', '11:00', 2, c)).toBeNull();
     expect(checkBookable(slope, '2026-10-10', '11:00', 3, c)).toBe('not_enough_seats');
     expect(checkBookable(slope, '2026-10-10', '12:00', 2, c)).toBe('slot_unavailable');
