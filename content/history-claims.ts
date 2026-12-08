@@ -28,15 +28,15 @@ export const historyClaims = {
     source: 'TODO: historical source for the Bordeaux trade',
     verified: false,
   },
-  'mirosevic-research': {
-    year: 'Research',
-    yearHr: 'Istraživanje',
+  'mirosevic-interview': {
+    year: '2020',
     text: {
-      en: 'The research of Dr. Nikola Mirošević documents what sets the Dingač site apart.',
-      hr: 'Istraživanja dr. Nikole Miroševića dokumentiraju po čemu je položaj Dingač izniman.', // REVIEW
+      en: '“For a number of reasons Dingač is a story of its own. It must not be mixed with the rest of Pelješac, nor with the other terroirs where Plavac Mali thrives… Dingač is the authentic Croatian grand cru.” — Dr. Nikola Mirošević',
+      hr: '„Dingač je zbog niza razloga priča za sebe. On se ne smije miješati s ostatkom Pelješca, kao ni s drugim terroirima na kojima uspijeva plavac mali… Dingač je autentični hrvatski grand cru.” — dr. Nikola Mirošević',
     },
-    source: 'TODO: title and year of the Mirošević publication(s); confirm the wording reflects his findings',
-    verified: false,
+    // An expert's opinion in an interview, quoted and attributed — not a legal classification.
+    source: 'Dr. Nikola Mirošević, interview “Hrvatska bi trebala dobiti svoje grand i premier cru položaje”, Kult Plave Kamenice, 5 January 2020.',
+    verified: true,
   },
   'tunnel-1973': {
     year: '1973',

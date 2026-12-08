@@ -64,7 +64,7 @@ export const dingacPage = {
   science: {
     label: { en: 'VI · The record', hr: 'VI · Zapis' }, // REVIEW
     title: { en: 'What the record shows.', hr: 'Što pokazuje zapis.' }, // REVIEW
-    claims: ['bordeaux-19c', 'mirosevic-research'] as ClaimId[],
+    claims: ['bordeaux-19c', 'mirosevic-interview'] as ClaimId[],
   },
   sources: {
     title: { en: 'Sources', hr: 'Izvori' },

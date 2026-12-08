@@ -25,7 +25,7 @@ Each claim has a `source` field (currently TODO) and `verified: false`. The home
 - ✅ Organic since 2017 — certificate HR-EKO-04.191-0001428.2025.001 (Biotechnicon), valid to 31 Dec 2026
 - 🔴 1961 vs 1962: the site says Dingač was protected in 1961; Slobodna Dalmacija says 1962 — confirm
 - 🔴 1973: growers dig the Dingač tunnel by hand
-- 🔴 Dr. Nikola Mirošević's research on Dingač
+- ✅ Dr. Nikola Mirošević — quoted from his interview in Kult Plave Kamenice (5 Jan 2020), not a research paper
 - 🔴 19th-century trade of Dingač wine to Bordeaux for blending
 - ✅ Mateo's quote (Slobodna Dalmacija 2024) is on the Family page
 - 🟡 Altitude range of the slope used by "the descent" (currently 350 m → 0 m)
