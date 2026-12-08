@@ -16,12 +16,11 @@ PHOTOS = {
 }
 
 def grade(im):
-    """Clean, vivid Mediterranean look (Dec 2026). The earlier warm grade cut the blue channel
-    and turned the sea grey."""
-    im = ImageOps.exif_transpose(im).convert('RGB')
-    im = ImageOps.autocontrast(im, cutoff=(0.3, 0.2), preserve_tone=True)
-    im = ImageEnhance.Contrast(im).enhance(1.06)
-    return ImageEnhance.Color(im).enhance(1.15)
+    """No colour editing (owner, Dec 2026: the photos must stay original). Orientation only."""
+    return ImageOps.exif_transpose(im).convert('RGB')
+
+# dingac-aerial.jpg (home hero) is kept exactly as in the first version (requested).
+SKIP = {'dingac-aerial.jpg'}
 
 # Optional crop (left, top, right, bottom) after the grade, e.g. to make a portrait
 CROPS = {
@@ -29,6 +28,8 @@ CROPS = {
 }
 
 for src, out in PHOTOS.items():
+    if out in SKIP:
+        continue
     im = grade(Image.open(f'media-inbox/{src}'))
     if out in CROPS:
         im = im.crop(CROPS[out])

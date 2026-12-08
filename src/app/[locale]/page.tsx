@@ -49,7 +49,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section data-nav-tone="dark" className="surface-shade relative flex min-h-[100svh] items-end overflow-hidden">
         <HeroVideo />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt/90 via-basalt/30 to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/40 to-basalt/10" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-basalt/70 to-transparent md:h-56" />
         <div className="container-x relative pt-[var(--nav-h)] pb-36 md:pb-28">
           <OrganicBadge locale={locale} tone="dark" className="gate-in bg-basalt/30 backdrop-blur-sm" />

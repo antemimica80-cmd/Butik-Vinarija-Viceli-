@@ -28,13 +28,13 @@ export const imageSlots = {
     kind: 'image',
     ratio: '16/9',
     tone: 'shade',
-    shot: 'Drone, high above Dingač: terraced vineyards, the steep slope, the sea and the Pelješac coast (estate photo DJI_0674).',
+    shot: 'Poster frame / fallback for the hero video. The cover photo of the first version, kept as it was.',
     light: 'As supplied by the estate.',
     alt: {
       en: 'Dingač from above: terraced vineyards on the steep slope above the deep blue sea, the Pelješac coast beyond.',
       hr: 'Dingač iz zraka: terasasti vinogradi na strmom obronku iznad dubokog plavog mora, a dalje obala Pelješca.', // REVIEW
     },
-    src: '/media/dingac-hero-drone.jpg',
+    src: '/media/dingac-aerial.jpg',
   },
   'ridge-view': {
     kind: 'image',

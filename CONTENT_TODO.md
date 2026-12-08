@@ -4,6 +4,7 @@ Everything below is a placeholder or an unverified fact. Nothing here should go 
 Legend: 🔴 blocks launch · 🟡 needed for a convincing proposal · ⚪ nice to have
 
 ## Photography & video (content/image-slots.ts)
+⚠️ Rule (owner, Dec 2026): photos are used as originals — never colour-edited; only resized/cropped for the web. The home hero is the first-version cover photo.
 ✅ Dec 2026: every AI-generated image and video has been removed. All photos now come from the owner's
 Google Drive folder "Vicelić" (drone shots of Dingač, tasting terrace, cellar, Mateo, real bottle packshots).
 - 🔴 Written permission / photographer credit for the Drive photos (several look like a professional shoot)

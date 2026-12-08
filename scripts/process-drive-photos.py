@@ -28,16 +28,9 @@ HOUSE = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'vidikovac-slope.jpg
 HAZY = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'vidikovac-slope.jpg', 'vidikovac-vineyard.jpg')
 
 def grade(im, name=''):
-    """Clean, vivid Mediterranean look: keep the sea blue (no warm/blue-cut grade, which turned it grey)."""
-    im = ImageOps.exif_transpose(im).convert('RGB')
-    if name not in HOUSE:
-        return im  # packshots, renders, certificates: untouched
-    if name in HAZY:
-        im = ImageOps.autocontrast(im, cutoff=(1.5, 0.5))  # per channel: removes the aerial grey veil
-    else:
-        im = ImageOps.autocontrast(im, cutoff=(0.3, 0.2), preserve_tone=True)
-    im = ImageEnhance.Contrast(im).enhance(1.06)
-    return ImageEnhance.Color(im).enhance(1.15)
+    """No colour editing (owner, Dec 2026: "the photos must not be changed"). Only orientation;
+    save() then resizes for the web."""
+    return ImageOps.exif_transpose(im).convert('RGB')
 
 # Photographs
 for src, name, w in [
