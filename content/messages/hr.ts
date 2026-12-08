@@ -10,7 +10,7 @@ const hr: Messages = {
   },
   masterLine: 'Ekološki certificirano. Uzgojeno na Dingaču.', // REVIEW
   nav: {
-    experience: 'Degustacije', // REVIEW
+    experience: 'Vinsko iskustvo', // owner's wording
     dingac: 'Dingač',
     family: 'Obitelj', // REVIEW
     wines: 'Vina',

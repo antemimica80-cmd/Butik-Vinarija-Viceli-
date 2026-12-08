@@ -83,7 +83,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             <p className="mt-8 max-w-xl text-lede text-ink-soft">{l(D.stone.body)}</p>
           </Reveal>
           <Reveal delay={150} className="lg:order-1 lg:col-span-5">
-            <ImageSlot id="dingac-stony-vines" zoom="dingac" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <ImageSlot id="vines-limestone-cliffs" zoom="dingac" ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" />
           </Reveal>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             ))}
           </ol>
           <Reveal className="mx-auto mt-16 max-w-4xl">
-            <ImageSlot id="dingac-vines-sea" zoom="dingac" sizes="(min-width: 1024px) 900px, 100vw" />
+            <ImageSlot id="vines-golden-hour" zoom="dingac" sizes="(min-width: 1024px) 900px, 100vw" />
           </Reveal>
         </div>
       </section>
@@ -135,6 +135,12 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             <div className="mt-10 border-t border-bone/15 pt-8">
               <OrganicBadge locale={locale} tone="dark" />
               <p className="mt-5 text-lede text-bone/85">{l(historyClaims[organic.claim].text)}</p>
+              <p className="mt-3 text-sm text-bone/60">
+                {organic.certificate.number} ·{' '}
+                <a href={organic.certificate.url} target="_blank" rel="noopener noreferrer" className="underline decoration-bone/30 underline-offset-4 hover:text-bone">
+                  {l(organic.certificate.link)}
+                </a>
+              </p>
             </div>
           </Reveal>
         </div>

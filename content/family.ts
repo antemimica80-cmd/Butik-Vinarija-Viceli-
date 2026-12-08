@@ -26,14 +26,15 @@ export const familyPage = {
     label: { en: 'The winemaker', hr: 'Vinar' },
     name: 'Mateo Vicelić',
     body: {
-      en: 'Mateo Vicelić replanted and revived the family’s vineyards on Dingač. He makes the wines himself: Plavac Mali only, certified organic, fermented with the wild yeasts of the vineyard, with nothing added.',
-      hr: 'Mateo Vicelić ponovno je zasadio i oživio obiteljske vinograde na Dingaču. Vina radi sam: samo plavac mali, ekološki certificiran, fermentiran divljim kvascima iz vinograda, bez ikakvih dodataka.', // REVIEW
+      en: 'Mateo is the fourth generation. His great-grandfather made wine on these same plots; his grandfather and his father were sea captains. In 2008 Mateo came back to the vineyards and replanted the old family plots — most of the vines today are his, and some of the old ones are 120 years old. He makes the wines himself: Plavac Mali only, organic, fermented with wild yeasts, nothing added.',
+      hr: 'Mateo je četvrta generacija. Njegov pradjed radio je vino na istim parcelama; djed i otac bili su kapetani. Mateo se 2008. vratio vinogradima i ponovno zasadio stare obiteljske parcele — većinu današnjih trsova posadio je sam, a neki od starih imaju i 120 godina. Vina radi sam: samo plavac mali, ekološki, divlji kvasci, ništa dodano.', // REVIEW
     },
     quote: {
-      en: 'Mateo, in his own words — a sentence or two to be added.',
-      hr: 'Mateo, njegovim riječima — rečenica ili dvije koje treba dodati.',
+      en: 'My great-grandfather was a winemaker, my grandfather was a captain, my father was a captain — and I am the fourth generation, the one who came back to wine.',
+      hr: 'Meni je pradida bija vinar, dida je bija kapetan, i otac mi je bija kapetan, a ja san sad četvrta generacija koja se, eto, vratila vinarstvu.',
     },
-    quotePlaceholder: true,
+    quoteSource: 'Slobodna Dalmacija, 2024',
+    quotePlaceholder: false,
   },
   timeline: {
     label: { en: 'The story', hr: 'Priča' },
@@ -41,26 +42,20 @@ export const familyPage = {
     beats: [
       { claim: 'prague-1935' },
       {
-        year: { en: 'The silence', hr: 'Tišina' }, // REVIEW
-        title: { en: 'War and collectivisation', hr: 'Rat i kolektivizacija' }, // REVIEW
-        text: { en: 'For decades the family could not work its vineyards as its own. The vines waited.', hr: 'Desetljećima obitelj nije mogla obrađivati vinograde kao svoje. Loza je čekala.' }, // REVIEW — owner to confirm
+        year: { en: 'The war', hr: 'Rat' }, // REVIEW
+        title: { en: 'Production stops', hr: 'Proizvodnja staje' }, // REVIEW
+        text: { en: 'In the Second World War production was shut down. For decades the family made wine only for its own table — but the vineyards were never abandoned.', hr: 'U Drugom svjetskom ratu proizvodnja je ugašena. Desetljećima je obitelj radila vino samo za svoj stol — ali vinogradi nikad nisu bili zapušteni.' }, // REVIEW
       },
       {
-        year: { en: 'The return · year TBD', hr: 'Povratak · godina TBD' },
-        title: { en: 'Mateo replants', hr: 'Mateo ponovno sadi' }, // REVIEW
-        text: { en: 'Mateo Vicelić replants and revives the family’s vineyards on the terroir.', hr: 'Mateo Vicelić ponovno sadi i oživljava obiteljske vinograde na terroiru.' }, // REVIEW
-        placeholder: true,
+        year: { en: '2008', hr: '2008.' },
+        title: { en: 'Mateo comes back', hr: 'Mateo se vraća' }, // REVIEW
+        text: { en: 'Mateo Vicelić replants the old family plots on Dingač and starts making wine again — the fourth generation.', hr: 'Mateo Vicelić ponovno sadi stare obiteljske parcele na Dingaču i opet počinje raditi vino — četvrta generacija.' }, // REVIEW
       },
-      {
-        year: { en: 'Organic · year TBD', hr: 'Ekološki · godina TBD' },
-        title: { en: 'Certified organic', hr: 'Ekološki certifikat' },
-        text: { en: 'No pesticides, no herbicides, no synthetic fertilisers — certified.', hr: 'Bez pesticida, herbicida i umjetnih gnojiva — certificirano.' }, // REVIEW
-        placeholder: true,
-      },
+      { claim: 'organic-certified' },
       {
         year: { en: 'Today', hr: 'Danas' },
         title: { en: 'Very little, very carefully', hr: 'Vrlo malo, vrlo pažljivo' }, // REVIEW
-        text: { en: 'Three wines from one grape. A few thousand bottles of each.', hr: 'Tri vina od jedne sorte. Nekoliko tisuća boca svakoga.' }, // REVIEW
+        text: { en: 'Three wines from one grape, about 3.5 hectares of vines, a barrique cellar in Pijavičino. A few thousand bottles of each.', hr: 'Tri vina od jedne sorte, oko 3,5 hektara vinograda, barrique podrum u Pijavičinu. Nekoliko tisuća boca svakoga.' }, // REVIEW
       },
     ] as Beat[],
   },

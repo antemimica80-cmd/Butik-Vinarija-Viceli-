@@ -11,7 +11,7 @@ const en = {
   },
   masterLine: 'Certified organic. Grown on Dingač.',
   nav: {
-    experience: 'The Experience',
+    experience: 'Wine Experience',
     dingac: 'Dingač',
     family: 'The Family',
     wines: 'The Wines',

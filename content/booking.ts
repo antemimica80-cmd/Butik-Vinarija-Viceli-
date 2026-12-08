@@ -5,7 +5,7 @@
 type L = { en: string; hr: string };
 
 export const experiencePage = {
-  eyebrow: { en: 'The Experience', hr: 'Degustacije' }, // REVIEW
+  eyebrow: { en: 'Private Wine Tasting Experience', hr: 'Ekskluzivno vinsko iskustvo' }, // owner's wording (Final.docx)
   title: { en: 'The Experience', hr: 'Degustacije' }, // REVIEW — used for the page title / SEO
   heroTitle: { en: ['Taste Dingač', 'where it is born.'], hr: ['Kušajte Dingač', 'ondje gdje nastaje.'] }, // REVIEW
   heroLede: {
@@ -42,8 +42,8 @@ export const experiencePage = {
     cta: { en: 'Enquire', hr: 'Upit' },
   },
   lede: {
-    en: 'Three tastings, one terroir. Choose a date, choose a time, pay securely. You will have a confirmation in your inbox before you close this page.',
-    hr: 'Tri degustacije, jedan terroir. Odaberite datum i vrijeme, platite sigurno. Potvrda će vam stići e-poštom prije nego zatvorite ovu stranicu.', // REVIEW
+    en: 'Come and taste our vintages while enjoying the spectacular sea views, and get to know our terroir in the most unique and organic way — in the grand vineyards of Dingač. Each selection includes a private, assisted wine tasting, with the presentation of our winemaking philosophy and our family’s winemaking history.',
+    hr: 'Dođite i kušajte naša vina uz spektakularan pogled na more i upoznajte naš terroir na jedinstven i organski način — u velebnim vinogradima Dingača. Svaki odabir uključuje vođeno kušanje vina uz predstavljanje naše filozofije proizvodnje i povijesti naše obitelji u vinarstvu.', // owner's text (Wine Experience.docx); REVIEW
   },
   jump: { en: 'Choose a date', hr: 'Odaberite datum' }, // REVIEW
   perPerson: { en: 'per person', hr: 'po osobi' },
@@ -237,8 +237,8 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Getting here', hr: 'Kako doći' }, // REVIEW
     a: {
-      en: 'By car along the coast to Ston, then along the Pelješac road (~TODO min). No car? Our transfer partner collects from Dubrovnik and Ston — mention it when you book.',
-      hr: 'Automobilom uz obalu do Stona, zatim cestom kroz Pelješac (~TODO min). Nemate automobil? Naš partner za prijevoz dolazi po vas u Dubrovnik i Ston — navedite to pri rezervaciji.', // REVIEW
+      en: 'By car along the coast to Ston, then along the Pelješac road (~TODO min). No car? Our transfer partner collects from Dubrovnik and Ston — mention it when you book. For a special day, arriving by helicopter from Dubrovnik can be arranged on request.',
+      hr: 'Automobilom uz obalu do Stona, zatim cestom kroz Pelješac (~TODO min). Nemate automobil? Naš partner za prijevoz dolazi po vas u Dubrovnik i Ston — navedite to pri rezervaciji. Za poseban dan na upit se može dogovoriti i dolazak helikopterom iz Dubrovnika.', // REVIEW
     },
   },
   {

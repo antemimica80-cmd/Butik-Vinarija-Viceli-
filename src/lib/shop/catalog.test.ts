@@ -16,7 +16,7 @@ describe('shop pricing', () => {
     expect(p.lines).toHaveLength(3);
     expect(p.bottlesByWine).toEqual({ dingac: 3, 'plavac-mali': 4, 'opolo-rose': 1 });
     expect(p.bottles).toBe(8);
-    expect(p.subtotal).toBe(55 * 2 + 28 * 3 + 115);
+    expect(p.subtotal).toBe(30 * 2 + 15 * 3 + 60);
   });
 
   it('applies zone rates and free Croatian shipping from 6 bottles', () => {
@@ -32,9 +32,9 @@ describe('shop pricing', () => {
   });
 
   it('extracts the VAT included in the total', () => {
-    const p = priceCart([{ sku: 'dingac-1', qty: 1 }], 'HR'); // 62 incl. VAT
-    expect(p.total).toBe(62);
-    expect(p.vat).toBe(12.4);
+    const p = priceCart([{ sku: 'dingac-1', qty: 1 }], 'HR'); // 37 incl. VAT
+    expect(p.total).toBe(37);
+    expect(p.vat).toBe(7.4);
   });
 
   it('flags carts over the zone parcel limit', () => {

@@ -190,6 +190,9 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
       {/* ── Two editorial tastings ── */}
       <section id="tastings" className="surface-sun grain scroll-mt-[var(--nav-h)] py-28 md:py-40" aria-label={l(P.heroSecondary)}>
         <div className="container-x space-y-32 md:space-y-40">
+          <Reveal>
+            <p className="mx-auto max-w-3xl text-center text-display-s font-light text-ink-soft">{l(P.lede)}</p>
+          </Reveal>
           {editorial.map((e, i) => (
             <article key={e.slug} id={e.slug} className="grid scroll-mt-[calc(var(--nav-h)+2rem)] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-20">
               <Reveal className={`lg:col-span-7 ${i % 2 ? 'lg:order-2' : ''}`}>
@@ -251,8 +254,8 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
               </div>
             </div>
             <Reveal delay={150} className="mt-16 grid grid-cols-2 gap-4 sm:gap-6 lg:w-7/12">
-              <ImageSlot id="private-pour" zoom="experience" ratio="1/1" compact sizes="(min-width: 1024px) 28vw, 50vw" />
-              <ImageSlot id="guests-couple" zoom="experience" ratio="1/1" compact sizes="(min-width: 1024px) 28vw, 50vw" />
+              <ImageSlot id="mateo-decanting" zoom="experience" ratio="1/1" compact sizes="(min-width: 1024px) 28vw, 50vw" />
+              <ImageSlot id="tasting-table-sun" zoom="experience" ratio="1/1" compact sizes="(min-width: 1024px) 28vw, 50vw" />
             </Reveal>
           </div>
         </section>

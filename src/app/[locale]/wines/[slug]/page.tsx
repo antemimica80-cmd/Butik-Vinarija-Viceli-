@@ -16,6 +16,7 @@ import { proposalPrices, shopCopy as S } from '@content/products';
 import { products } from '@/lib/shop/catalog';
 import { absolute, alternates, jsonLd } from '@/lib/seo';
 import { productLd } from '@/lib/shop/ld';
+import { accolades, pressCopy, pressQuotes } from '@content/press';
 
 export const dynamicParams = false;
 
@@ -78,6 +79,10 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
     ['drink', w.serve.ageing],
   ];
   const tastingWith = experiences.filter((e) => e.wines.includes(w.slug)).length;
+  // On the organic certificate (HR-EKO-04.191-0001428.2025.001): Dingač and Plavac Mali, not the rosé.
+  const certified = w.slug !== 'opolo-rose';
+  const quotes = pressQuotes.filter((q) => q.wine === w.slug);
+  const awards = accolades.filter((a) => a.wine === w.slug);
 
   return (
     <>
@@ -103,7 +108,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
               <Reveal immediate className="relative mx-auto w-1/2 max-w-64 lg:w-full">
                 <ImageSlot id={(("dossierSlot" in w && w.dossierSlot) || w.bottleSlot) as ImageSlotId} zoom={`wine-${w.slug}`} priority sizes="(min-width: 1024px) 25vw, 50vw" />
-                <Seal text="VICELIĆ · DINGAČ · PELJEŠAC · ORGANIC · " center={no} className="absolute -right-6 -bottom-6 size-24 rotate-[-12deg] text-plavac/70 md:size-28 lg:-right-10" />
+                <Seal text={certified ? "VICELIĆ · DINGAČ · PELJEŠAC · ORGANIC · " : "VICELIĆ · DINGAČ · PELJEŠAC · VICELIĆ · "} center={no} className="absolute -right-6 -bottom-6 size-24 rotate-[-12deg] text-plavac/70 md:size-28 lg:-right-10" />
               </Reveal>
               <div id="buy" className="mt-12 scroll-mt-[calc(var(--nav-h)+1rem)] border-t-2 border-basalt pt-6">
                 <p className="font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
@@ -127,7 +132,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
               <p className="label text-sun-deep">{l(w.style)}</p>
               <h1 className="mt-5 text-display-xl font-light">{w.name}</h1>
               <p className="mt-8 max-w-2xl text-lede text-ink-soft">{l(w.summary)}</p>
-              <p className="mt-6 font-mono text-xs tracking-[0.1em] text-ink-soft uppercase">{l(W.method)}</p>
+              <p className="mt-6 font-mono text-xs tracking-[0.1em] text-ink-soft uppercase">{l(certified ? W.method : W.methodUncertified)}</p>
             </Reveal>
 
             <Reveal delay={100} className="mt-16">
@@ -198,6 +203,44 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
           </div>
         </div>
       </article>
+
+      {/* ── Press: what critics and merchants wrote ── */}
+      {(quotes.length > 0 || awards.length > 0) && (
+        <section className="surface-sun grain py-20 md:py-28" aria-labelledby="press-title">
+          <div className="container-x">
+            <p className="label text-sun-deep">{l(pressCopy.eyebrow)}</p>
+            <h2 id="press-title" className="mt-4 text-display-m font-light">
+              {l(pressCopy.quotes)}
+            </h2>
+            {awards.length > 0 && (
+              <ul className="mt-10 grid gap-px bg-basalt/15 sm:grid-cols-3">
+                {awards.map((a) => (
+                  <li key={a.source + a.year} className="bg-limestone p-5">
+                    <p className="font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
+                      {a.source} · {a.year}
+                    </p>
+                    <p className="mt-3 text-display-s font-light">{l(a.title)}</p>
+                    <p className="mt-2 text-sm text-ink-soft">{l(a.detail)}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+              {quotes.map((q) => (
+                <figure key={q.author} className="border-t border-basalt/20 pt-6">
+                  <blockquote className="text-lede font-light italic">
+                    <p lang="en">“{q.quote}”</p>
+                  </blockquote>
+                  <figcaption className="label mt-4 text-ink-soft">
+                    {q.author} · {q.role}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {w.slug === 'dingac' && <p className="mt-10 text-sm text-ink-soft">{l(pressCopy.stockist)}</p>}
+          </div>
+        </section>
+      )}
 
       {/* ── Scarcity + actions ── */}
       <section className="surface-plavac grain py-20 md:py-32">
@@ -290,7 +333,7 @@ function GiftPage({ slug, locale }: { slug: string; locale: Locale }) {
               </div>
               <div className="mt-10 space-y-2 border-t border-basalt/15 pt-6 text-sm text-ink-soft">
                 <p>{l(S.shipsTo)}</p>
-                <p>{l(W.method)}</p>
+                <p>{l(W.methodUncertified)}</p>
                 {proposalPrices && <p>{l(S.proposal)}</p>}
               </div>
             </div>

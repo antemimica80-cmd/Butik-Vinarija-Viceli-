@@ -22,6 +22,16 @@ export const organic = {
     { en: 'Wild yeast, nothing added', hr: 'Divlji kvasci, ništa dodano' },
   ],
   cta: { en: 'Read the Dingač dossier', hr: 'Pročitajte dosje Dingača' }, // REVIEW
+  /** The EU organic certificate, publicly listed in TRACES. */
+  certificate: {
+    number: 'HR-EKO-04.191-0001428.2025.001',
+    url: 'https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/HR-EKO-04.191-0001428.2025.001.pdf',
+    line: {
+      en: 'Certified organic since 2017 · control body Biotechnicon (HR-EKO-04)',
+      hr: 'Ekološki certificirano od 2017. · kontrolno tijelo Biotechnicon (HR-EKO-04)', // REVIEW
+    },
+    link: { en: 'View the EU certificate', hr: 'Pogledajte EU certifikat' }, // REVIEW
+  },
   /** The "not in the bottle" card that stands in for a photo in the organic sections. */
   ledger: {
     notTitle: { en: 'What is not in the bottle', hr: 'Čega nema u boci' }, // REVIEW
@@ -54,7 +64,7 @@ export const home = {
   tiles: [
     {
       href: '/experience',
-      slot: 'guests-couple',
+      slot: 'rose-toast-swing',
       eyebrow: { en: 'Visit', hr: 'Posjet' },
       title: { en: 'Taste it where it grows.', hr: 'Kušajte ga ondje gdje raste.' }, // REVIEW
       cta: { en: 'Book a tasting', hr: 'Rezervirajte degustaciju' }, // REVIEW
@@ -74,6 +84,9 @@ export const home = {
       cta: { en: 'Discover Dingač', hr: 'Otkrijte Dingač' }, // REVIEW
     },
   ],
+  press: {
+    cta: { en: 'Read about Dingač', hr: 'Više o Dingaču' }, // REVIEW
+  },
   story: {
     eyebrow: { en: 'Dingač · Pelješac', hr: 'Dingač · Pelješac' },
     title: { en: 'One terroir. Three suns.', hr: 'Jedan terroir. Tri sunca.' }, // REVIEW

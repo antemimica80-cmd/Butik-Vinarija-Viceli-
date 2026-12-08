@@ -53,7 +53,7 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
                 </blockquote>
                 <figcaption className="label mt-4 text-ink-soft">
                   {F.mateo.name}
-                  {F.mateo.quotePlaceholder && ` · ${locale === 'hr' ? 'rezervirano mjesto' : 'placeholder'}`}
+                  {F.mateo.quotePlaceholder ? ` · ${locale === 'hr' ? 'rezervirano mjesto' : 'placeholder'}` : ` · ${F.mateo.quoteSource}`}
                 </figcaption>
               </figure>
             </Reveal>

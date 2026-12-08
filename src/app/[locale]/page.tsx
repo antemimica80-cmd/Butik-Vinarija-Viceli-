@@ -9,6 +9,7 @@ import { home, organic } from '@content/home';
 import { Leaf, OrganicBadge } from '@/components/ui/OrganicBadge';
 import { OrganicLedger } from '@/components/signature/OrganicLedger';
 import { site } from '@content/site';
+import { accolades, pressCopy } from '@content/press';
 import type { ImageSlotId } from '@content/image-slots';
 import type { Metadata } from 'next';
 import { absolute, alternates, jsonLd, siteUrl, wineryLd } from '@/lib/seo';
@@ -93,7 +94,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
                 </li>
               ))}
             </ul>
-            <Link href={{ pathname: '/family', hash: 'farming' }} className="btn-link mt-10">
+            <p className="mt-8 text-sm text-ink-soft">
+              {l(organic.certificate.line)} ·{' '}
+              <a href={organic.certificate.url} target="_blank" rel="noopener noreferrer" className="underline decoration-basalt/30 underline-offset-4 hover:text-basalt">
+                {l(organic.certificate.link)}
+              </a>
+            </p>
+            <Link href={{ pathname: '/family', hash: 'farming' }} className="btn-link mt-8">
               {l(home.farming.cta)} <ArrowRight size={14} />
             </Link>
           </Reveal>
@@ -122,6 +129,38 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             </Reveal>
           ))}
         </ul>
+      </section>
+
+      {/* ── Recognition: awards and the London merchant ────── */}
+      <section className="surface-limestone grain py-20 md:py-28" aria-labelledby="press-title">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-7">
+            <p className="label text-sun-deep">{l(pressCopy.eyebrow)}</p>
+            <h2 id="press-title" className="mt-6 text-display-m font-light">
+              {l(pressCopy.title)}
+            </h2>
+            <ul className="mt-10 border-t border-basalt/15">
+              {accolades.map((a) => (
+                <li key={a.source + a.year} className="grid gap-1 border-b border-basalt/15 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                  <span className="font-mono text-xs tracking-[0.14em] text-ink-soft uppercase sm:pt-1">
+                    {a.source.replace(' World Wine Awards', ' WWA')} · {a.year}
+                  </span>
+                  <span>
+                    <span className="block">{l(a.title)}</span>
+                    <span className="block text-sm text-ink-soft">{l(a.detail)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-ink-soft">{l(pressCopy.stockist)}</p>
+            <Link href={{ pathname: '/wines/[slug]', params: { slug: 'dingac' } }} className="btn-link mt-8">
+              {l(home.press.cta)} <ArrowRight size={14} />
+            </Link>
+          </Reveal>
+          <Reveal delay={150} className="mx-auto w-full max-w-sm lg:col-span-4 lg:col-start-9">
+            <ImageSlot id="decanter-2020" zoom sizes="(min-width: 1024px) 30vw, 80vw" />
+          </Reveal>
+        </div>
       </section>
 
       {/* ── The place: one terroir, three suns ─────────────────── */}

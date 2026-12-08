@@ -5,13 +5,14 @@
  */
 type L = { en: string; hr: string };
 
-export const proposalPrices = true;
+/** Bottle prices confirmed by the owner (Dec 2026). The gift box price is still a proposal (CONTENT_TODO). */
+export const proposalPrices = false;
 
 /** Price of one bottle, per wine. */
 export const bottlePrice: Record<string, number> = {
-  dingac: 55,
-  'plavac-mali': 28,
-  'opolo-rose': 22,
+  dingac: 30,
+  'plavac-mali': 15,
+  'opolo-rose': 15,
 };
 
 /** Bottles in stock at launch, per wine. TODO: owner to supply real counts. */
@@ -46,15 +47,15 @@ export const giftBox: Product = {
   kind: 'gift',
   bottleSlot: 'gift-box',
   summary: {
-    en: 'All three wines — Dingač, Plavac Mali and Opolo Rosé — in a wooden box.',
-    hr: 'Sva tri vina — Dingač, Plavac mali i Opolo rosé — u drvenoj kutiji.', // REVIEW
+    en: 'All three wines together — Dingač, Plavac Mali and Opolo Rosé. A bottle of each.',
+    hr: 'Sva tri vina zajedno — Dingač, Plavac mali i Opolo rosé. Po jedna boca.', // REVIEW
   },
   formats: [
     {
       sku: 'gift-box',
-      label: { en: 'Wooden box, 3 × 0.75 L', hr: 'Drvena kutija, 3 × 0,75 L' },
+      label: { en: 'Three bottles, 3 × 0.75 L', hr: 'Tri boce, 3 × 0,75 L' },
       bottles: { dingac: 1, 'plavac-mali': 1, 'opolo-rose': 1 },
-      price: 115, // proposal: three bottles (105) + the box
+      price: 60, // proposal: the three bottles at their prices (30 + 15 + 15)
     },
   ],
 };

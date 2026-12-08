@@ -1,6 +1,7 @@
 /**
  * Every photograph / video on the site is a named slot.
- * REAL PHOTOGRAPHY ONLY — never AI-generated imagery.
+ * REAL PHOTOGRAPHY ONLY — never AI-generated imagery. (Estate material from the owner's
+ * Drive folder "Vicelić", Dec 2026; processed copies live in /public/media.)
  *
  * To fill a slot: put the file in /public/media/ and set `src` (e.g. '/media/hero-ridge.jpg').
  * Until then a neutral placeholder with the art-direction label is rendered.
@@ -26,27 +27,26 @@ export const imageSlots = {
   'hero-still': {
     kind: 'image',
     ratio: '16/9',
-    mobileRatio: '4/5',
     tone: 'shade',
-    shot: 'Poster frame / fallback for the hero video. Same composition.',
-    light: 'Dawn, low sun from the east.',
+    shot: 'Drone, high above Dingač: terraced vineyards, the steep slope, the sea and the Pelješac coast (estate photo DJI_0674).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'The Dingač slope from above: terraced vineyards falling from the mountain to the sea.',
-      hr: 'Dingač iz zraka: terasasti vinogradi koji se spuštaju od planine do mora.', // REVIEW
+      en: 'Dingač from above: terraced vineyards on the steep slope above the deep blue sea, the Pelješac coast beyond.',
+      hr: 'Dingač iz zraka: terasasti vinogradi na strmom obronku iznad dubokog plavog mora, a dalje obala Pelješca.', // REVIEW
     },
-    src: '/media/dingac-aerial.jpg',
+    src: '/media/dingac-hero-drone.jpg',
   },
   'ridge-view': {
     kind: 'image',
     ratio: '3/2',
     tone: 'sun',
-    shot: 'From the ridge road looking south: slope, sea, Mljet on the horizon.',
-    light: 'Midday haze is acceptable — it tells the truth about the heat.',
+    shot: 'The Dingač vineyards with a small stone house among the vines, the sea and the mountains (estate photo vicelic-dingac-0018).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'Vines and the tasting terrace above the sea, an island on the horizon.',
-      hr: 'Loza i terasa za degustaciju iznad mora, otok na obzoru.', // REVIEW
+      en: 'The vineyards of Dingač running down the slope, a small stone house among the vines, the sea and mountains beyond.',
+      hr: 'Vinogradi Dingača niz obronak, kamena kućica među trsovima, a iza more i planine.', // REVIEW
     },
-    src: '/media/terrace-sea-view.jpg',
+    src: '/media/vidikovac-slope.jpg',
   },
   'stone-macro': {
     kind: 'image',
@@ -102,13 +102,13 @@ export const imageSlots = {
     kind: 'image',
     ratio: '4/5',
     tone: 'shade',
-    shot: 'Mateo Vicelić, environmental portrait in the cellar or vineyard. Unposed, looking away.',
-    light: 'Window light or single source, deep shadow side.',
+    shot: 'Mateo Vicelić tasting on the terrace (estate photo _STO3547).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'Winemaker Mateo Vicelić with a glass of red wine, against an old stone wall.',
-      hr: 'Vinar Mateo Vicelić s čašom crnog vina, uz stari kameni zid.', // REVIEW
+      en: 'Winemaker Mateo Vicelić with a glass of red wine on the tasting terrace.',
+      hr: 'Vinar Mateo Vicelić s čašom crnog vina na terasi za kušanje.', // REVIEW
     },
-    src: '/media/mateo-portrait.jpg',
+    src: '/media/mateo-tasting.jpg',
   },
   'hands-harvest': {
     kind: 'image',
@@ -136,51 +136,51 @@ export const imageSlots = {
   },
   'cellar-barrels': {
     kind: 'image',
-    ratio: '3/2',
-    tone: 'cellar',
-    shot: 'Row of 225 L barriques in the cellar.',
-    light: 'Low tungsten, deep shadow.',
+    ratio: '3/4',
+    tone: 'shade',
+    shot: 'Dingač in three bottle sizes in front of barriques in the cellar (estate photo IMAG1153).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'Oak barriques ageing Dingač in the Vicelić cellar.',
-      hr: 'Hrastove barrique bačve u kojima dozrijeva Dingač u podrumu Vicelić.', // REVIEW
+      en: 'Dingač in three bottle sizes in front of oak barriques in the family cellar.',
+      hr: 'Dingač u tri veličine boce ispred hrastovih barrique bačava u obiteljskom podrumu.', // REVIEW
     },
-    src: null,
+    src: '/media/cellar-dingac-formats.jpg',
   },
   'bottle-dingac': {
     kind: 'image',
     ratio: '2/3',
-    tone: 'shade',
-    shot: 'Dingač bottle, straight-on packshot, no props. Transparent PNG or bone background.',
-    light: 'Soft studio light, one clean highlight.',
+    tone: 'sun',
+    shot: 'Packshot from the estate label render.',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'A bottle of Vicelić Dingač with its gold label, in the cellar.',
-      hr: 'Boca vina Vicelić Dingač sa zlatnom etiketom, u podrumu.', // REVIEW
+      en: 'A bottle of Vicelić Dingač.',
+      hr: 'Boca vina Vicelić Dingač.', // REVIEW
     },
-    src: '/media/bottle-dingac.jpg',
+    src: '/media/bottle-dingac-real.jpg',
   },
   'bottle-plavac': {
     kind: 'image',
     ratio: '2/3',
-    tone: 'shade',
-    shot: 'Plavac Mali bottle packshot, same setup as Dingač.',
-    light: 'Soft studio light.',
+    tone: 'sun',
+    shot: 'Packshot from the estate label render.',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'A bottle of Vicelić Plavac Mali with its red label, in the cellar.',
-      hr: 'Boca vina Vicelić Plavac mali s crvenom etiketom, u podrumu.', // REVIEW
+      en: 'A bottle of Vicelić Plavac Mali.',
+      hr: 'Boca vina Vicelić Plavac mali.', // REVIEW
     },
-    src: '/media/bottle-plavac-mali.jpg',
+    src: '/media/bottle-plavac-real.jpg',
   },
   'bottle-rose': {
     kind: 'image',
     ratio: '2/3',
-    tone: 'shade',
-    shot: 'Opolo Rosé bottle packshot, same setup.',
-    light: 'Soft studio light.',
+    tone: 'sun',
+    shot: 'Packshot from the estate label render.',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'A bottle of Vicelić Opolo Rosé, pale salmon in colour, in the cellar.',
-      hr: 'Boca vina Vicelić Opolo rosé, blijedo lososove boje, u podrumu.', // REVIEW
+      en: 'A bottle of Vicelić Opolo Rosé.',
+      hr: 'Boca vina Vicelić Opolo rosé.', // REVIEW
     },
-    src: '/media/bottle-opolo-rose.jpg',
+    src: '/media/bottle-rose-real.jpg',
   },
   'tasting-table': {
     kind: 'image',
@@ -221,26 +221,26 @@ export const imageSlots = {
   'dingac-slope': {
     kind: 'image',
     ratio: '3/2',
-    tone: 'sun',
-    shot: 'The Dingač slope running down to the sea (hero of the Dingač page).',
-    light: 'Full sun.',
+    tone: 'shade',
+    shot: 'Drone along the Dingač slope: vineyards between the mountain and the sea (estate photo DJI_0678).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'The vineyard slope of Dingač in full sun, running down to the sea.',
-      hr: 'Vinogradi Dingača na punom suncu, sve do mora.', // REVIEW
+      en: 'The Dingač slope from above: vineyards between the limestone mountain and the sea.',
+      hr: 'Obronak Dingača iz zraka: vinogradi između vapnenačke planine i mora.', // REVIEW
     },
-    src: '/media/dingac-slope-sea.jpg',
+    src: '/media/dingac-slope-drone.jpg',
   },
   'private-pour': {
     kind: 'image',
     ratio: '4/5',
-    tone: 'sun',
-    shot: 'Wine being poured into a glass during a private tasting.',
-    light: 'Soft daylight.',
+    tone: 'shade',
+    shot: 'Mateo pouring from a decanter at a tasting (estate photo _STO3584).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'Red wine being poured into a glass.',
-      hr: 'Točenje crnog vina u čašu.', // REVIEW
+      en: 'Mateo Vicelić pouring red wine from a decanter at a tasting on the terrace.',
+      hr: 'Mateo Vicelić toči crno vino iz dekantera na kušanju na terasi.', // REVIEW
     },
-    src: '/media/pouring-wine.jpg',
+    src: '/media/tasting-decanter-pour.jpg',
   },
   'guests-couple': {
     kind: 'image',
@@ -256,174 +256,39 @@ export const imageSlots = {
   },
   'gift-box': {
     kind: 'image',
-    ratio: '2/3',
+    ratio: '4/5',
     tone: 'shade',
-    shot: 'Wine in wooden gift boxes. TODO: replace with a real photo of the three-wine box before launch.',
-    light: 'Warm cellar light.',
+    shot: 'The three wines together (estate label render).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'Bottles of Vicelić Dingač in wooden gift boxes.',
-      hr: 'Boce vina Vicelić Dingač u drvenim poklon kutijama.', // REVIEW
+      en: 'The three Vicelić wines side by side: Dingač, Plavac Mali and Opolo Rosé.',
+      hr: 'Tri vina Vicelić jedno do drugoga: Dingač, Plavac mali i Opolo rosé.', // REVIEW
     },
-    src: '/media/gift-box-dingac.jpg',
-  },
-  'dingac-features': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'Dingač bottle with "single vineyard · limited · hand harvested" callouts. TODO: replace with a real photograph before launch.',
-    light: 'Cellar.',
-    alt: {
-      en: 'A bottle of Vicelić Dingač: single vineyard, limited, hand harvested.',
-      hr: 'Boca vina Vicelić Dingač: jedan položaj, ograničena količina, ručna berba.', // REVIEW
-    },
-    src: '/media/dingac-features.jpg',
-  },
-  'dingac-highlights': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'Dingač bottle with tasting characteristics. TODO: the "top 1%" claim on this image is unverified — replace or confirm before launch.',
-    light: 'Cellar.',
-    alt: {
-      en: 'A bottle of Vicelić Dingač with its tasting profile.',
-      hr: 'Boca vina Vicelić Dingač s profilom okusa.', // REVIEW
-    },
-    src: '/media/dingac-highlights.jpg',
+    src: '/media/three-bottles-dark.jpg',
   },
   'experience-hero': {
     kind: 'image',
     ratio: '16/9',
-    mobileRatio: '3/4',
-    tone: 'shade',
-    shot: 'The tasting terrace above the sea — hero of the Experience page.',
-    light: 'Afternoon.',
+    tone: 'sun',
+    shot: 'Vines and the sea from the tasting terrace (estate photo Dingač Medium).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'Vines and the tasting terrace above the Adriatic, an island on the horizon.',
-      hr: 'Loza i terasa za degustaciju iznad Jadrana, otok na obzoru.', // REVIEW
+      en: 'Young vines and the open sea seen from the tasting terrace on Dingač.',
+      hr: 'Mlada loza i otvoreno more s terase za kušanje na Dingaču.', // REVIEW
     },
-    src: '/media/terrace-sea-view.jpg',
-  },
-  'dingac-glow': {
-    kind: 'video',
-    ratio: '29/43',
-    tone: 'shade',
-    shot: 'Dingač bottle, label glowing (6 s loop). TODO: appears AI-generated, replace before launch.',
-    light: 'Cellar light.',
-    alt: {
-      en: 'A bottle of Vicelić Dingač, its gold label catching the light.',
-      hr: 'Boca vina Vicelić Dingač, zlatna etiketa hvata svjetlo.', // REVIEW
-    },
-    src: '/media/dingac-glow.mp4',
-    poster: '/media/dingac-glow-poster.jpg',
+    src: '/media/vidikovac-deck.jpg',
   },
   'three-wines': {
-    kind: 'video',
-    ratio: '29/43',
-    tone: 'shade',
-    shot: 'The three wines on a candlelit table (6 s loop). TODO: appears AI-generated, replace before launch.',
-    light: 'Cellar light.',
-    alt: {
-      en: 'The three Vicelić wines, Dingač, Plavac Mali and Opolo Rosé, on a candlelit table.',
-      hr: 'Tri vina Vicelić, Dingač, Plavac mali i Opolo rosé, na stolu uz svijeće.', // REVIEW
-    },
-    src: '/media/three-wines.mp4',
-    poster: '/media/three-wines-poster.jpg',
-  },
-  'dingac-trio': {
     kind: 'image',
-    ratio: '2/3',
+    ratio: '4/5',
     tone: 'shade',
-    shot: 'Three Dingač bottles spelling the name.',
-    light: 'Cellar light.',
+    shot: 'The three wines together on dark (estate label render).',
+    light: 'As supplied by the estate.',
     alt: {
-      en: 'Three bottles of Vicelić Dingač side by side.',
-      hr: 'Tri boce vina Vicelić Dingač jedna do druge.', // REVIEW
+      en: 'The three Vicelić wines: Dingač, Plavac Mali and Opolo Rosé.',
+      hr: 'Tri vina Vicelić: Dingač, Plavac mali i Opolo rosé.', // REVIEW
     },
-    src: '/media/dingac-trio.jpg',
-  },
-  'plavac-trio': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'Three Plavac Mali bottles spelling the name.',
-    light: 'Cellar light.',
-    alt: {
-      en: 'Three bottles of Vicelić Plavac Mali side by side.',
-      hr: 'Tri boce vina Vicelić Plavac mali jedna do druge.', // REVIEW
-    },
-    src: '/media/plavac-trio.jpg',
-  },
-  'rose-trio': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'Three Opolo Rosé bottles spelling the name.',
-    light: 'Cellar light.',
-    alt: {
-      en: 'Three bottles of Vicelić Opolo Rosé side by side.',
-      hr: 'Tri boce vina Vicelić Opolo rosé jedna do druge.', // REVIEW
-    },
-    src: '/media/rose-trio.jpg',
-  },
-  'dingac-organic': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'Certified organic Dingač infographic. Not used: its "only Dingač with eco certification" text is wrong.',
-    light: 'Cellar light.',
-    alt: {
-      en: 'A bottle of Vicelić Dingač with the EU organic logo: no synthetic pesticides, no herbicides, living soil.',
-      hr: 'Boca vina Vicelić Dingač s EU oznakom za ekološku proizvodnju: bez sintetičkih pesticida, bez herbicida, živo tlo.', // REVIEW
-    },
-    src: '/media/dingac-organic.jpg',
-  },
-  'dingac-notes': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'Dingač bottle with its tasting notes around it (proposal image, appears AI-generated).',
-    light: 'As supplied.',
-    alt: {
-      en: 'A bottle of Vicelić Dingač surrounded by its aromas: black cherry, plum, spice, Mediterranean herbs, tobacco, oak.',
-      hr: 'Boca vina Vicelić Dingač okružena svojim aromama: crna trešnja, šljiva, začini, mediteransko bilje, duhan, hrast.', // REVIEW
-    },
-    src: '/media/dingac-notes.jpg',
-  },
-  'rose-terrace': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'sun',
-    shot: 'Opolo Rosé on a sunny terrace with a glass and strawberries (proposal image, appears AI-generated).',
-    light: 'As supplied.',
-    alt: {
-      en: 'A bottle and a glass of Vicelić Opolo Rosé on a sunlit terrace above the sea, with strawberries and citrus peel.',
-      hr: 'Boca i čaša vina Vicelić Opolo rosé na sunčanoj terasi iznad mora, uz jagode i koricu naranče.', // REVIEW
-    },
-    src: '/media/rose-terrace.jpg',
-  },
-  'rose-notes': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'Opolo Rosé with tasting notes and pairings (proposal image, appears AI-generated).',
-    light: 'As supplied.',
-    alt: {
-      en: 'A bottle of Vicelić Opolo Rosé surrounded by its aromas: wild strawberries, citrus peel, Mediterranean herbs.',
-      hr: 'Boca vina Vicelić Opolo rosé okružena svojim aromama: šumske jagode, korica citrusa, mediteransko bilje.', // REVIEW
-    },
-    src: '/media/rose-notes.jpg',
-  },
-  'cellar-glass': {
-    kind: 'image',
-    ratio: '2/3',
-    tone: 'shade',
-    shot: 'A glass of Dingač in a candlelit stone cellar (proposal image, appears AI-generated; not a real person from the estate).',
-    light: 'As supplied.',
-    alt: {
-      en: 'A glass of red wine and a bottle of Vicelić Dingač in a candlelit stone cellar.',
-      hr: 'Čaša crnog vina i boca vina Vicelić Dingač u kamenom podrumu uz svijeće.', // REVIEW
-    },
-    src: '/media/cellar-glass.jpg',
+    src: '/media/three-bottles-dark.jpg',
   },
   'dingac-harvest': {
     kind: 'image',
@@ -472,6 +337,162 @@ export const imageSlots = {
       hr: 'Niski trsovi rastu iz bijelog kamenitog tla na Dingaču, gošća s čašom među njima, a iza more.', // REVIEW
     },
     src: '/media/dingac-stony-vines.jpg',
+  },
+  'dossier-dingac': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'shade',
+    shot: 'Designer render of the Dingač label across three bottles.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Three bottles of Vicelić Dingač, the gold brushstroke name running across them.',
+      hr: 'Tri boce vina Vicelić Dingač, zlatni potez imena preko sve tri.', // REVIEW
+    },
+    src: '/media/dingac-three-bottles.jpg',
+  },
+  'dossier-plavac': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'shade',
+    shot: 'Designer render of the Plavac Mali label across three bottles.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Three bottles of Vicelić Plavac Mali, the red brushstroke name running across them.',
+      hr: 'Tri boce vina Vicelić Plavac mali, crveni potez imena preko sve tri.', // REVIEW
+    },
+    src: '/media/plavac-three-bottles.jpg',
+  },
+  'dossier-rose': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Designer render of the Opolo label across three bottles.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Three bottles of Vicelić Opolo Rosé, the white brushstroke name running across them.',
+      hr: 'Tri boce vina Vicelić Opolo rosé, bijeli potez imena preko sve tri.', // REVIEW
+    },
+    src: '/media/rose-three-bottles.jpg',
+  },
+  'dingac-2021-stone': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Dingač 2021 and a glass on the stony red soil (estate shoot 21).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A bottle of Dingač 2021 and a glass of red wine on the stony red soil between the vines.',
+      hr: 'Boca Dingača 2021 i čaša crnog vina na kamenitoj crvenici među trsovima.', // REVIEW
+    },
+    src: '/media/dingac-2021-stone.jpg',
+  },
+  'cellar-bottles-barrel': {
+    kind: 'image',
+    ratio: '16/9',
+    tone: 'shade',
+    shot: 'Dingač and Plavac Mali bottles on a barrel in the stone cellar (estate photo IMAG1552).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Bottles of Dingač and Plavac Mali on an oak barrel in the stone cellar.',
+      hr: 'Boce Dingača i Plavca malog na hrastovoj bačvi u kamenom podrumu.', // REVIEW
+    },
+    src: '/media/cellar-bottles-barrel.jpg',
+  },
+  'rose-bottle-single': {
+    kind: 'image',
+    ratio: '1/2',
+    tone: 'sun',
+    shot: 'Single bottle of Opolo Rosé on white (estate photo).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A bottle of Vicelić Opolo Rosé.',
+      hr: 'Boca vina Vicelić Opolo rosé.', // REVIEW
+    },
+    src: '/media/rose-bottle-white.jpg',
+  },
+  'rose-toast-swing': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Two guests toasting with rosé on the swing bed above the sea (estate shoot 10).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Two guests toasting with glasses of rosé on a hanging day bed, the vineyards and the sea below.',
+      hr: 'Dvije gošće nazdravljaju rozeom na visećem ležaju, ispod vinogradi i more.', // REVIEW
+    },
+    src: '/media/rose-toast-swing.jpg',
+  },
+  'decanter-2020': {
+    kind: 'image',
+    ratio: '1/1',
+    tone: 'shade',
+    shot: 'Decanter World Wine Awards 2020 silver medal card for Dingač 2016 (estate material).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Decanter World Wine Awards 2020: silver medal and 90 points for Vicelić Dingač 2016.',
+      hr: 'Decanter World Wine Awards 2020: srebrna medalja i 90 bodova za Vicelić Dingač 2016.', // REVIEW
+    },
+    src: '/media/decanter-2020-silver.jpg',
+  },
+  'mateo-decanting': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'shade',
+    shot: 'Mateo with a decanter at a tasting (estate photo _STO3519).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Mateo Vicelić swirling red wine in a decanter at a tasting.',
+      hr: 'Mateo Vicelić vrti crno vino u dekanteru na kušanju.', // REVIEW
+    },
+    src: '/media/mateo-decanting.jpg',
+  },
+  'tasting-table-sun': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Pouring olive oil at the tasting table, a glass of red in the sun (estate photo _STO3562).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A glass of red wine on a sunlit table; olive oil is poured over dark chocolate beside it.',
+      hr: 'Čaša crnog vina na suncem obasjanom stolu; maslinovo ulje lijeva se preko tamne čokolade.', // REVIEW
+    },
+    src: '/media/tasting-table-sun.jpg',
+  },
+  'vines-golden-hour': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Gobelet vines on stony ground at golden hour, the sea and an islet below (estate photo _STO3609).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Low gobelet vines on white stony ground in the evening light, the sea and a small islet below.',
+      hr: 'Niski trsovi u gobeletu na bijelom kamenitom tlu u večernjem svjetlu, ispod more i otočić.', // REVIEW
+    },
+    src: '/media/vines-golden-hour.jpg',
+  },
+  'vines-limestone-cliffs': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Vines under the white limestone cliffs of the ridge (estate photo _STO3383).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Vines in full leaf under the white limestone cliffs of the Dingač ridge.',
+      hr: 'Loza u punom listu ispod bijelih vapnenačkih litica grebena Dingača.', // REVIEW
+    },
+    src: '/media/vines-limestone-cliffs.jpg',
+  },
+  'vine-flowering': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Plavac Mali in flower, close up (estate photo _STO3348).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A Plavac Mali grape cluster in flower, close up.',
+      hr: 'Grozd plavca malog u cvatu, izbliza.', // REVIEW
+    },
+    src: '/media/vine-flowering.jpg',
   },
 } satisfies Record<string, ImageSlotDef>;
 

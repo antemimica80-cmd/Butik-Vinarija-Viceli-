@@ -12,7 +12,7 @@ export const wines = [
     vintage: 'TBD',
     price: 'TBD',
     bottleSlot: 'bottle-dingac',
-    dossierSlot: 'dingac-glow',
+    dossierSlot: 'dossier-dingac',
     summary: {
       en: 'The estate wine, certified organic. Old gobelet vines on shallow red soil and white stone, above the sea.',
       hr: 'Vino imanja, ekološki certificirano. Stari trsovi u gobeletu na plitkoj crvenici i bijelom kamenu, iznad mora.', // REVIEW
@@ -54,6 +54,7 @@ export const wines = [
     vintage: 'TBD',
     price: 'TBD',
     bottleSlot: 'bottle-plavac',
+    dossierSlot: 'dossier-plavac',
     summary: {
       en: 'Light, almost translucent. The terroir at its most direct. Serve it slightly cool.',
       hr: 'Lagano, gotovo prozirno. Terroir u najizravnijem obliku. Poslužite lagano rashlađeno.', // REVIEW
@@ -75,14 +76,14 @@ export const wines = [
       bottles: 3500,
     },
     tasting: {
-      en: 'Light body. Red fruit and herbs. Minimal tannin. Very drinkable.',
-      hr: 'Lagano tijelo. Crveno voće i bilje. Minimalni tanini. Vrlo pitko.', // REVIEW
+      en: 'Light in body, almost transparent in colour. Lots of red fruit and herbs, minimal tannin. A summer red that can be served chilled.',
+      hr: 'Lagano tijelo, gotovo prozirna boja. Puno crvenog voća i bilja, minimalno tanina. Ljetno crno vino koje se može poslužiti rashlađeno.', // REVIEW
     },
     serve: {
       glass: { en: 'Burgundy glass', hr: 'Čaša za burgundac' }, // REVIEW
       temperature: '15 °C',
       pairing: { en: 'Tuna steak', hr: 'Odrezak tune' }, // REVIEW
-      ageing: { en: 'Drink now', hr: 'Za piti sada' }, // REVIEW
+      ageing: { en: 'Ready to drink. Will keep.', hr: 'Spremno sada. Može odležati.' }, // REVIEW
     },
   },
   {
@@ -92,7 +93,7 @@ export const wines = [
     vintage: 'TBD',
     price: 'TBD',
     bottleSlot: 'bottle-rose',
-    dossierSlot: 'rose-terrace',
+    dossierSlot: 'dossier-rose',
     summary: {
       en: 'Plavac Mali, pale and dry. Limestone terraces, a short time on the skins.',
       hr: 'Plavac mali, blijed i suh. Vapnenačke terase, kratka maceracija.', // REVIEW
@@ -111,8 +112,8 @@ export const wines = [
       bottles: 2500,
     },
     tasting: {
-      en: 'Pale salmon. Wild strawberry, rose petal, citrus peel, Mediterranean herbs. Crisp, mineral, an elegant finish.',
-      hr: 'Blijedo lososova boja. Šumska jagoda, latica ruže, korica citrusa, mediteransko bilje. Svježe, mineralno, elegantan završetak.', // REVIEW
+      en: 'Bright, pale salmon. Wild strawberries, rose petals, citrus peel and a touch of Mediterranean herbs. Crisp and refreshing, juicy red berries over a subtle mineral backbone; medium acidity, an elegant finish.',
+      hr: 'Svijetla, blijedo lososova boja. Šumske jagode, latice ruže, korica citrusa i dašak mediteranskog bilja. Svježe i pitko, sočno crveno bobičasto voće uz suptilnu mineralnost; srednja kiselost, elegantan završetak.', // REVIEW
     },
     serve: {
       glass: { en: 'Tulip glass', hr: 'Čaša u obliku tulipana' }, // REVIEW
@@ -134,8 +135,8 @@ export const winesCopy = {
     eyebrow: { en: 'The Wines', hr: 'Vina' },
     title: { en: 'Three wines. One grape. No shortcuts.', hr: 'Tri vina. Jedna sorta. Bez prečaca.' }, // REVIEW
     lede: {
-      en: 'Certified organic Plavac Mali from three grounds of the same family: the steep stone of Dingač, a deeper red soil, and limestone terraces. Wild yeast, nothing added, very little of each — shipped from the estate across Croatia and the EU.',
-      hr: 'Ekološki certificiran plavac mali s tri tla iste obitelji: strmi kamen Dingača, dublja crvenica i vapnenačke terase. Divlji kvasci, ništa dodano, vrlo malo svakoga — šaljemo s imanja diljem Hrvatske i EU.', // REVIEW
+      en: 'Plavac Mali from three grounds of the same family: the steep stone of Dingač, a deeper red soil, and limestone terraces. Wild yeast, nothing added, very little of each — shipped from the estate across Croatia and the EU. Dingač and Plavac Mali are certified organic.',
+      hr: 'Plavac mali s tri tla iste obitelji: strmi kamen Dingača, dublja crvenica i vapnenačke terase. Divlji kvasci, ništa dodano, vrlo malo svakoga — šaljemo s imanja diljem Hrvatske i EU. Dingač i Plavac mali ekološki su certificirani.', // REVIEW
     },
     open: { en: 'View & buy', hr: 'Pogledajte i kupite' }, // REVIEW
     total: { en: 'bottles in all, the three wines together', hr: 'boca ukupno, sva tri vina zajedno' }, // REVIEW
@@ -168,6 +169,11 @@ export const winesCopy = {
   method: {
     en: 'Certified organic · Hand-harvested · Wild yeast · No enzymes, no additives',
     hr: 'Ekološki certificirano · Ručna berba · Divlji kvasci · Bez enzima i dodataka', // REVIEW
+  },
+  /** For a wine that is not on the organic certificate (Opolo Rosé, Dec 2026). */
+  methodUncertified: {
+    en: 'Hand-harvested · Wild yeast · No enzymes, no additives',
+    hr: 'Ručna berba · Divlji kvasci · Bez enzima i dodataka', // REVIEW
   },
   bottlesLine: { en: 'bottles.', hr: 'boca.' },
   worldwide: { en: 'Worldwide.', hr: 'Na cijelom svijetu.' }, // REVIEW

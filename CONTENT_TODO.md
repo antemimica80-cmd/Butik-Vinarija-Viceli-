@@ -4,27 +4,13 @@ Everything below is a placeholder or an unverified fact. Nothing here should go 
 Legend: 🔴 blocks launch · 🟡 needed for a convincing proposal · ⚪ nice to have
 
 ## Photography & video (content/image-slots.ts)
-Real photography only. Drop files into `public/media/` and set `src` on the slot.
-
-✅ In use: aerial of Dingač (hero), terrace & sea (ridge), slope to the sea (tunnel exit, Dingač hero),
-guests toasting (The Terroir), cheese & prosciutto (Keeper's Table), pouring wine (Dingač Private);
-a couple toasting is uploaded and not yet placed.
-- 🟡 Higher-resolution originals (current files are ~1180 px wide; the hero is shown up to 1440+ px)
-- 🔴 The bottle, gift-box and "Dingač highlights" images appear AI-generated (label typos such as "VEHUNSKO", 1024×1536). Used in the proposal at the owner's request — replace with real packshots before launch. The "top 1% of all wines" claim on dingac-highlights.jpg is unverified.
-- 🔴 The two videos (Dingač glowing label, three wines on a table), the three "trio" images also appear AI-generated (the "Certified organic" infographic has been removed; a typographic "What is not in the bottle" card replaces it). Used in the proposal at the owner's request — replace before launch.
-- 🔴 Four more proposal images (28 Sep) also appear AI-generated: `dingac-notes` and `rose-notes` (tasting-note posters, dossier galleries), `rose-terrace` (main image on the Opolo Rosé page), `cellar-glass` (Wines page header — the man shown is not from the estate; do not present him as the winemaker). Labels on them read "2013"; the rosé poster lists notes not in our tasting note (cherry & red currant, saline minerality, orange blossom). Replace before launch.
-- ⚠️ Corrected (24 Nov 2026): Vicelić is NOT the only certified organic Dingač. The site now says "certified organic Dingač" only — never claim exclusivity. 🔴 Add certifying body + certificate number (history-claims.ts → organic-certified) and to the imprint.
-- 🔴 Who is the man serving cheese in `serving-cheese-prosciutto.jpg`? (Not labelled as Mateo until confirmed.)
-- ✅ Logo seal in use (header, age gate, footer, favicon). ⚪ A vector (SVG) version would be sharper at large sizes
-- 🟡 `hero-video` — ridge-to-sea descent, 12–20 s loop (the aerial still is used until then)
-- ✅ Real Dingač photos in use (28 Sep): harvest on the slope (I · Terroir), stony ground with vines (II · Stone), vines above the sea (III · Three suns), tasting in the vineyard (Dingač Private). `IMG_7075` is only 800 px wide — a larger original would be sharper. Permission/credit still needed. ⚪ `stone-macro`, `vine-gobelet` no longer shown
-- 🟡 `tunnel-interior` — the Dingač tunnel
-- ✅ `mateo-portrait` in use (uploaded photo, cropped to 4:5; ~990 px wide — a larger original would be sharper). 🟡 `hands-harvest`, `cellar-barrels`
-- 🟡 `bottle-dingac`, `bottle-plavac`, `bottle-rose` — straight packshots
-- 🟡 `road-peljesac`
-- ⚪ `archive-1935` — only if a real document or photograph exists
-- 🔴 Written permission to use every photo (photographer credit if required)
-- ⚪ Estate logo as SVG (the site currently uses a typographic wordmark)
+✅ Dec 2026: every AI-generated image and video has been removed. All photos now come from the owner's
+Google Drive folder "Vicelić" (drone shots of Dingač, tasting terrace, cellar, Mateo, real bottle packshots).
+- 🔴 Written permission / photographer credit for the Drive photos (several look like a professional shoot)
+- 🟡 Full-size originals: Drive files over 10 MB could not be downloaded (pro-shoot originals, packshot JPGs) — the site uses the "Medium/Small" exports. Share the large files another way for sharper hero images.
+- 🟡 `hero-video` — the 54 MB helicopter video on Drive could not be downloaded; a 12–20 s cut (≤ 8 MB) would work as the home hero
+- ⚪ Not used on purpose: the car shoot photos (off-brand), the "Kvarner Trophy" promo poster (looks AI-made)
+- ⚪ Estate logo as SVG; `tunnel-interior`, `road-peljesac`, `archive-1935` still missing
 
 ## Estate facts (content/site.ts)
 - 🔴 OIB for the imprint and invoices
@@ -35,13 +21,13 @@ a couple toasting is uploaded and not yet placed.
 
 ## History claims (content/history-claims.ts)
 Each claim has a `source` field (currently TODO) and `verified: false`. The home page shows them as written — confirm or correct the wording, too.
-- 🔴 1935: Vicelić wine exported to Prague
-- 🔴 1961: Dingač, the first Croatian wine with a protected designation of origin
+- ✅ 1935 Prague export, 1836 cadastre ("Dingač Superior"), WWII stop, 2008 return, 4th generation — from Slobodna Dalmacija (11 Feb 2024)
+- ✅ Organic since 2017 — certificate HR-EKO-04.191-0001428.2025.001 (Biotechnicon), valid to 31 Dec 2026
+- 🔴 1961 vs 1962: the site says Dingač was protected in 1961; Slobodna Dalmacija says 1962 — confirm
 - 🔴 1973: growers dig the Dingač tunnel by hand
 - 🔴 Dr. Nikola Mirošević's research on Dingač
 - 🔴 19th-century trade of Dingač wine to Bordeaux for blending
-- 🟡 Years Mateo replanted and revived the vineyards
-- 🟡 Mateo's own words for a quote on the Family page
+- ✅ Mateo's quote (Slobodna Dalmacija 2024) is on the Family page
 - 🟡 Altitude range of the slope used by "the descent" (currently 350 m → 0 m)
 
 ## Tastings (content/experiences.ts, content/availability.ts, content/booking.ts)
@@ -63,9 +49,13 @@ Proposal values chosen for the pitch. The owner must confirm them all.
 - 🟡 Trade enquiries: who answers, and the promised reply time (one working day)
 
 ## Wines & shop (stages 5–6)
-- 🔴 Bottle prices — proposal values in content/products.ts: Dingač €55, Plavac Mali €28, Opolo Rosé €22
+- ✅ Bottle prices from the owner: Dingač €30, Plavac Mali €15, Opolo Rosé €15
+- 🔴 The organic certificate covers Dingač and Plavac Mali, NOT the rosé — the site says so. Confirm or send the rosé certificate.
+- 🔴 Kvarner Trophy — only seen on a promo graphic; send the official certificate to list it
+- 🟡 Dingač Selekcija (~400 bottles) — add to the shop?
+- ✅ Press: Decanter (DWWA 2020 Silver 90 pts; 2015 "30 offbeat buys"; 2022 88 pts), Berry Bros & Rudd quotes
 - 🔴 Cases are priced as n × bottle (no discount) — confirm, or set a case discount
-- 🔴 Gift box: name ("The Three Suns Box" is a proposal), price (proposal €115), photo
+- 🔴 Gift box: three bottles, proposal price €60 — confirm price and packaging
 - 🔴 Current vintage for each wine
 - 🔴 Stock counts (proposal: 600 / 300 / 240 bottles in content/products.ts)
 - 🔴 Shipping rates — proposal in content/shipping.ts: Croatia €7 (free from 6 bottles), EU €25; courier and parcel limits (36 HR / 18 EU bottles)
@@ -78,8 +68,7 @@ Proposal values chosen for the pitch. The owner must confirm them all.
 ## Dingač & Family pages (content/dingac.ts, content/family.ts)
 - 🔴 Sources for the footnoted claims on /dingac (the Sources list shows "to be added" until then)
 - 🟡 Confirm the descriptive copy: "too steep for machines", gobelet training, roots in rock, the stone giving heat back at night
-- 🔴 Mateo's own words for the quote on /family (clearly marked placeholder)
-- 🔴 Years for "The return" (replanting) and organic certification (shown as "year TBD")
+- ✅ Mateo's quote, the 2008 return and the 2017 certification are in place
 - 🟡 Confirm "war and collectivisation" as the family's story, in those words
 - 🟡 Archive document or photo for 1935, if one exists
 
@@ -95,7 +84,7 @@ Proposal values chosen for the pitch. The owner must confirm them all.
 
 ## Legal (content/legal.ts — drafts, shown with a "draft for review" notice)
 - 🔴 Lawyer review of all four pages: terms of purchase & booking, privacy, cookies, imprint
-- 🔴 OIB, MIBPG, VAT ID, organic certification body and certificate number (imprint)
+- 🔴 OIB, MIBPG, VAT ID (certificate body and number are now in the imprint)
 - 🔴 Courier and delivery times; retention period for accounting records (with the accountant)
 - 🔴 Hosting / database providers to name in the privacy policy
 - 🟡 "Last updated" dates

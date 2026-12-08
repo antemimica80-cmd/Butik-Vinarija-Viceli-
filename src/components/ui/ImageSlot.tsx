@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 import { imageSlots, type ImageSlotId } from '@content/image-slots';
+import type { ImageSlotDef } from '@/lib/content-schema';
 import { BASE_PATH } from '@/lib/static';
 import { Zoom } from './Zoom';
 
@@ -36,7 +37,7 @@ type Props = {
  */
 export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill, compact, labelTop, bare, ratio, zoom }: Props) {
   const locale = useLocale() as 'en' | 'hr';
-  const slot = imageSlots[id];
+  const slot: ImageSlotDef = imageSlots[id];
   const style = {
     '--r': ratio ?? slot.ratio,
     '--rm': ratio ?? ('mobileRatio' in slot ? slot.mobileRatio : slot.ratio),

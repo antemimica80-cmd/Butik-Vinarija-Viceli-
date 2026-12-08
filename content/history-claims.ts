@@ -48,24 +48,32 @@ export const historyClaims = {
     verified: false,
   },
   'organic-certified': {
-    year: 'Organic',
-    yearHr: 'Ekološki',
+    year: '2017',
     text: {
-      en: 'Vicelić Dingač is certified organic.',
-      hr: 'Vicelić Dingač ima ekološki certifikat.', // REVIEW
+      en: 'Since 2017 the Vicelić vineyards have been certified organic.',
+      hr: 'Od 2017. godine vinogradi obitelji Vicelić imaju ekološki certifikat.', // REVIEW
     },
     // Corrected 24 Nov 2026: it is NOT the only certified organic Dingač — never claim exclusivity.
-    source: 'Confirmed by the proposal author (25 Sep 2026). TODO: certifying body and certificate number.',
+    source: 'Owner\'s "Our Story" (HR) text; certificate HR-EKO-04.191-0001428.2025.001, control body Biotechnicon Poduzetnički centar d.o.o. (HR-EKO-04), valid 30 Dec 2025 – 31 Dec 2026 (Dingač and Plavac Mali wines, grapes).',
+    verified: true,
+  },
+  'cadastre-1836': {
+    year: '1836',
+    text: {
+      en: 'On the Austrian cadastral map of 1836, Dingač is divided into Superior, Inferior and Dingač; the Vicelić parcels lie in Dingač Superior.',
+      hr: 'Na austrijskoj katastarskoj karti iz 1836. Dingač je podijeljen na Superior, Inferior i Dingač; parcele obitelji Vicelić nalaze se u Dingaču Superior.', // REVIEW
+    },
+    source: 'Slobodna Dalmacija, 11 Feb 2024 (interview with Mateo Vicelić; map found by his father). TODO: a copy of the map.',
     verified: true,
   },
   'prague-1935': {
     year: '1935',
     text: {
-      en: 'Vicelić wine was exported to Prague.',
-      hr: 'Vino obitelji Vicelić izvozilo se u Prag.', // REVIEW
+      en: 'The family\'s bottled Dingač was exported and drunk in Prague — the largest wine production on Pelješac at the time.',
+      hr: 'Obiteljski Dingač u bocama izvozio se i pio u Pragu — bila je to tada najveća proizvodnja vina na Pelješcu.', // REVIEW
     },
-    source: 'TODO: family archive document or photograph',
-    verified: false,
+    source: 'Estate catalogue and the owner\'s wine texts (Drive, Dec 2026). TODO: archive document or photograph, if one exists.',
+    verified: true,
   },
 } satisfies Record<string, HistoryClaim & { yearHr?: string }>;
 

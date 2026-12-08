@@ -1,0 +1,78 @@
+/**
+ * Awards and press — only what the estate's own material documents (owner's Drive, Dec 2026).
+ * Each entry names its source. Do not add an award without a certificate or a publication.
+ * Not used: "Kvarner Eco Wine Trophy 2021" — only an unofficial promo graphic exists so far (CONTENT_TODO).
+ */
+type L = { en: string; hr: string };
+
+export type Accolade = { source: string; year: string; title: L; detail: L; wine: string };
+
+export const accolades: Accolade[] = [
+  {
+    source: 'Decanter World Wine Awards',
+    year: '2020',
+    title: { en: 'Silver medal · 90 points', hr: 'Srebrna medalja · 90 bodova' },
+    detail: { en: 'Dingač 2016', hr: 'Dingač 2016' },
+    wine: 'dingac',
+  },
+  {
+    source: 'Decanter',
+    year: '2015',
+    title: { en: '“30 offbeat buys to broaden your horizons” · 90+', hr: '„30 neobičnih vina za šire vidike” · 90+' }, // REVIEW
+    detail: { en: 'Dingač 2011 · 17.25/20, chosen by Christelle Guibert', hr: 'Dingač 2011 · 17,25/20, izbor Christelle Guibert' },
+    wine: 'dingac',
+  },
+  {
+    source: 'Decanter',
+    year: '2022',
+    title: { en: '88 points', hr: '88 bodova' },
+    detail: { en: 'Dingač 2018', hr: 'Dingač 2018' },
+    wine: 'dingac',
+  },
+];
+
+export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' };
+
+/** Quotes as printed in the estate catalogue (English originals; typos in the catalogue corrected). */
+export const pressQuotes: PressQuote[] = [
+  {
+    quote: 'A full-bodied red wine made from the local Plavac Mali grape, a parent of Zinfandel. Red plum fruit, nuanced spice and oak are underpinned by a firm but ripe tannic structure. A real find from Croatia’s beautiful limestone coast.',
+    author: 'Martin Hudson',
+    role: 'Berry Bros & Rudd',
+    wine: 'dingac',
+  },
+  {
+    quote: 'This fascinating spicy cherry-fruited red with its raisiny sweetness is made from the Plavac Mali grape grown on the Pelješac peninsula on high limestone slopes.',
+    author: 'Rose Murray Brown',
+    role: 'Master of Wine',
+    wine: 'dingac',
+  },
+  {
+    quote: 'Mateo Vicelić has dedicated himself to revitalising his limestone vineyards. … This medium-bodied red from the Plavac Mali grape … displays plums, blackberries and a spicy perfume. It has a tannic structure backed up by dark cherry characters and a breezy freshness.',
+    author: 'Christelle Guibert',
+    role: 'Decanter, February 2015',
+    wine: 'dingac',
+  },
+  {
+    quote: 'Bright red fruit aromas explode from the glass. Slightly slower to reveal itself is an attractive herbal note, redolent of oregano and green tea. Fresh acidity and minimal tannins make the palate lithe, limber and refreshing.',
+    author: 'Will Heslop',
+    role: 'Berry Bros & Rudd, wine buyer',
+    wine: 'plavac-mali',
+  },
+  {
+    quote: 'A lightning bolt in the shape of a refreshing palate, expressive acidity and fresh fruit tones of sour cherry, ripe plum, blueberry and blackcurrant.',
+    author: 'Grape Nomad',
+    role: 'Wine review',
+    wine: 'plavac-mali',
+  },
+];
+
+export const pressCopy = {
+  eyebrow: { en: 'Recognition', hr: 'Priznanja' },
+  title: { en: 'Noticed far from Pelješac.', hr: 'Zapaženo daleko od Pelješca.' }, // REVIEW
+  stockist: {
+    en: 'In London, Vicelić Dingač is sold by Berry Bros & Rudd.',
+    hr: 'U Londonu Vicelić Dingač prodaje Berry Bros & Rudd.', // REVIEW
+  },
+  quotes: { en: 'What they wrote', hr: 'Što su napisali' }, // REVIEW
+};
