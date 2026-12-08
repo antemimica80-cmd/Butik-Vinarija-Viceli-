@@ -22,8 +22,10 @@ HOUSE = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'vidikovac-slope.jpg
          'vidikovac-deck.jpg', 'vines-golden-hour.jpg', 'vines-limestone-cliffs.jpg', 'vine-flowering.jpg',
          'mateo-tasting.jpg', 'mateo-decanting.jpg', 'tasting-decanter-pour.jpg', 'tasting-table-sun.jpg',
          'dingac-2021-stone.jpg', 'rose-toast-swing.jpg', 'dingac-pour-vineyard.jpg',
-         'cellar-dingac-formats.jpg', 'cellar-bottles-barrel.jpg')
-HAZY = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'vidikovac-slope.jpg', 'vidikovac-vineyard.jpg')
+         'cellar-dingac-formats.jpg', 'cellar-bottles-barrel.jpg',
+         'vines-sea-islands.jpg', 'toast-over-sea.jpg', 'vineyard-pour.jpg',
+         'aerial-coast.jpg', 'aerial-terraces.jpg', 'aerial-ridge.jpg', 'aerial-sea.jpg', 'vine-tendril.jpg', 'vines-to-sea.jpg')
+HAZY = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'aerial-coast.jpg', 'aerial-terraces.jpg', 'aerial-ridge.jpg', 'aerial-sea.jpg', 'vidikovac-slope.jpg', 'vidikovac-vineyard.jpg')
 
 def grade(im, name=''):
     im = ImageOps.exif_transpose(im).convert('RGB')
@@ -63,6 +65,15 @@ for src, name, w in [
     ('cellar-imag1552.jpg', 'cellar-bottles-barrel.jpg', 1600),
     ('decanter-2020.jpg', 'decanter-2020-silver.jpg', 1000),
     ('rose-bottle.jpg', 'rose-bottle-white.jpg', 1000),
+    ('STO3611.jpg', 'vines-sea-islands.jpg', 1280),
+    ('shoot-15-toast.jpg', 'toast-over-sea.jpg', 1200),
+    ('shoot-8-pour.jpg', 'vineyard-pour.jpg', 1200),
+    ('DJI_0677.jpg', 'aerial-coast.jpg', 1600),
+    ('DJI_0668s.jpg', 'aerial-terraces.jpg', 1600),
+    ('DJI_0664s.jpg', 'aerial-ridge.jpg', 1600),
+    ('DJI_0679.jpg', 'aerial-sea.jpg', 1600),
+    ('sto3298-tendril.jpg', 'vine-tendril.jpg', 1600),
+    ('sto3470-vines-sea.jpg', 'vines-to-sea.jpg', 1600),
     ('dingac-web.png', 'dingac-three-bottles.jpg', 1024),
     ('plavac-web.png', 'plavac-three-bottles.jpg', 1024),
     ('rose-web.png', 'rose-three-bottles.jpg', 1024),

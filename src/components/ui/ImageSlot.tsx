@@ -3,7 +3,7 @@ import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 import { imageSlots, type ImageSlotId } from '@content/image-slots';
 import type { ImageSlotDef } from '@/lib/content-schema';
-import { BASE_PATH } from '@/lib/static';
+import { mediaUrl } from '@/lib/static';
 import { Zoom } from './Zoom';
 
 const toneClass = {
@@ -45,7 +45,7 @@ export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill,
   const frame = fill ? 'absolute inset-0' : 'relative aspect-[var(--rm)] md:aspect-[var(--r)]';
 
   if (slot.src && slot.kind === 'video') {
-    const poster = 'poster' in slot && slot.poster ? `${BASE_PATH}${slot.poster}` : undefined;
+    const poster = 'poster' in slot && slot.poster ? mediaUrl(slot.poster) : undefined;
     return (
       <div className={`${frame} overflow-hidden bg-basalt ${className}`} style={style}>
         {poster && <Image src={poster} alt="" fill sizes={sizes} priority={priority} className="object-cover" aria-hidden />}
@@ -60,8 +60,8 @@ export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill,
           aria-label={slot.alt[locale]}
         >
           {/* H.264 for Safari/Chrome, VP9 fallback for browsers without H.264 */}
-          <source src={`${BASE_PATH}${slot.src}`} type="video/mp4" />
-          <source src={`${BASE_PATH}${slot.src.replace(/\.mp4$/, '.webm')}`} type="video/webm" />
+          <source src={mediaUrl(slot.src)} type="video/mp4" />
+          <source src={mediaUrl(slot.src.replace(/\.mp4$/, '.webm'))} type="video/webm" />
         </video>
       </div>
     );
@@ -70,12 +70,12 @@ export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill,
   if (slot.src) {
     const image = (
       <div className={`${frame} overflow-hidden ${className}`} style={style}>
-        <Image src={`${BASE_PATH}${slot.src}`} alt={slot.alt[locale]} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={mediaUrl(slot.src)} alt={slot.alt[locale]} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     );
     if (!zoom || fill) return image;
     return (
-      <Zoom src={`${BASE_PATH}${slot.src}`} alt={slot.alt[locale]} group={typeof zoom === 'string' ? zoom : undefined}>
+      <Zoom src={mediaUrl(slot.src)} alt={slot.alt[locale]} group={typeof zoom === 'string' ? zoom : undefined}>
         {image}
       </Zoom>
     );

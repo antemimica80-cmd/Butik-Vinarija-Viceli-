@@ -246,13 +246,13 @@ export const imageSlots = {
     kind: 'image',
     ratio: '4/5',
     tone: 'sun',
-    shot: 'Two guests toasting under the wooden roof of the terrace.',
+    shot: 'Two glasses of red raised over the vines and the sea (estate photo shoot).',
     light: 'Soft daylight.',
     alt: {
-      en: 'Two guests toasting with red wine under the terrace roof.',
-      hr: 'Dvoje gostiju nazdravlja crnim vinom pod krovom terase.', // REVIEW
+      en: 'Two glasses of red wine raised in a toast above the vines, the sea below.',
+      hr: 'Dvije čaše crnog vina podignute u zdravici iznad trsova, ispod njih more.', // REVIEW
     },
-    src: '/media/guests-toast-couple.jpg',
+    src: '/media/toast-over-sea.jpg',
   },
   'gift-box': {
     kind: 'image',
@@ -290,53 +290,17 @@ export const imageSlots = {
     },
     src: '/media/three-bottles-dark.jpg',
   },
-  'dingac-harvest': {
-    kind: 'image',
-    ratio: '3/2',
-    tone: 'sun',
-    shot: 'Harvest on the Dingač slope: a picker carrying a full sack up through the vines, the sea below.',
-    light: 'Natural daylight.',
-    alt: {
-      en: 'A picker carrying a full sack of grapes up the steep Dingač slope, the sea and the mountains behind.',
-      hr: 'Berač nosi punu vreću grožđa uz strmi obronak Dingača, iza njega more i planine.', // REVIEW
-    },
-    src: '/media/dingac-harvest.jpg',
-  },
-  'dingac-vines-sea': {
-    kind: 'image',
-    ratio: '4/3',
-    tone: 'sun',
-    shot: 'Young Plavac Mali vines above the Adriatic on a clear day.',
-    light: 'Natural daylight.',
-    alt: {
-      en: 'Young Plavac Mali vines on Dingač above the blue Adriatic, islands on the horizon.',
-      hr: 'Mladi trsovi plavca malog na Dingaču iznad plavog Jadrana, otoci na obzoru.', // REVIEW
-    },
-    src: '/media/dingac-vines-sea.jpg',
-  },
   'vineyard-tasting': {
     kind: 'image',
     ratio: '4/5',
     tone: 'sun',
-    shot: 'Tasting among the vines on the slope.',
+    shot: 'A glass poured in the vineyard (estate photo shoot).',
     light: 'Natural daylight.',
     alt: {
-      en: 'Two people tasting wine among the vines on the slope, the mountain behind.',
-      hr: 'Dvoje ljudi kuša vino među trsovima na obronku, iza njih planina.', // REVIEW
+      en: 'Red wine poured for a guest in a white dress, sitting among the Dingač vines.',
+      hr: 'Crno vino toči se gošći u bijeloj haljini koja sjedi među trsovima Dingača.', // REVIEW
     },
-    src: '/media/vineyard-tasting.jpg',
-  },
-  'dingac-stony-vines': {
-    kind: 'image',
-    ratio: '4/5',
-    tone: 'sun',
-    shot: 'Vines growing out of white stony ground above the sea; a guest tasting among them.',
-    light: 'Natural daylight.',
-    alt: {
-      en: 'Low vines growing out of white, stony ground on Dingač, a guest with a glass among them and the sea beyond.',
-      hr: 'Niski trsovi rastu iz bijelog kamenitog tla na Dingaču, gošća s čašom među njima, a iza more.', // REVIEW
-    },
-    src: '/media/dingac-stony-vines.jpg',
+    src: '/media/vineyard-pour.jpg',
   },
   'dossier-dingac': {
     kind: 'image',
@@ -493,6 +457,90 @@ export const imageSlots = {
       hr: 'Grozd plavca malog u cvatu, izbliza.', // REVIEW
     },
     src: '/media/vine-flowering.jpg',
+  },
+  'aerial-coast': {
+    kind: 'image',
+    ratio: '16/9',
+    tone: 'sun',
+    shot: 'Drone view along the Dingač coast at midday (estate photo DJI_0677).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'The Dingač vineyards from the air, the coast and open sea stretching west.',
+      hr: 'Vinogradi Dingača iz zraka, obala i otvoreno more prema zapadu.', // REVIEW
+    },
+    src: '/media/aerial-coast.jpg',
+  },
+  'aerial-terraces': {
+    kind: 'image',
+    ratio: '16/9',
+    tone: 'sun',
+    shot: 'Drone view straight down on the terraces and tracks of Dingač (estate photo DJI_0668).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'The terraced vineyards and dirt tracks of Dingač seen from above, the sea at the edge.',
+      hr: 'Terase i makadamski putovi Dingača odozgo, na rubu more.', // REVIEW
+    },
+    src: '/media/aerial-terraces.jpg',
+  },
+  'aerial-ridge': {
+    kind: 'image',
+    ratio: '4/3',
+    tone: 'sun',
+    shot: 'Drone view of the ridge and vineyards falling to the sea (estate photo DJI_0664).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'The green ridge of Dingač above the sea, from the air.',
+      hr: 'Zeleni greben Dingača iznad mora, iz zraka.', // REVIEW
+    },
+    src: '/media/aerial-ridge.jpg',
+  },
+  'aerial-sea': {
+    kind: 'image',
+    ratio: '4/3',
+    tone: 'sun',
+    shot: 'Drone view of the sea and the vineyard edge (estate photo DJI_0679).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Calm sea below the vineyard slope of Dingač, an islet near the shore.',
+      hr: 'Mirno more ispod vinograda Dingača, otočić uz obalu.', // REVIEW
+    },
+    src: '/media/aerial-sea.jpg',
+  },
+  'vine-tendril': {
+    kind: 'image',
+    ratio: '4/3',
+    tone: 'sun',
+    shot: 'A young vine shoot above the sea (estate photo _STO3298).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A young vine shoot reaching up, the sea and the vineyard behind.',
+      hr: 'Mladi izdanak loze, iza njega more i vinograd.', // REVIEW
+    },
+    src: '/media/vine-tendril.jpg',
+  },
+  'vines-to-sea': {
+    kind: 'image',
+    ratio: '16/9',
+    tone: 'sun',
+    shot: 'Rows of vines running down to the sea (estate photo _STO3470).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Vines in full leaf running down the slope towards the sea.',
+      hr: 'Trsovi u punom listu spuštaju se obronkom prema moru.', // REVIEW
+    },
+    src: '/media/vines-to-sea.jpg',
+  },
+  'vines-sea-islands': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Vines on the Dingač slope above the sea and the islands (estate photo STO3611).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Low gobelet vines on the Dingač slope, the open sea and the islands beyond.',
+      hr: 'Niski trsovi u gobeletu na obronku Dingača, iza njih otvoreno more i otoci.', // REVIEW
+    },
+    src: '/media/vines-sea-islands.jpg',
   },
 } satisfies Record<string, ImageSlotDef>;
 

@@ -75,6 +75,7 @@ try {
       NEXT_PUBLIC_STATIC_EXPORT: '1',
       NEXT_PUBLIC_BASE_PATH: basePath,
       NEXT_PUBLIC_SITE_URL: siteUrl,
+      NEXT_PUBLIC_MEDIA_VERSION: execSync('git rev-parse --short HEAD').toString().trim() || String(Date.now()),
     },
   });
 } finally {

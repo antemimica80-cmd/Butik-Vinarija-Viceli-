@@ -115,7 +115,7 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
             ))}
           </ol>
           <Reveal className="mt-16">
-            <ImageSlot id="dingac-slope" zoom="family" ratio="16/9" sizes="100vw" />
+            <ImageSlot id="vines-to-sea" zoom="family" ratio="16/9" sizes="100vw" />
           </Reveal>
         </div>
       </section>

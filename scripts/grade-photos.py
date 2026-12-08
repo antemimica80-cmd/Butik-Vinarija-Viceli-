@@ -3,6 +3,7 @@ deeper shadows, calmer saturation). Reads the originals in media-inbox/, writes
 public/media/. Usage: python3 scripts/grade-photos.py"""
 from PIL import Image, ImageEnhance, ImageOps
 
+# IMG_7075–7078 removed (Dec 2026): not the estate's photos.
 PHOTOS = {
     'IMG_2304_Original.jpeg': 'dingac-aerial.jpg',
     'IMG_2305_Original.jpeg': 'terrace-sea-view.jpg',
@@ -12,10 +13,6 @@ PHOTOS = {
     'IMG_2309_Original.jpeg': 'guests-toast-table.jpg',
     'IMG_2310_Original.jpeg': 'pouring-wine.jpg',
     'IMG_0271_Original.jpeg': 'mateo-portrait.jpg',
-    'IMG_7075.jpeg': 'dingac-harvest.jpg',
-    'IMG_7076.jpeg': 'dingac-vines-sea.jpg',
-    'IMG_7077.jpeg': 'vineyard-tasting.jpg',
-    'IMG_7078.jpeg': 'dingac-stony-vines.jpg',
 }
 
 def curve(v):
