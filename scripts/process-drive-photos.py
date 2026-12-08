@@ -24,30 +24,25 @@ HOUSE = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'vidikovac-slope.jpg
          'dingac-2021-stone.jpg', 'rose-toast-swing.jpg', 'dingac-pour-vineyard.jpg',
          'cellar-dingac-formats.jpg', 'cellar-bottles-barrel.jpg',
          'vines-sea-islands.jpg', 'toast-over-sea.jpg', 'vineyard-pour.jpg',
-         'aerial-coast.jpg', 'aerial-terraces.jpg', 'aerial-ridge.jpg', 'aerial-sea.jpg', 'vine-tendril.jpg', 'vines-to-sea.jpg')
-HAZY = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'aerial-coast.jpg', 'aerial-terraces.jpg', 'aerial-ridge.jpg', 'aerial-sea.jpg', 'vidikovac-slope.jpg', 'vidikovac-vineyard.jpg')
+         'vine-tendril.jpg', 'vineyard-blue-sea.jpg', 'vineyard-road.jpg', 'terrace-swing.jpg', 'vines-to-sea.jpg')
+HAZY = ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg', 'vidikovac-slope.jpg', 'vidikovac-vineyard.jpg')
 
 def grade(im, name=''):
+    """Clean, vivid Mediterranean look: keep the sea blue (no warm/blue-cut grade, which turned it grey)."""
     im = ImageOps.exif_transpose(im).convert('RGB')
     if name not in HOUSE:
         return im  # packshots, renders, certificates: untouched
     if name in HAZY:
-        im = ImageOps.autocontrast(im, cutoff=(0.6, 0.3), preserve_tone=True)  # lift aerial haze
-    im = ImageEnhance.Color(im).enhance(0.88)
-    im = im.point([curve(i) for i in range(256)] * 3)
-    r, g, b = im.split()
-    r = r.point(lambda v: min(255, int(v * 1.035 + 3)))  # warm
-    g = g.point(lambda v: min(255, int(v * 1.005)))
-    b = b.point(lambda v: int(v * 0.93))
-    im = Image.merge('RGB', (r, g, b))
-    if name in ('dingac-hero-drone.jpg', 'dingac-slope-drone.jpg'):
-        im = ImageEnhance.Brightness(im).enhance(0.84)  # full-bleed heroes under white type: moodier, like the old aerial
-    return im
+        im = ImageOps.autocontrast(im, cutoff=(1.5, 0.5))  # per channel: removes the aerial grey veil
+    else:
+        im = ImageOps.autocontrast(im, cutoff=(0.3, 0.2), preserve_tone=True)
+    im = ImageEnhance.Contrast(im).enhance(1.06)
+    return ImageEnhance.Color(im).enhance(1.15)
 
 # Photographs
 for src, name, w in [
     ('DJI_0674-full.jpg', 'dingac-hero-drone.jpg', 1920),
-    ('DJI_0678-full.jpg', 'dingac-slope-drone.jpg', 1920),
+    ('DJI_0668s.jpg', 'dingac-slope-drone.jpg', 1920),
     ('vd-0018.jpg', 'vidikovac-slope.jpg', 1600),
     ('vd-0008.jpg', 'vidikovac-vineyard.jpg', 1600),
     ('dingac-medium.jpg', 'vidikovac-deck.jpg', 1600),
@@ -68,10 +63,9 @@ for src, name, w in [
     ('STO3611.jpg', 'vines-sea-islands.jpg', 1280),
     ('shoot-15-toast.jpg', 'toast-over-sea.jpg', 1200),
     ('shoot-8-pour.jpg', 'vineyard-pour.jpg', 1200),
-    ('DJI_0677.jpg', 'aerial-coast.jpg', 1600),
-    ('DJI_0668s.jpg', 'aerial-terraces.jpg', 1600),
-    ('DJI_0664s.jpg', 'aerial-ridge.jpg', 1600),
-    ('DJI_0679.jpg', 'aerial-sea.jpg', 1600),
+    ('vd-0008.jpg', 'vineyard-blue-sea.jpg', 1600),
+    ('STO3602.jpg', 'vineyard-road.jpg', 1600),
+    ('dingac-8-swing.jpg', 'terrace-swing.jpg', 1600),
     ('sto3298-tendril.jpg', 'vine-tendril.jpg', 1600),
     ('sto3470-vines-sea.jpg', 'vines-to-sea.jpg', 1600),
     ('dingac-web.png', 'dingac-three-bottles.jpg', 1024),

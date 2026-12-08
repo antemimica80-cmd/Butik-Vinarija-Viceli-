@@ -1,5 +1,5 @@
-"""Apply one consistent colour grade to the real photographs (warm Mediterranean,
-deeper shadows, calmer saturation). Reads the originals in media-inbox/, writes
+"""Apply one consistent colour grade to the real photographs (clean, vivid,
+the sea kept blue). Reads the originals in media-inbox/, writes
 public/media/. Usage: python3 scripts/grade-photos.py"""
 from PIL import Image, ImageEnhance, ImageOps
 
@@ -15,21 +15,13 @@ PHOTOS = {
     'IMG_0271_Original.jpeg': 'mateo-portrait.jpg',
 }
 
-def curve(v):
-    # gentle S-curve: deeper shadows, soft highlights
-    x = v / 255
-    y = x * x * (3 - 2 * x) * 0.35 + x * 0.65
-    return int(max(0, min(255, y * 255)))
-
 def grade(im):
+    """Clean, vivid Mediterranean look (Dec 2026). The earlier warm grade cut the blue channel
+    and turned the sea grey."""
     im = ImageOps.exif_transpose(im).convert('RGB')
-    im = ImageEnhance.Color(im).enhance(0.82)          # calmer saturation
-    im = im.point([curve(i) for i in range(256)] * 3)   # contrast / shadows
-    r, g, b = im.split()
-    r = r.point(lambda v: min(255, int(v * 1.035 + 3)))  # warm
-    g = g.point(lambda v: min(255, int(v * 1.005)))
-    b = b.point(lambda v: int(v * 0.93))
-    return Image.merge('RGB', (r, g, b))
+    im = ImageOps.autocontrast(im, cutoff=(0.3, 0.2), preserve_tone=True)
+    im = ImageEnhance.Contrast(im).enhance(1.06)
+    return ImageEnhance.Color(im).enhance(1.15)
 
 # Optional crop (left, top, right, bottom) after the grade, e.g. to make a portrait
 CROPS = {

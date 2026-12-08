@@ -50,8 +50,8 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
     <>
       {/* ── Hero ── */}
       <section data-nav-tone="dark" className="surface-shade relative flex min-h-[92svh] items-end overflow-hidden">
-        <ImageSlot id="dingac-slope" fill priority labelTop className="opacity-80" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/50 to-basalt/10" />
+        <ImageSlot id="dingac-slope" fill priority labelTop />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt/90 via-basalt/25 to-transparent" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-basalt/70 to-transparent md:h-56" />
         <div className="container-x relative pt-[var(--nav-h)] pb-20 md:pb-28">
           <p className="label gate-in text-sun-pale">{l(D.hero.eyebrow)}</p>
@@ -114,9 +114,9 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             <ImageSlot id="vines-golden-hour" zoom="dingac" sizes="(min-width: 1024px) 900px, 100vw" />
           </Reveal>
           <Reveal delay={120} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
-            <ImageSlot id="aerial-ridge" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
+            <ImageSlot id="vineyard-blue-sea" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
             <ImageSlot id="vine-tendril" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
-            <ImageSlot id="aerial-sea" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
+            <ImageSlot id="vineyard-road" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
           </Reveal>
         </div>
       </section>

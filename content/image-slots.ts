@@ -222,11 +222,11 @@ export const imageSlots = {
     kind: 'image',
     ratio: '3/2',
     tone: 'shade',
-    shot: 'Drone along the Dingač slope: vineyards between the mountain and the sea (estate photo DJI_0678).',
+    shot: 'Drone along the Dingač slope: vineyards between the mountain and the sea (estate photo DJI_0668).',
     light: 'As supplied by the estate.',
     alt: {
-      en: 'The Dingač slope from above: vineyards between the limestone mountain and the sea.',
-      hr: 'Obronak Dingača iz zraka: vinogradi između vapnenačke planine i mora.', // REVIEW
+      en: 'The Dingač terraces and tracks from above, the deep blue sea beside them.',
+      hr: 'Terase i putovi Dingača odozgo, uz njih tamnoplavo more.', // REVIEW
     },
     src: '/media/dingac-slope-drone.jpg',
   },
@@ -458,54 +458,6 @@ export const imageSlots = {
     },
     src: '/media/vine-flowering.jpg',
   },
-  'aerial-coast': {
-    kind: 'image',
-    ratio: '16/9',
-    tone: 'sun',
-    shot: 'Drone view along the Dingač coast at midday (estate photo DJI_0677).',
-    light: 'As supplied by the estate.',
-    alt: {
-      en: 'The Dingač vineyards from the air, the coast and open sea stretching west.',
-      hr: 'Vinogradi Dingača iz zraka, obala i otvoreno more prema zapadu.', // REVIEW
-    },
-    src: '/media/aerial-coast.jpg',
-  },
-  'aerial-terraces': {
-    kind: 'image',
-    ratio: '16/9',
-    tone: 'sun',
-    shot: 'Drone view straight down on the terraces and tracks of Dingač (estate photo DJI_0668).',
-    light: 'As supplied by the estate.',
-    alt: {
-      en: 'The terraced vineyards and dirt tracks of Dingač seen from above, the sea at the edge.',
-      hr: 'Terase i makadamski putovi Dingača odozgo, na rubu more.', // REVIEW
-    },
-    src: '/media/aerial-terraces.jpg',
-  },
-  'aerial-ridge': {
-    kind: 'image',
-    ratio: '4/3',
-    tone: 'sun',
-    shot: 'Drone view of the ridge and vineyards falling to the sea (estate photo DJI_0664).',
-    light: 'As supplied by the estate.',
-    alt: {
-      en: 'The green ridge of Dingač above the sea, from the air.',
-      hr: 'Zeleni greben Dingača iznad mora, iz zraka.', // REVIEW
-    },
-    src: '/media/aerial-ridge.jpg',
-  },
-  'aerial-sea': {
-    kind: 'image',
-    ratio: '4/3',
-    tone: 'sun',
-    shot: 'Drone view of the sea and the vineyard edge (estate photo DJI_0679).',
-    light: 'As supplied by the estate.',
-    alt: {
-      en: 'Calm sea below the vineyard slope of Dingač, an islet near the shore.',
-      hr: 'Mirno more ispod vinograda Dingača, otočić uz obalu.', // REVIEW
-    },
-    src: '/media/aerial-sea.jpg',
-  },
   'vine-tendril': {
     kind: 'image',
     ratio: '4/3',
@@ -541,6 +493,42 @@ export const imageSlots = {
       hr: 'Niski trsovi u gobeletu na obronku Dingača, iza njih otvoreno more i otoci.', // REVIEW
     },
     src: '/media/vines-sea-islands.jpg',
+  },
+  'vineyard-blue-sea': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Vineyard rows above the deep blue sea, midday (estate photo vd-0008).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Green vineyard rows on the Dingač slope above the deep blue Adriatic.',
+      hr: 'Zeleni redovi vinograda na Dingaču iznad tamnoplavog Jadrana.', // REVIEW
+    },
+    src: '/media/vineyard-blue-sea.jpg',
+  },
+  'vineyard-road': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'A vineyard track running down towards the sea (estate photo STO3602).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A white track between the vines, running down the slope towards the sea.',
+      hr: 'Bijeli put među trsovima spušta se obronkom prema moru.', // REVIEW
+    },
+    src: '/media/vineyard-road.jpg',
+  },
+  'terrace-swing': {
+    kind: 'image',
+    ratio: '9/8',
+    tone: 'sun',
+    shot: 'The swing on the tasting terrace above the sea (estate photo).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A swing bed under the pergola of the tasting terrace, the blue sea and the islands beyond.',
+      hr: 'Ležaljka-ljuljačka pod pergolom terase za kušanje, iza nje plavo more i otoci.', // REVIEW
+    },
+    src: '/media/terrace-swing.jpg',
   },
 } satisfies Record<string, ImageSlotDef>;
 

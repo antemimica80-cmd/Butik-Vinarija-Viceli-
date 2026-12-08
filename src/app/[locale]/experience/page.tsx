@@ -280,7 +280,7 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
       {/* ── Where: travel editorial ── */}
       <section aria-labelledby="where-title">
         <div data-nav-tone="dark" className="surface-shade relative flex min-h-[70svh] items-end overflow-hidden">
-          <ImageSlot id="aerial-terraces" fill sizes="100vw" />
+          <ImageSlot id="hero-still" fill sizes="100vw" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt/90 via-basalt/30 to-transparent" />
           <div className="container-x relative py-16 md:py-24">
             <Reveal>

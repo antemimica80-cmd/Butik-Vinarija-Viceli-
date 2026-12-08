@@ -78,7 +78,7 @@ export const home = {
     },
     {
       href: '/dingac',
-      slot: 'dingac-slope',
+      slot: 'vineyard-blue-sea',
       eyebrow: { en: 'The place', hr: 'Mjesto' }, // REVIEW
       title: { en: 'Croatia\'s grand cru.', hr: 'Hrvatski grand cru.' }, // REVIEW
       cta: { en: 'Discover Dingač', hr: 'Otkrijte Dingač' }, // REVIEW
