@@ -92,6 +92,10 @@ export const shopCopy = {
     vatNote: { en: 'Includes {vat} VAT (25%)', hr: 'Uključuje {vat} PDV-a (25 %)' },
     freeFrom: { en: 'Free shipping in Croatia from {n} bottles.', hr: 'Besplatna dostava u Hrvatskoj od {n} boca.' }, // REVIEW
     bottles: { en: '{n} bottles', hr: 'boca: {n}' },
+    more: { en: 'Add more wines', hr: 'Dodajte još vina' }, // REVIEW
+    add: { en: 'Add', hr: 'Dodaj' },
+    inCart: { en: '{n} in cart', hr: 'u košarici: {n}' }, // REVIEW
+    continue: { en: 'Continue shopping', hr: 'Nastavite kupovati' }, // REVIEW
   },
   checkout: {
     delivery: { en: 'Delivery', hr: 'Dostava' },

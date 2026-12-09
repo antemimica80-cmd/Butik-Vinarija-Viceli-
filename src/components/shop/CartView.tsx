@@ -5,8 +5,8 @@ import { shopCopy as S } from '@content/products';
 import { zones } from '@content/shipping';
 import type { ImageSlotId } from '@content/image-slots';
 import { Link } from '@/i18n/navigation';
-import { setQty, useCart } from '@/lib/cart';
-import { priceCart } from '@/lib/shop/catalog';
+import { addToCart, setQty, useCart } from '@/lib/cart';
+import { priceCart, products } from '@/lib/shop/catalog';
 import { fill, formatEur } from '@/lib/format';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 import { STATIC_PREVIEW, staticNotice } from '@/lib/static';
@@ -124,6 +124,39 @@ export function CartView({ locale, demo }: { locale: 'en' | 'hr'; demo: boolean 
         <li className="pt-4 text-sm text-ink-soft">
           {fill(l(S.cart.bottles), { n: priced.bottles })}
           {hr.freeFromBottles && ` · ${fill(l(S.cart.freeFrom), { n: hr.freeFromBottles })}`}
+        </li>
+
+        {/* Keep shopping without leaving the cart */}
+        <li className="mt-12 list-none">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-display-s font-light">{l(S.cart.more)}</h2>
+            <Link href="/wines" className="btn-link text-sm">
+              {l(S.cart.continue)} →
+            </Link>
+          </div>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {products.map((p) => {
+              const f = p.formats[0];
+              const n = cart.find((c) => c.sku === f.sku)?.qty ?? 0;
+              return (
+                <li key={f.sku} className="grid grid-cols-[3rem_1fr_auto] items-center gap-4 bg-bone p-3 ring-1 ring-basalt/10">
+                  <ImageSlot id={p.bottleSlot as ImageSlotId} bare sizes="48px" />
+                  <div className="min-w-0">
+                    <p className="truncate text-lg leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                      {p.name}
+                    </p>
+                    <p className="text-xs text-ink-soft">
+                      {l(f.label)} · {money(f.price)}
+                      {n > 0 && ` · ${fill(l(S.cart.inCart), { n })}`}
+                    </p>
+                  </div>
+                  <button type="button" onClick={() => addToCart(f.sku)} className="btn btn-primary min-h-10 px-4 text-xs" aria-label={`${l(S.cart.add)} ${p.name}`}>
+                    + {l(S.cart.add)}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </li>
       </ul>
 
