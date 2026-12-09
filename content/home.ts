@@ -111,28 +111,12 @@ export const home = {
   },
   route: {
     eyebrow: { en: 'Getting here', hr: 'Kako doći' },
-    title: { en: 'From Dubrovnik, along the coast and onto the peninsula.', hr: 'Iz Dubrovnika, uz obalu i na poluotok.' }, // REVIEW
+    title: { en: 'From Dubrovnik or Split, by car.', hr: 'Iz Dubrovnika ili Splita, automobilom.' }, // REVIEW
+    // Owner, Dec 2026. Route details are left to Google Maps ("Directions"); no transfer partner.
     legs: [
-      {
-        from: { en: 'From Dubrovnik', hr: 'Iz Dubrovnika' },
-        via: { en: 'North along the coast road to Ston, then along the Pelješac road.', hr: 'Obalnom cestom na sjever do Stona, zatim cestom kroz Pelješac.' }, // REVIEW
-        time: { en: '~1 h 40 min by car · 86 km', hr: '~1 h 40 min automobilom · 86 km' }, // Google Maps, Dec 2026
-      },
-      {
-        from: { en: 'From Ston', hr: 'Iz Stona' },
-        via: { en: 'Along the Pelješac road towards Orebić.', hr: 'Cestom kroz Pelješac prema Orebiću.' }, // REVIEW
-        time: { en: '~45 min by car · 35 km', hr: '~45 min automobilom · 35 km' }, // Google Maps, Dec 2026
-      },
-      {
-        from: { en: 'From Split', hr: 'Iz Splita' },
-        via: { en: 'South on the motorway, then across the Pelješac Bridge.', hr: 'Autocestom na jug, zatim preko Pelješkog mosta.' }, // REVIEW
-        time: { en: '~2 h 20 min by car · 181 km (tolls)', hr: '~2 h 20 min automobilom · 181 km (cestarina)' }, // Google Maps, Dec 2026
-      },
+      { from: { en: 'From Dubrovnik', hr: 'Iz Dubrovnika' }, time: { en: '110 km · ~1 h 50 min', hr: '110 km · ~1 h 50 min' } },
+      { from: { en: 'From Split', hr: 'Iz Splita' }, time: { en: '200 km · ~2 h 30 min', hr: '200 km · ~2 h 30 min' } },
     ],
-    transfer: {
-      en: 'Not driving? We recommend a trusted transfer partner from Dubrovnik and Ston. Ask when you book.',
-      hr: 'Ne vozite? Preporučujemo provjerenog partnera za prijevoz iz Dubrovnika i Stona. Pitajte pri rezervaciji.', // REVIEW
-    },
     directions: { en: 'Directions and map', hr: 'Upute i karta' },
   },
   final: {

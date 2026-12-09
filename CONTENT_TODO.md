@@ -40,9 +40,9 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - 🟡 Children welcome, grape juice, free (proposal)
 - 🟡 The owner's HR text gives 90 min for the lunch/dinner, the EN text 120 min — site uses 120 min
 - 🟡 Is the lunch/dinner held in the vineyard all year? Where in winter?
-- 🟡 Helicopter transfer from Dubrovnik: partner, price
-- ✅ Driving times (Google Maps, Dec 2026): Dubrovnik ~1 h 40 min / 86 km · Ston ~45 min / 35 km · Split ~2 h 20 min / 181 km
-- 🟡 Transport partner for the Dubrovnik/Ston transfer
+- 🟡 Helicopter arrival from Dubrovnik — removed with the transfer text; add back only if the estate offers it
+- ✅ Driving times (owner, Dec 2026): Dubrovnik 110 km / ~1 h 50 min · Split 200 km / ~2 h 30 min; routes via Google Maps
+- ✅ No transfer partner — every mention removed (owner, Dec 2026)
 - 🔴 FAQ: accessibility answer (TODO in content/booking.ts)
 - 🟡 Blackout dates (harvest, holidays); lead time (12 h); booking horizon (270 days)
 - 🟡 Trade enquiries: who answers, and the promised reply time (one working day)
@@ -76,7 +76,7 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - 🟡 New master line (proposal): "Certified organic. Grown on Dingač." / "Ekološki certificirano. Uzgojeno na Dingaču." — owner to approve. "Three suns" is kept as the story of the place (home, Dingač page), no longer the slogan.
 - 🟡 "The silence" beat (war, collectivisation) — confirm the family's story in these words
 - 🟡 Year of "The return" (Mateo's replanting)
-- ✅ Driving times from Dubrovnik, Ston and Split on /visit
+- ✅ Driving times from Dubrovnik and Split on /visit
 - ⚪ All English copy is a proposal in the brand voice — the owner should read it once end to end
 
 ## Reviews

@@ -341,22 +341,14 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
         <div className="surface-sun grain py-20 md:py-28">
           <div className="container-x grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-5">
-              <ol className="flex items-start justify-between gap-2 sm:gap-4" aria-label={l(P.where.eyebrow)}>
-                {P.route.map((stop, i) => (
-                  <li key={stop.name.en} className={`flex items-start gap-2 sm:gap-4 ${i < P.route.length - 1 ? 'flex-1' : ''}`}>
-                    <div>
-                      <p className="label text-basalt">{l(stop.name)}</p>
-                      <p className="mt-2 font-mono text-xs text-ink-soft">{l(stop.time)}</p>
-                    </div>
-                    {i < P.route.length - 1 && (
-                      <span aria-hidden className="mt-0.5 flex flex-1 justify-center text-sun-deep">
-                        <ArrowRight size={16} />
-                      </span>
-                    )}
+              <ul className="border-t border-basalt/20" aria-label={l(P.where.eyebrow)}>
+                {P.route.map((stop) => (
+                  <li key={stop.name.en} className="flex items-baseline justify-between gap-4 border-b border-basalt/20 py-5">
+                    <span className="text-display-s font-light">{l(stop.name)}</span>
+                    <span className="font-mono text-sm text-ink-soft">{l(stop.time)}</span>
                   </li>
                 ))}
-              </ol>
-              <p className="mt-12 text-lede text-ink-soft">{l(P.where.transfer)}</p>
+              </ul>
             </div>
             <div className="lg:col-span-7">
               <MapBlock locale={locale} />

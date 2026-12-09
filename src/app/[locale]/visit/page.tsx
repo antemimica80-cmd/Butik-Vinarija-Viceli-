@@ -114,17 +114,15 @@ export default async function VisitPage({ params }: PageProps<'/[locale]/visit'>
           <h2 id="route-title" className="mt-4 max-w-3xl text-display-m font-light">
             {l(home.route.title)}
           </h2>
-          <ol className="mt-12 grid gap-8 md:grid-cols-3">
+          <ol className="mt-12 grid gap-8 md:grid-cols-2">
             {home.route.legs.map((leg, i) => (
               <Reveal as="li" key={leg.from.en} delay={i * 120} className="border-t border-basalt/20 pt-6">
                 <p className="font-mono text-sm text-sun-deep">0{i + 1}</p>
                 <h3 className="mt-3 text-display-s font-light">{l(leg.from)}</h3>
-                <p className="mt-3 text-ink-soft">{l(leg.via)}</p>
-                <p className="mt-2 font-mono text-sm">{l(leg.time)}</p>
+                <p className="mt-3 font-mono text-sm">{l(leg.time)}</p>
               </Reveal>
             ))}
           </ol>
-          <p className="mt-12 max-w-2xl text-ink-soft">{l(home.route.transfer)}</p>
           <Link href="/experience" className="btn btn-primary mt-8">
             {l(V.book)} <ArrowRight size={16} />
           </Link>

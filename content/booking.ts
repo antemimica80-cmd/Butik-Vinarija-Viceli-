@@ -47,9 +47,8 @@ export const experiencePage = {
     hr: ['Iznad Jadrana.', 'Na južnim obroncima Pelješca.'], // REVIEW
   },
   route: [
-    { name: { en: 'Dubrovnik', hr: 'Dubrovnik' }, time: { en: 'start', hr: 'polazak' } },
-    { name: { en: 'Ston', hr: 'Ston' }, time: { en: '~55 min', hr: '~55 min' } },
-    { name: { en: 'Dingač', hr: 'Dingač' }, time: { en: '~1 h 40 min', hr: '~1 h 40 min' } },
+    { name: { en: 'Dubrovnik', hr: 'Dubrovnik' }, time: { en: '110 km · ~1 h 50 min', hr: '110 km · ~1 h 50 min' } },
+    { name: { en: 'Split', hr: 'Split' }, time: { en: '200 km · ~2 h 30 min', hr: '200 km · ~2 h 30 min' } },
   ],
   tradeBanner: {
     label: { en: 'For hotels, concierges & private drivers', hr: 'Za hotele, concierge službe i privatne vozače' }, // REVIEW
@@ -78,11 +77,6 @@ export const experiencePage = {
   where: {
     eyebrow: { en: 'Where', hr: 'Gdje' },
     title: { en: 'On the Pelješac peninsula, above the sea.', hr: 'Na poluotoku Pelješcu, iznad mora.' }, // REVIEW
-    fromDubrovnik: { en: 'From Dubrovnik: ~1 h 40 min by car (86 km)', hr: 'Iz Dubrovnika: ~1 h 40 min automobilom (86 km)' }, // Google Maps, Dec 2026
-    transfer: {
-      en: 'No car? Our transfer partner collects from Dubrovnik and Ston. Mention it in your booking notes.',
-      hr: 'Nemate automobil? Naš partner za prijevoz dolazi po vas u Dubrovnik i Ston. Navedite to u napomeni uz rezervaciju.', // REVIEW
-    },
     directions: { en: 'Directions', hr: 'Upute za dolazak' },
   },
   faqTitle: { en: 'Before you come', hr: 'Prije dolaska' }, // REVIEW
@@ -129,7 +123,7 @@ export const widget = {
   email: { en: 'Email', hr: 'E-pošta' },
   phone: { en: 'Phone / WhatsApp', hr: 'Telefon / WhatsApp' },
   phoneHint: { en: 'So we can reach you on the day.', hr: 'Kako bismo vas mogli dobiti na dan dolaska.' }, // REVIEW
-  notes: { en: 'Notes — dietary needs, transfer, occasion', hr: 'Napomena — prehrana, prijevoz, prigoda' }, // REVIEW
+  notes: { en: 'Notes — dietary needs, occasion', hr: 'Napomena — prehrana, prigoda' }, // REVIEW
   terms: {
     en: 'I accept the {terms}. Full refund if cancelled 48 hours or more before the tasting.',
     hr: 'Prihvaćam {terms}. Puni povrat novca za otkaz najkasnije 48 sati prije degustacije.', // REVIEW
@@ -252,15 +246,15 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Getting here', hr: 'Kako doći' }, // REVIEW
     a: {
-      en: 'By car along the coast to Ston, then along the Pelješac road (about 1 h 40 min, 86 km). No car? Our transfer partner collects from Dubrovnik and Ston — mention it when you book. For a special day, arriving by helicopter from Dubrovnik can be arranged on request.',
-      hr: 'Automobilom uz obalu do Stona, zatim cestom kroz Pelješac (oko 1 h 40 min, 86 km). Nemate automobil? Naš partner za prijevoz dolazi po vas u Dubrovnik i Ston — navedite to pri rezervaciji. Za poseban dan na upit se može dogovoriti i dolazak helikopterom iz Dubrovnika.', // REVIEW
+      en: 'By car: from Dubrovnik 110 km, about 1 h 50 min; from Split 200 km, about 2 h 30 min. “Directions” opens the route in Google Maps.',
+      hr: 'Automobilom: iz Dubrovnika 110 km, oko 1 h 50 min; iz Splita 200 km, oko 2 h 30 min. „Upute za dolazak” otvaraju rutu u Google kartama.', // REVIEW
     },
   },
   {
     q: { en: 'Who drives?', hr: 'Tko vozi?' }, // REVIEW
     a: {
-      en: 'Please plan a designated driver — drink-driving limits in Croatia are strict. There is water and a spittoon on every table, and we are glad to recommend a driver.',
-      hr: 'Molimo dogovorite vozača koji neće piti — ograničenja za vožnju pod utjecajem alkohola u Hrvatskoj su stroga. Na svakom stolu su voda i posuda za izlijevanje, a rado ćemo vam preporučiti vozača.', // REVIEW
+      en: 'Please plan a designated driver — drink-driving limits in Croatia are strict. There is water and a spittoon on every table.',
+      hr: 'Molimo dogovorite vozača koji neće piti — ograničenja za vožnju pod utjecajem alkohola u Hrvatskoj su stroga. Na svakom stolu su voda i posuda za izlijevanje.', // REVIEW
     },
   },
 ];
