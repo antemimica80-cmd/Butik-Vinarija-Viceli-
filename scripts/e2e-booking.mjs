@@ -9,7 +9,7 @@ const host = new URL(base).hostname;
 await c.addCookies([{ name: 'vicelic_age', value: '1', domain: host, path: '/' }, { name: 'vicelic_consent', value: 'necessary', domain: host, path: '/' }]);
 const p = await c.newPage();
 const t0 = Date.now();
-await p.goto(`${base}/en/experience#book=vineyard-tasting`, { waitUntil: 'networkidle' });
+await p.goto(`${base}/en/experience/vineyard-tasting#book`, { waitUntil: 'networkidle' });
 await p.waitForTimeout(600);
 await shot(p, '1-widget');
 // first bookable day (skips months that are on request only, e.g. winter)
@@ -26,21 +26,22 @@ for (let i = 0; i < 8; i++) {
 }
 await p.waitForTimeout(300);
 await p.locator('#book input[name="time"]:not([disabled])').first().locator('..').click();
+const nextBtn = () => p.locator('#booking-form').getByRole('button', { name: 'Next' });
+await nextBtn().click();
 await p.getByRole('button', { name: 'Adults +' }).first().click();
 await p.getByRole('button', { name: 'Children +' }).first().click();
 await p.waitForTimeout(300);
 await shot(p, '2-selected');
+await nextBtn().click();
 await p.fill('#f-name', 'Jane Traveller');
 await p.fill('#f-email', 'jane@example.com');
 await p.fill('#f-phone', '+1 555 0100');
 await p.fill('#f-notes', 'No shellfish, please.');
-await p.locator('input[name="terms"]').check();
-await p.locator('#book form button[type="submit"]').scrollIntoViewIfNeeded();
 await shot(p, '3-details');
-await p.locator('#book form button[type="submit"]').click();
-await p.getByRole('dialog', { name: /Vineyard/ }).waitFor();
+await nextBtn().click();
+await p.locator('input[name="terms"]').check();
 await shot(p, '3b-review');
-await p.getByRole('button', { name: /Continue to payment/ }).click();
+await p.locator('#booking-form').getByRole('button', { name: /Continue to payment/ }).click();
 await p.waitForURL(/checkout/);
 await p.waitForTimeout(500);
 await shot(p, '4-checkout');

@@ -10,6 +10,8 @@ export function checkoutUrl(locale: Locale, id: string, token: string) {
   return `${siteUrl()}${getPathname({ locale, href: '/experience/checkout' })}?b=${id}&t=${token}`;
 }
 
-export function experienceUrl(locale: Locale, hash = '') {
-  return `${siteUrl()}${getPathname({ locale, href: '/experience' })}${hash}`;
+/** The page of one tasting (with its booking), or the overview when no slug is given. */
+export function experienceUrl(locale: Locale, slug?: string) {
+  const href = slug ? ({ pathname: '/experience/[slug]', params: { slug } } as const) : '/experience';
+  return `${siteUrl()}${getPathname({ locale, href })}`;
 }

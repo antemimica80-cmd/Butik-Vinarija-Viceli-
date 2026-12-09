@@ -11,6 +11,7 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/experience': { en: '/experience', hr: '/degustacije' },
+    '/experience/[slug]': { en: '/experience/[slug]', hr: '/degustacije/[slug]' },
     '/experience/checkout': { en: '/experience/checkout', hr: '/degustacije/placanje' },
     '/experience/booked': { en: '/experience/booked', hr: '/degustacije/potvrda' },
     '/dingac': '/dingac',

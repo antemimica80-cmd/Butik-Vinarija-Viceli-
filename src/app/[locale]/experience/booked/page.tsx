@@ -53,7 +53,7 @@ export default async function Booked({ params, searchParams }: PageProps<'/[loca
         <div className="container-x max-w-2xl">
           <h1 className="text-display-m font-light">{l(C.failedTitle)}</h1>
           <p className="mt-6 text-ink-soft">{l(C.failedBody)}</p>
-          <Link href={{ pathname: '/experience', hash: 'book' }} className="btn btn-primary mt-10">
+          <Link href="/experience" className="btn btn-primary mt-10">
             {l(C.tryAgain)}
           </Link>
         </div>

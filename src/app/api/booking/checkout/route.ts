@@ -62,7 +62,7 @@ export async function POST(req: Request) {
       payment_intent_data: { metadata: { booking_id: b.id, kind: 'tasting' }, description: `Tasting ${b.id}` },
       expires_at: Math.floor(Date.now() / 1000) + Math.max(30, availability.holdMinutes - 2) * 60,
       success_url: bookedUrl(input.locale, b.id, b.token, '&session_id={CHECKOUT_SESSION_ID}'),
-      cancel_url: `${experienceUrl(input.locale)}?cancelled=${b.id}&t=${b.token}#book`,
+      cancel_url: `${experienceUrl(input.locale, exp.slug)}?cancelled=${b.id}&t=${b.token}#book`,
     });
     await setStripeSession(b.id, session.id);
     return NextResponse.json({ url: session.url, mode });

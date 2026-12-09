@@ -128,7 +128,7 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
             <p className="mt-6 max-w-lg text-lede text-bone/80">{l(F.cta.body)}</p>
           </Reveal>
           <Reveal delay={150} className="flex flex-col gap-3 sm:flex-row">
-            <Link href={{ pathname: '/experience', hash: 'book=vineyard-table' }} className="btn btn-sun">
+            <Link href={{ pathname: '/experience/[slug]', params: { slug: 'vineyard-table' }, hash: 'book' }} className="btn btn-sun">
               {l(F.cta.book)} <ArrowRight size={16} />
             </Link>
             <Link href="/experience" className="btn btn-ghost">

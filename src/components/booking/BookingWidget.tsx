@@ -57,15 +57,13 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
   const [childrenRaw, setChildren] = useState(0);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [req, setReq] = useState<Status>({ kind: 'idle' });
+  /** 1 date & time · 2 guests · 3 details · 4 review & pay */
+  const [step, setStep] = useState(1);
+  const [contact, setContact] = useState({ name: '', email: '' });
   const autoAdvanced = useRef(0);
-  const detailsRef = useRef<HTMLFieldSetElement>(null);
   const startedRef = useRef(false);
-  // Arriving from a "Book …" button: the tasting is already chosen, show it as a bar instead of the cards.
-  const [picked, setPicked] = useState(false);
-  const [showCards, setShowCards] = useState(false);
-  // Review step before payment (data collected from the form).
-  type Review = { name: string; email: string; phone: string; notes: string; website: string };
-  const [review, setReview] = useState<Review | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   // The mobile selection bar shows while the booking section is on screen.
   const rootRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -86,24 +84,6 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
       setMonth(monthOf(real));
     }
   }, [builtToday]);
-
-  // Pre-select a tasting from the URL hash (#book=vineyard-tasting) — used by the tier cards and the home page.
-  useEffect(() => {
-    const read = () => {
-      const m = location.hash.match(/^#book=([a-z0-9-]+)/);
-      if (m && experiences.some((e) => e.slug === m[1])) {
-        setSlug(m[1]);
-        setPicked(true);
-        setShowCards(false);
-        setTime(null);
-        autoAdvanced.current = 0;
-        document.getElementById('book')?.scrollIntoView({ block: 'start' });
-      }
-    };
-    read();
-    window.addEventListener('hashchange', read);
-    return () => window.removeEventListener('hashchange', read);
-  }, [experiences]);
 
   // Returning from an abandoned payment: release the held seats straight away.
   useEffect(() => {
@@ -126,8 +106,7 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
           // No server in the preview: same rules, computed in the browser, nothing booked yet.
           days: monthAvailability(allExperiences.find((e) => e.slug === slug)!, month, { rules, now: new Date(), taken: new Map(), blocked: new Set() }),
         })
-      : fetch(`/api/availability?experience=${slug}&month=${month}`, { cache: 'no-store' })
-          .then((r) => r.json() as Promise<{ days: Day[] }>);
+      : fetch(`/api/availability?experience=${slug}&month=${month}`, { cache: 'no-store' }).then((r) => r.json() as Promise<{ days: Day[] }>);
     source
       .then((json) => {
         if (!live) return;
@@ -146,6 +125,7 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
 
   const day = days?.find((d) => d.date === date) ?? null;
   const slot = day?.slots.find((s) => s.time === time) ?? null;
+  const isRequest = day?.status === 'request';
   const maxForSlot = slot ? slot.remaining : exp.maxGuests;
   // Guest counts always stay inside the limits of the tasting and the chosen slot.
   const cap = Math.max(1, Math.min(exp.maxGuests, maxForSlot));
@@ -153,10 +133,11 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
   const children = Math.max(0, Math.min(childrenRaw, cap - adults));
   const guests = adults + children;
   const total = adults * exp.price;
-  const ready = Boolean(day?.status === 'open' && slot?.status === 'open' && guests >= exp.minGuests && guests <= maxForSlot);
+  const timeOk = Boolean(day?.status === 'open' && slot?.status === 'open');
+  const guestsOk = guests >= exp.minGuests && guests <= maxForSlot;
+  const canNext = step === 1 ? timeOk : step === 2 ? timeOk && guestsOk : step === 3;
 
-  // Lift the floating WhatsApp button above the mobile summary bar while it is shown.
-  const barShown = inView && day?.status !== 'request';
+  const barShown = inView && !isRequest;
   useEffect(() => {
     const root = document.documentElement;
     if (barShown) root.setAttribute('data-booking-bar', '');
@@ -173,7 +154,6 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
 
   function chooseExperience(s: string) {
     setSlug(s);
-    setShowCards(false);
     setTime(null); // keep the date; availability reloads for the new tasting
     autoAdvanced.current = 2;
   }
@@ -185,36 +165,39 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
     }
   }
 
-  // Step 1 of paying: check the form, then show the review.
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!ready || !date || !time) return;
-    const form = new FormData(e.currentTarget);
-    begin();
-    const data = {
-      name: String(form.get('name') ?? '').trim(),
-      email: String(form.get('email') ?? '').trim(),
-      phone: String(form.get('phone') ?? ''),
-      notes: String(form.get('notes') ?? ''),
-      website: String(form.get('website') ?? ''),
-    };
-    const bad = [
-      !data.name && 'name',
-      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email) && 'email',
-      form.get('terms') !== 'on' && 'terms',
-    ].filter(Boolean) as string[];
-    if (bad.length) {
-      setStatus({ kind: 'error', message: l(w.errors.invalid), fields: bad });
-      if (bad.includes('name') || bad.includes('email')) detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
+  function goTo(n: number) {
+    setStep(n);
     setStatus({ kind: 'idle' });
-    setReview(data);
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
-  // Step 2: from the review, open secure payment.
-  async function pay() {
-    if (!review || !date || !time) return;
+  function next() {
+    if (step === 3) {
+      const form = formRef.current ? new FormData(formRef.current) : null;
+      const name = String(form?.get('name') ?? '').trim();
+      const email = String(form?.get('email') ?? '').trim();
+      const bad = [!name && 'name', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && 'email'].filter(Boolean) as string[];
+      if (bad.length) {
+        setStatus({ kind: 'error', message: l(w.errors.invalid), fields: bad });
+        return;
+      }
+      setContact({ name, email });
+      goTo(4);
+      return;
+    }
+    if (canNext) goTo(step + 1);
+  }
+
+  // Step 4: open secure payment.
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (step !== 4 || !timeOk || !guestsOk || !date || !time) return;
+    const form = new FormData(e.currentTarget);
+    if (form.get('terms') !== 'on') {
+      setStatus({ kind: 'error', message: l(w.errors.invalid), fields: ['terms'] });
+      return;
+    }
+    begin();
     if (STATIC_PREVIEW) {
       setStatus({ kind: 'error', message: l(staticNotice) });
       return;
@@ -224,7 +207,20 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
       const res = await fetch('/api/booking/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ experience: slug, date, time, adults, children, ...review, terms: true, locale }),
+        body: JSON.stringify({
+          experience: slug,
+          date,
+          time,
+          adults,
+          children,
+          name: form.get('name'),
+          email: form.get('email'),
+          phone: form.get('phone'),
+          notes: form.get('notes'),
+          terms: true,
+          website: form.get('website'),
+          locale,
+        }),
       });
       const json = (await res.json()) as { url?: string; error?: string; fields?: string[] };
       if (json.url) {
@@ -234,26 +230,11 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
       const key = (json.error ?? 'generic') as keyof typeof w.errors;
       const msg = fill(l(w.errors[key] ?? w.errors.generic), { min: exp.minGuests, max: exp.maxGuests });
       setStatus({ kind: 'error', message: msg, fields: json.fields });
-      if (res.status === 409) {
-        setReload((n) => n + 1);
-        setReview(null);
-      }
+      if (res.status === 409) setReload((n) => n + 1);
     } catch {
       setStatus({ kind: 'error', message: l(w.errors.generic) });
     }
   }
-
-  // Close the review with Escape; hide the WhatsApp button behind it.
-  useEffect(() => {
-    if (!review) return;
-    document.documentElement.setAttribute('data-booking-review', '');
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setReview(null);
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.documentElement.removeAttribute('data-booking-review');
-    };
-  }, [review]);
 
   async function submitRequest(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -287,358 +268,358 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
   const money = (n: number) => formatEur(n, locale);
   const monthLabel = new Intl.DateTimeFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
   const canPrev = month > monthOf(today);
+  const steps = [l(w.steps.when), l(w.guests), l(w.details), l(w.steps.review)];
+  const when = date ? `${formatDate(date, locale, { weekday: 'short', day: 'numeric', month: 'short' })}${time ? ` · ${time}` : ''}` : l(w.pickDate);
 
-  const stepLabel = (n: number, text: string) => (
-    <legend className="label flex items-center gap-3 text-sun-deep">
-      <span className="font-mono tracking-normal">0{n}</span>
-      <span className="h-px w-6 bg-current opacity-50" aria-hidden />
-      <span className="text-basalt">{text}</span>
-    </legend>
-  );
+  const heading = (text: string) => <h3 className="text-display-s font-light">{text}</h3>;
 
   return (
-    <div ref={rootRef} className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-14">
-      <div className="space-y-12">
-        {/* 01 — tasting */}
-        <fieldset>
-          {stepLabel(1, l(w.chooseTasting))}
-          {picked && !showCards ? (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 bg-plavac p-4 text-bone sm:p-5">
-              <div>
-                <p className="label text-sun-pale">{l(w.selected)}</p>
-                <p className="mt-2 text-xl leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
-                  {exp.name}
-                </p>
-                <p className="mt-1 text-sm opacity-80">
-                  {money(exp.price)} {l(w.perPerson)} · {exp.durationLabel}
-                </p>
-              </div>
-              <button type="button" onClick={() => setShowCards(true)} className="btn-link text-bone">
-                {l(w.change)}
-              </button>
+    <div ref={rootRef} className="grid gap-10 lg:grid-cols-[1fr_22rem] lg:gap-14">
+      <div ref={topRef} className="min-w-0 scroll-mt-[calc(var(--nav-h)+1.5rem)]">
+        {/* The tasting */}
+        {experiences.length === 1 ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 bg-plavac p-4 text-bone sm:p-5">
+            <div>
+              <p className="label text-sun-pale">{l(w.selected)}</p>
+              <p className="mt-2 text-xl leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                {exp.name}
+              </p>
+              <p className="mt-1 text-sm opacity-80">
+                {money(exp.price)} {l(w.perPerson)} · {exp.durationLabel}
+              </p>
             </div>
-          ) : (
-          <div className="mt-5 grid gap-2 sm:grid-cols-2" role="radiogroup">
+            <Link href="/experience" className="btn-link text-bone">
+              {l(w.change)}
+            </Link>
+          </div>
+        ) : (
+          <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={l(w.chooseTasting)}>
             {experiences.map((e) => (
               <label
                 key={e.slug}
-                className={`flex cursor-pointer flex-col gap-1 border p-4 sm:p-5 transition-colors duration-500 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 ${
+                className={`flex cursor-pointer flex-col gap-1 border p-4 transition-colors duration-500 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 sm:p-5 ${
                   e.slug === slug ? 'border-plavac bg-plavac text-bone' : 'border-transparent bg-bone hover:border-basalt/30'
                 }`}
               >
                 <input type="radio" name="experience" value={e.slug} checked={e.slug === slug} onChange={() => chooseExperience(e.slug)} className="sr-only" />
-                <span className="font-mono text-xs opacity-70">{['I', 'II', 'III'][e.tier - 1]}</span>
                 <span className="text-lg leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
                   {e.name}
                 </span>
                 <span className="text-sm opacity-80">
                   {money(e.price)} · {e.durationLabel}
                 </span>
-                <span className="mt-2 text-[0.95rem] leading-snug italic opacity-90" style={{ fontFamily: 'var(--font-display)' }}>
-                  {e.tagline}
-                </span>
-                <ul className={`mt-3 space-y-1.5 border-t pt-3 text-[0.8rem] leading-snug ${e.slug === slug ? 'border-bone/20' : 'border-basalt/15'}`}>
-                  {e.menu.map((m) => (
-                    <li key={m.wine}>
-                      <span>{m.wine}</span> <span className="opacity-70">— {m.food}</span>
-                    </li>
-                  ))}
-                </ul>
               </label>
             ))}
           </div>
-          )}
-        </fieldset>
+        )}
 
-        {/* 02 — date */}
-        <fieldset>
-          {stepLabel(2, l(w.chooseDate))}
-          <div className="mt-5 max-w-xl bg-bone p-4 sm:p-6">
-            <div className="flex items-center justify-between">
-              <button type="button" onClick={() => setMonth(shiftMonth(month, -1))} disabled={!canPrev} aria-label={l(w.prevMonth)} className="inline-flex size-11 items-center justify-center disabled:opacity-25">
-                <ArrowRight size={18} className="rotate-180" />
-              </button>
-              <p className="text-xl capitalize" style={{ fontFamily: 'var(--font-display)' }} aria-live="polite">
-                {monthLabel}
-              </p>
-              <button type="button" onClick={() => setMonth(shiftMonth(month, 1))} aria-label={l(w.nextMonth)} className="inline-flex size-11 items-center justify-center">
-                <ArrowRight size={18} />
-              </button>
-            </div>
-            <div className="mt-4 grid grid-cols-7 text-center" aria-hidden>
-              {l(w.weekdaysShort).map((d) => (
-                <span key={d} className="label py-2 text-xs text-ink-soft">
-                  {d}
-                </span>
-              ))}
-            </div>
-            <div className="grid min-h-[17rem] grid-cols-7 gap-1">
-              {!grid && <p className="col-span-7 self-center text-center text-sm text-ink-soft">{l(w.loading)}</p>}
-              {grid?.map((d, i) => {
-                if (!d) return <span key={`pad-${i}`} />;
-                const n = Number(d.date.slice(8));
-                const selectable = d.status === 'open' || d.status === 'request';
-                const selected = d.date === date;
-                const label = `${formatDate(d.date, locale)} — ${d.status === 'open' ? l(w.legend.open) : d.status === 'full' ? l(w.legend.full) : d.status === 'request' ? l(w.legend.request) : l(w.unavailable)}`;
-                return (
+        {/* Progress */}
+        {!isRequest && (
+          <ol className="mt-10 grid grid-cols-4 gap-2" aria-label={l(w.steps.label)}>
+            {steps.map((label, i) => {
+              const n = i + 1;
+              const done = n < step;
+              return (
+                <li key={label}>
                   <button
-                    key={d.date}
                     type="button"
-                    disabled={!selectable}
-                    aria-pressed={selected}
-                    aria-label={label}
-                    onClick={() => {
-                      setDate(d.date);
-                      setTime(null);
-                      begin();
-                    }}
-                    className={`relative flex aspect-square items-center justify-center font-mono text-sm transition-colors duration-300 ${
-                      selected
-                        ? 'bg-plavac text-bone'
-                        : d.status === 'open'
-                          ? 'bg-bone text-basalt hover:bg-sun-pale'
-                          : d.status === 'request'
-                            ? 'border border-dashed border-basalt/30 text-basalt hover:bg-sun-pale/60'
-                            : d.status === 'full'
-                              ? 'text-ink-soft line-through'
-                              : 'text-basalt/30'
-                    }`}
+                    disabled={n >= step}
+                    onClick={() => goTo(n)}
+                    aria-current={n === step ? 'step' : undefined}
+                    className="block w-full text-left disabled:cursor-default"
                   >
-                    {n}
-                    {d.date === today && <span aria-hidden className="absolute bottom-1.5 size-1 rounded-full bg-current" />}
+                    <span className={`block h-1 ${n <= step ? 'bg-plavac' : 'bg-basalt/15'}`} />
+                    <span className={`label mt-2 block text-[0.62rem] leading-snug sm:text-xs ${n === step ? 'text-basalt' : done ? 'text-plavac underline underline-offset-4' : 'text-ink-soft'}`}>{label}</span>
                   </button>
-                );
-              })}
-            </div>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-soft">
-              <span className="flex items-center gap-2">
-                <span className="size-3 bg-bone ring-1 ring-basalt/15" aria-hidden /> {l(w.legend.open)}
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="size-3 border border-dashed border-basalt/40" aria-hidden /> {l(w.legend.request)}
-              </span>
-              <span className="flex items-center gap-2">
-                <span className="line-through">14</span> {l(w.legend.full)}
-              </span>
-            </div>
-          </div>
-          <p className="mt-3 text-xs text-ink-soft">{l(w.leadTime)}</p>
-        </fieldset>
+                </li>
+              );
+            })}
+          </ol>
+        )}
 
-        {/* 03 — time (or winter request) */}
-        {day?.status === 'request' ? (
-          <form onSubmit={submitRequest} className="border border-dashed border-basalt/30 p-5 sm:p-8">
-            <p className="text-display-s font-light">{l(w.request.title)}</p>
-            <p className="mt-3 text-ink-soft">{l(w.request.body)}</p>
-            {req.kind === 'sent' ? (
-              <p className="mt-6 text-lede" role="status">
-                {l(w.request.sent)}
-              </p>
-            ) : (
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <GuestsStepper l={l} adults={adults} setAdults={setAdults} childCount={children} setChildren={setChildren} max={exp.maxGuests} price={money(exp.price)} />
-                <Field label={l(w.request.time)} name="time" as="select" options={exp.winterSlots} />
-                <Field label={l(w.name)} name="name" required autoComplete="name" />
-                <Field label={l(w.email)} name="email" type="email" required autoComplete="email" />
-                <Field label={l(w.phone)} name="phone" type="tel" autoComplete="tel" />
-                <Field label={l(w.notes)} name="message" />
-                <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-                <div className="sm:col-span-2">
-                  <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={req.kind === 'loading'}>
-                    {l(w.request.submit)}
-                  </button>
-                  {req.kind === 'error' && (
-                    <p className="mt-3 text-sm text-plavac" role="alert">
-                      {req.message}
-                    </p>
-                  )}
-                </div>
+        {/* 1 — date & time */}
+        <div hidden={step !== 1} className="mt-10 space-y-10">
+          <div>
+            {heading(l(w.chooseDate))}
+            <div className="mt-5 max-w-xl bg-bone p-4 sm:p-6">
+              <div className="flex items-center justify-between">
+                <button type="button" onClick={() => setMonth(shiftMonth(month, -1))} disabled={!canPrev} aria-label={l(w.prevMonth)} className="inline-flex size-11 items-center justify-center disabled:opacity-25">
+                  <ArrowRight size={18} className="rotate-180" />
+                </button>
+                <p className="text-xl capitalize" style={{ fontFamily: 'var(--font-display)' }} aria-live="polite">
+                  {monthLabel}
+                </p>
+                <button type="button" onClick={() => setMonth(shiftMonth(month, 1))} aria-label={l(w.nextMonth)} className="inline-flex size-11 items-center justify-center">
+                  <ArrowRight size={18} />
+                </button>
               </div>
-            )}
-          </form>
-        ) : (
-          <fieldset>
-            {stepLabel(3, l(w.chooseTime))}
-            {!day ? (
-              <p className="mt-5 text-ink-soft">{l(w.noDate)}</p>
-            ) : (
-              <div className="mt-5 flex flex-wrap gap-2" role="radiogroup">
-                {day.slots.map((s) => {
-                  const open = s.status === 'open';
-                  const sel = s.time === time;
+              <div className="mt-4 grid grid-cols-7 text-center" aria-hidden>
+                {l(w.weekdaysShort).map((d) => (
+                  <span key={d} className="label py-2 text-xs text-ink-soft">
+                    {d}
+                  </span>
+                ))}
+              </div>
+              <div className="grid min-h-[17rem] grid-cols-7 gap-1">
+                {!grid && <p className="col-span-7 self-center text-center text-sm text-ink-soft">{l(w.loading)}</p>}
+                {grid?.map((d, i) => {
+                  if (!d) return <span key={`pad-${i}`} />;
+                  const n = Number(d.date.slice(8));
+                  const selectable = d.status === 'open' || d.status === 'request';
+                  const selected = d.date === date;
+                  const label = `${formatDate(d.date, locale)} — ${d.status === 'open' ? l(w.legend.open) : d.status === 'full' ? l(w.legend.full) : d.status === 'request' ? l(w.legend.request) : l(w.unavailable)}`;
                   return (
-                    <label
-                      key={s.time}
-                      className={`flex min-w-28 flex-col border px-4 py-3 transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 ${
-                        sel ? 'border-plavac bg-plavac text-bone' : open ? 'cursor-pointer border-basalt/20 bg-limestone hover:border-basalt/50' : 'border-basalt/10 text-basalt/40'
+                    <button
+                      key={d.date}
+                      type="button"
+                      disabled={!selectable}
+                      aria-pressed={selected}
+                      aria-label={label}
+                      onClick={() => {
+                        setDate(d.date);
+                        setTime(null);
+                        begin();
+                      }}
+                      className={`relative flex aspect-square items-center justify-center font-mono text-sm transition-colors duration-300 ${
+                        selected
+                          ? 'bg-plavac text-bone'
+                          : d.status === 'open'
+                            ? 'bg-bone text-basalt hover:bg-sun-pale'
+                            : d.status === 'request'
+                              ? 'border border-dashed border-basalt/30 text-basalt hover:bg-sun-pale/60'
+                              : d.status === 'full'
+                                ? 'text-ink-soft line-through'
+                                : 'text-basalt/30'
                       }`}
                     >
-                      <input type="radio" name="time" value={s.time} disabled={!open} checked={sel} onChange={() => setTime(s.time)} className="sr-only" />
-                      <span className="font-mono text-lg">{s.time}</span>
-                      <span className="text-xs opacity-80">
-                        {open ? fill(l(w.seatsLeft), { n: s.remaining }) : s.status === 'full' ? l(w.full) : s.status === 'past' ? l(w.tooLate) : l(w.unavailable)}
-                      </span>
-                    </label>
+                      {n}
+                      {d.date === today && <span aria-hidden className="absolute bottom-1.5 size-1 rounded-full bg-current" />}
+                    </button>
                   );
                 })}
               </div>
-            )}
-          </fieldset>
-        )}
-
-        {/* 04 — guests */}
-        {day?.status !== 'request' && (
-          <fieldset>
-            {stepLabel(4, l(w.guests))}
-            <div className="mt-5 max-w-md">
-              <GuestsStepper l={l} adults={adults} setAdults={setAdults} childCount={children} setChildren={setChildren} max={Math.min(exp.maxGuests, maxForSlot)} price={money(exp.price)} />
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-soft">
+                <span className="flex items-center gap-2">
+                  <span className="size-3 bg-bone ring-1 ring-basalt/15" aria-hidden /> {l(w.legend.open)}
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="size-3 border border-dashed border-basalt/40" aria-hidden /> {l(w.legend.request)}
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="line-through">14</span> {l(w.legend.full)}
+                </span>
+              </div>
             </div>
-          </fieldset>
-        )}
+            <p className="mt-3 text-xs text-ink-soft">{l(w.leadTime)}</p>
+          </div>
 
-        {/* 05 — details (inputs belong to the summary form via form="booking-form") */}
-        {day?.status !== 'request' && (
-          <fieldset ref={detailsRef} className="scroll-mt-[calc(var(--nav-h)+2rem)]">
-            {stepLabel(5, l(w.details))}
-            <div className="mt-5 grid max-w-xl gap-5 sm:grid-cols-2">
-              <Field form="booking-form" label={l(w.name)} name="name" required autoComplete="name" invalid={invalid('name')} />
-              <Field form="booking-form" label={l(w.email)} name="email" type="email" required autoComplete="email" invalid={invalid('email')} />
-              <Field form="booking-form" label={l(w.phone)} name="phone" type="tel" autoComplete="tel" hint={l(w.phoneHint)} />
-              <Field form="booking-form" label={l(w.notes)} name="notes" />
+          {isRequest ? (
+            <form onSubmit={submitRequest} className="border border-dashed border-basalt/30 p-5 sm:p-8">
+              <p className="text-display-s font-light">{l(w.request.title)}</p>
+              <p className="mt-3 text-ink-soft">{l(w.request.body)}</p>
+              {req.kind === 'sent' ? (
+                <p className="mt-6 text-lede" role="status">
+                  {l(w.request.sent)}
+                </p>
+              ) : (
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <GuestsStepper l={l} adults={adults} setAdults={setAdults} childCount={children} setChildren={setChildren} max={exp.maxGuests} price={money(exp.price)} />
+                  <Field label={l(w.request.time)} name="time" as="select" options={exp.winterSlots} />
+                  <Field label={l(w.name)} name="name" required autoComplete="name" />
+                  <Field label={l(w.email)} name="email" type="email" required autoComplete="email" />
+                  <Field label={l(w.phone)} name="phone" type="tel" autoComplete="tel" />
+                  <Field label={l(w.notes)} name="message" />
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+                  <div className="sm:col-span-2">
+                    <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={req.kind === 'loading'}>
+                      {l(w.request.submit)}
+                    </button>
+                    {req.kind === 'error' && (
+                      <p className="mt-3 text-sm text-plavac" role="alert">
+                        {req.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </form>
+          ) : (
+            <div>
+              {heading(l(w.chooseTime))}
+              {!day ? (
+                <p className="mt-4 text-ink-soft">{l(w.noDate)}</p>
+              ) : (
+                <div className="mt-5 flex flex-wrap gap-2" role="radiogroup" aria-label={l(w.chooseTime)}>
+                  {day.slots.map((s) => {
+                    const open = s.status === 'open';
+                    const sel = s.time === time;
+                    return (
+                      <label
+                        key={s.time}
+                        className={`flex min-w-28 flex-col border px-4 py-3 transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 ${
+                          sel ? 'border-plavac bg-plavac text-bone' : open ? 'cursor-pointer border-basalt/20 bg-limestone hover:border-basalt/50' : 'border-basalt/10 text-basalt/40'
+                        }`}
+                      >
+                        <input type="radio" name="time" value={s.time} disabled={!open} checked={sel} onChange={() => setTime(s.time)} className="sr-only" />
+                        <span className="font-mono text-lg">{s.time}</span>
+                        <span className="text-xs opacity-80">
+                          {open ? fill(l(w.seatsLeft), { n: s.remaining }) : s.status === 'full' ? l(w.full) : s.status === 'past' ? l(w.tooLate) : l(w.unavailable)}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          </fieldset>
-        )}
-      </div>
+          )}
+        </div>
 
-      {/* Sticky booking summary */}
-      {day?.status !== 'request' && (
-        <form id="booking-form" onSubmit={submit} className="self-start lg:sticky lg:top-[calc(var(--nav-h)+2rem)]" noValidate>
-          <div className="surface-shade grain p-8 md:p-10">
-            <p className="label text-sun">{l(w.title)}</p>
-            <p className="mt-6 text-display-s leading-tight font-light uppercase tracking-[0.04em]">{exp.name}</p>
-            <p className="mt-4 text-lg" style={{ fontFamily: 'var(--font-display)' }}>
-              {date ? formatDate(date, locale, { day: 'numeric', month: 'long' }) : <span className="text-bone/40">{l(w.chooseDate)}</span>}
-              {' · '}
-              {time ? <span className="font-mono text-base">{time}</span> : <span className="text-bone/40">{l(w.chooseTime)}</span>}
-            </p>
-            <p className="mt-1 text-sm text-stone-light">
-              {fill(l(w.guestsCount), { n: guests })}
-              {children > 0 && ` · ${adults} × ${money(exp.price)}`}
-            </p>
+        {!isRequest && (
+          <form ref={formRef} id="booking-form" onSubmit={submit} noValidate>
+            {/* 2 — guests */}
+            <div hidden={step !== 2} className="mt-10 max-w-md">
+              {heading(l(w.guests))}
+              <div className="mt-5">
+                <GuestsStepper l={l} adults={adults} setAdults={setAdults} childCount={children} setChildren={setChildren} max={Math.min(exp.maxGuests, maxForSlot)} price={money(exp.price)} />
+              </div>
+            </div>
 
-            <p className="mt-10 text-[clamp(2.75rem,2rem+2vw,3.75rem)] leading-none font-light" style={{ fontFamily: 'var(--font-display)' }}>
-              {money(total)}
-            </p>
-            <p className="mt-2 text-xs text-stone-light">{l(w.vat)}</p>
+            {/* 3 — details */}
+            <div hidden={step !== 3} className="mt-10">
+              {heading(l(w.details))}
+              <div className="mt-5 grid max-w-xl gap-5 sm:grid-cols-2">
+                <Field label={l(w.name)} name="name" required autoComplete="name" invalid={invalid('name')} />
+                <Field label={l(w.email)} name="email" type="email" required autoComplete="email" invalid={invalid('email')} />
+                <Field label={l(w.phone)} name="phone" type="tel" autoComplete="tel" hint={l(w.phoneHint)} />
+                <Field label={l(w.notes)} name="notes" />
+              </div>
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+            </div>
 
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-            <label className={`mt-8 flex gap-3 text-xs leading-relaxed ${invalid('terms') ? 'text-sun-pale' : 'text-bone/70'}`}>
-              <input type="checkbox" name="terms" required className="mt-0.5 size-4 shrink-0 accent-[var(--color-sun)]" />
-              <span>
-                {l(w.terms).split('{terms}')[0]}
-                <Link href={{ pathname: '/legal/[slug]', params: { slug: 'terms' } }} className="underline underline-offset-4" target="_blank">
-                  {l(w.termsLink)}
-                </Link>
-                {l(w.terms).split('{terms}')[1]}
-              </span>
-            </label>
+            {/* 4 — review & pay */}
+            <div hidden={step !== 4} className="mt-10 max-w-xl">
+              {heading(l(w.review.title))}
+              <p className="mt-2 text-sm text-ink-soft">{l(w.review.lede)}</p>
+              <dl className="mt-6 border-t border-basalt/15 text-[0.95rem]">
+                {[
+                  [l(w.chooseTasting), exp.name],
+                  [l(w.review.date), date ? formatDate(date, locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '—'],
+                  [l(w.review.time), time ?? '—'],
+                  [l(w.review.guests), fill(l(w.review.guestsLine), { adults, children })],
+                  [l(w.review.contact), `${contact.name} · ${contact.email}`],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-6 border-b border-basalt/15 py-3">
+                    <dt className="text-ink-soft">{k}</dt>
+                    <dd className="text-right">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="mt-5 space-y-1 text-sm text-ink-soft">
+                {exp.menu.map((m) => (
+                  <li key={m.wine}>
+                    {m.wine} <span className="opacity-70">— {m.food}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex items-baseline justify-between border-t border-basalt/30 pt-5">
+                <span className="label">{l(w.total)}</span>
+                <span className="text-display-s font-light">{money(total)}</span>
+              </div>
+              <p className="mt-1 text-right text-xs text-ink-soft">
+                {adults} × {money(exp.price)} · {l(w.vat)}
+              </p>
+              <label className={`mt-6 flex gap-3 text-sm leading-relaxed ${invalid('terms') ? 'text-plavac' : 'text-ink-soft'}`}>
+                <input type="checkbox" name="terms" required className="mt-0.5 size-4 shrink-0 accent-[var(--color-plavac)]" />
+                <span>
+                  {l(w.terms).split('{terms}')[0]}
+                  <Link href={{ pathname: '/legal/[slug]', params: { slug: 'terms' } }} className="underline underline-offset-4" target="_blank">
+                    {l(w.termsLink)}
+                  </Link>
+                  {l(w.terms).split('{terms}')[1]}
+                </span>
+              </label>
+              <button type="submit" disabled={status.kind === 'loading'} className="btn btn-primary mt-6 w-full">
+                {status.kind === 'loading' ? l(w.paying) : l(w.review.continue)} <ArrowRight size={16} />
+              </button>
+              <p className="mt-3 text-center text-xs text-ink-soft">{demo ? l(w.demoNote) : l(w.secure)}</p>
+            </div>
 
-            <button type="submit" disabled={!ready || status.kind === 'loading'} className="btn btn-sun mt-6 w-full disabled:cursor-not-allowed disabled:opacity-40">
-              {l(w.review.open)}
-            </button>
-            <p className="mt-3 text-center text-xs text-stone-light">{demo ? l(w.demoNote) : l(w.secure)}</p>
             <div aria-live="assertive">
               {status.kind === 'error' && (
-                <p className="mt-4 border-l-2 border-sun pl-3 text-sm text-sun-pale" role="alert">
+                <p className="mt-6 max-w-xl border-l-2 border-plavac pl-3 text-sm text-plavac" role="alert">
                   {status.message}
                 </p>
               )}
             </div>
+
+            {/* Back / next */}
+            <div className="mt-10 flex max-w-xl items-center justify-between gap-4">
+              {step > 1 ? (
+                <button type="button" onClick={() => goTo(step - 1)} className="btn-link">
+                  ← {l(w.steps.back)}
+                </button>
+              ) : (
+                <span />
+              )}
+              {step < 4 && (
+                <button type="button" onClick={next} disabled={!canNext} className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-40">
+                  {l(w.steps.next)} <ArrowRight size={16} />
+                </button>
+              )}
+            </div>
+          </form>
+        )}
+      </div>
+
+      {/* Desktop: the selection so far */}
+      {!isRequest && (
+        <aside className="hidden self-start lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:block" aria-label={l(w.title)}>
+          <div className="surface-shade grain p-8">
+            <p className="label text-sun">{l(w.selected)}</p>
+            <p className="mt-5 text-display-s leading-tight font-light">{exp.name}</p>
+            <dl className="mt-6 space-y-3 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-bone/60">{l(w.review.date)}</dt>
+                <dd>{date ? formatDate(date, locale, { weekday: 'short', day: 'numeric', month: 'long' }) : '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-bone/60">{l(w.review.time)}</dt>
+                <dd className="font-mono">{time ?? '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-bone/60">{l(w.review.guests)}</dt>
+                <dd>{step > 1 ? fill(l(w.guestsCount), { n: guests }) : '—'}</dd>
+              </div>
+            </dl>
+            <p className="mt-8 text-[clamp(2.5rem,2rem+1.5vw,3.25rem)] leading-none font-light" style={{ fontFamily: 'var(--font-display)' }}>
+              {money(step > 1 ? total : exp.price)}
+            </p>
+            <p className="mt-2 text-xs text-stone-light">{step > 1 ? l(w.vat) : l(w.perPerson)}</p>
           </div>
-        </form>
+        </aside>
       )}
 
       {/* Mobile: the selection so far, always in sight while booking */}
-      {barShown && !review && (
+      {barShown && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 bg-basalt px-[var(--gutter)] py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-bone lg:hidden">
           <span className="min-w-0 text-sm">
             <span className="block truncate" style={{ fontFamily: 'var(--font-display)' }}>
-              {exp.name}
+              {exp.name} · {money(step > 1 ? total : exp.price)}
             </span>
             <span className="block truncate font-mono text-xs text-bone/60">
-              {date ? formatDate(date, locale, { day: 'numeric', month: 'short' }) : l(w.pickDate)}
-              {date && ` · ${time ?? l(w.chooseTime)}`}
-              {time && ` · ${fill(l(w.guestsCount), { n: guests })}`}
+              {when}
+              {step > 1 && ` · ${fill(l(w.guestsCount), { n: guests })}`}
             </span>
           </span>
-          {ready ? (
-            <button
-              type="button"
-              className="btn btn-sun min-h-11 shrink-0 px-5"
-              onClick={() => (document.getElementById('booking-form') as HTMLFormElement | null)?.requestSubmit()}
-            >
-              {money(total)} · {l(w.book)}
+          {step < 4 ? (
+            <button type="button" onClick={next} disabled={!canNext} className="btn btn-sun min-h-11 shrink-0 px-5 disabled:opacity-40">
+              {l(w.steps.next)}
             </button>
           ) : (
-            <span className="shrink-0 text-right text-sm">
-              <span className="text-lg" style={{ fontFamily: 'var(--font-display)' }}>
-                {money(exp.price)}
-              </span>
-              <span className="block text-xs text-bone/60">{l(w.perPerson)}</span>
-            </span>
+            <button type="button" onClick={() => formRef.current?.requestSubmit()} className="btn btn-sun min-h-11 shrink-0 px-5">
+              {l(w.steps.pay)}
+            </button>
           )}
-        </div>
-      )}
-
-      {/* Review before payment */}
-      {review && date && time && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-basalt/60 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={() => setReview(null)}>
-          <div className="max-h-[92svh] w-full max-w-lg overflow-y-auto bg-limestone p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-basalt sm:p-10" onClick={(e) => e.stopPropagation()}>
-            <p className="label text-sun-deep">{l(w.review.title)}</p>
-            <h3 id="review-title" className="mt-4 text-display-s font-light">
-              {exp.name}
-            </h3>
-            <p className="mt-2 text-sm text-ink-soft">{l(w.review.lede)}</p>
-            <dl className="mt-6 border-t border-basalt/15 text-[0.95rem]">
-              {[
-                [l(w.review.date), formatDate(date, locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
-                [l(w.review.time), time],
-                [l(w.review.guests), fill(l(w.review.guestsLine), { adults, children })],
-                [l(w.review.contact), `${review.name} · ${review.email}`],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-6 border-b border-basalt/15 py-3">
-                  <dt className="text-ink-soft">{k}</dt>
-                  <dd className="text-right">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <ul className="mt-5 space-y-1 text-sm text-ink-soft">
-              {exp.menu.map((m) => (
-                <li key={m.wine}>
-                  {m.wine} <span className="opacity-70">— {m.food}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex items-baseline justify-between border-t border-basalt/30 pt-5">
-              <span className="label">{l(w.total)}</span>
-              <span className="text-display-s font-light">{money(total)}</span>
-            </div>
-            <p className="mt-1 text-right text-xs text-ink-soft">
-              {adults} × {money(exp.price)} · {l(w.vat)}
-            </p>
-            <button type="button" onClick={pay} disabled={status.kind === 'loading'} className="btn btn-primary mt-8 w-full">
-              {status.kind === 'loading' ? l(w.paying) : l(w.review.continue)} <ArrowRight size={16} />
-            </button>
-            <button type="button" onClick={() => setReview(null)} className="btn-link mx-auto mt-5 flex">
-              {l(w.review.edit)}
-            </button>
-            <p className="mt-4 text-center text-xs text-ink-soft">{demo ? l(w.demoNote) : l(w.secure)}</p>
-            {status.kind === 'error' && (
-              <p className="mt-4 border-l-2 border-plavac pl-3 text-sm text-plavac" role="alert">
-                {status.message}
-              </p>
-            )}
-          </div>
         </div>
       )}
     </div>

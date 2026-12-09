@@ -22,6 +22,11 @@ export const experiencePage = {
   bookNamed: { en: 'Book {name}', hr: 'Rezerviraj {name}' },
   viewExperience: { en: 'View the experience', hr: 'Pogledajte iskustvo' }, // REVIEW
   menu: { en: 'The menu', hr: 'Meni' },
+  choose: { en: 'Choose your tasting', hr: 'Odaberite degustaciju' },
+  details: { en: 'See the tasting', hr: 'Pogledajte degustaciju' }, // REVIEW
+  bookShort: { en: 'Book', hr: 'Rezerviraj' },
+  other: { en: 'The other tasting', hr: 'Druga degustacija' },
+  includes: { en: 'Included', hr: 'Uključeno' },
   compare: {
     eyebrow: { en: 'Which one?', hr: 'Koju odabrati?' }, // REVIEW
     title: { en: 'The same four wines. Two ways to meet them.', hr: 'Ista četiri vina. Dva načina da ih upoznate.' }, // REVIEW
@@ -169,6 +174,14 @@ export const widget = {
   },
   selected: { en: 'Your tasting', hr: 'Vaša degustacija' },
   pickDate: { en: 'Choose a date', hr: 'Odaberite datum' },
+  steps: {
+    label: { en: 'Booking steps', hr: 'Koraci rezervacije' },
+    when: { en: 'Date & time', hr: 'Datum i vrijeme' },
+    review: { en: 'Review', hr: 'Pregled' },
+    next: { en: 'Next', hr: 'Dalje' },
+    back: { en: 'Back', hr: 'Natrag' },
+    pay: { en: 'Pay', hr: 'Plati' },
+  },
   change: { en: 'Change', hr: 'Promijeni' },
   perPerson: { en: 'per person', hr: 'po osobi' },
   review: {
