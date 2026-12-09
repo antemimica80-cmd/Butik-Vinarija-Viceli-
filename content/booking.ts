@@ -21,6 +21,20 @@ export const experiencePage = {
   metaPrivate: { en: 'private', hr: 'privatno' },
   bookNamed: { en: 'Book {name}', hr: 'Rezerviraj {name}' },
   viewExperience: { en: 'View the experience', hr: 'Pogledajte iskustvo' }, // REVIEW
+  menu: { en: 'The menu', hr: 'Meni' },
+  compare: {
+    eyebrow: { en: 'Which one?', hr: 'Koju odabrati?' }, // REVIEW
+    title: { en: 'The same four wines. Two ways to meet them.', hr: 'Ista četiri vina. Dva načina da ih upoznate.' }, // REVIEW
+    lede: {
+      en: 'The Vineyard Table turns the tasting into an intimate private lunch or dinner in the vineyard: half an hour longer, and every wine meets its own dish of the Adriatic instead of a snack.',
+      hr: 'The Vineyard Table degustaciju pretvara u intimni privatni ručak ili večeru u vinogradu: pola sata dulje, a svako vino umjesto zakuske dobiva svoje jelo Jadrana.', // REVIEW
+    },
+    price: { en: 'Per person', hr: 'Po osobi' },
+    length: { en: 'Duration', hr: 'Trajanje' },
+    format: { en: 'At the table', hr: 'Za stolom' },
+    formatA: { en: 'Guided tasting with a snack for each wine', hr: 'Vođena degustacija uz zakusku za svako vino' }, // REVIEW
+    formatB: { en: 'Intimate private lunch or dinner in the vineyard', hr: 'Intimni privatni ručak ili večera u vinogradu' }, // REVIEW
+  },
   hideExperience: { en: 'Close', hr: 'Zatvori' },
   signature: {
     label: { en: 'The signature experience', hr: 'Ekskluzivno iskustvo' }, // REVIEW

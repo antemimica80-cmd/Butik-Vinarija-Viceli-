@@ -35,12 +35,6 @@ function duration(min: number, locale: Locale) {
   return `${Number.isInteger(h) ? h : h.toFixed(1).replace('.', locale === 'hr' ? ',' : '.')} h`;
 }
 
-function clock(minute: number) {
-  const h = Math.floor(minute / 60);
-  const m = minute % 60;
-  return `${h}:${String(m).padStart(2, '0')}`;
-}
-
 type L = { en: string; hr: string };
 
 /** The highest tier is presented as the signature experience. */
@@ -55,53 +49,97 @@ function metaLine(e: Experience, locale: Locale) {
   return parts.join(' · ');
 }
 
-/** The detail that used to crowd the page, now behind "View the experience". */
+/** The menu (wine with what is served alongside) and the practical facts — always visible. */
 function Details({ e, locale, dark }: { e: Experience; locale: Locale; dark?: boolean }) {
   const l = (x: L) => x[locale];
-  const wineName = (slug: string) =>
-    wines.find((w) => w.slug === slug)?.name ?? (slug === 'dingac-archive' ? l(P.archiveWine) : locale === 'hr' ? 'Uzorak iz bačve' : 'Barrel sample');
-  const muted = dark ? 'text-bone/70' : 'text-ink-soft';
+  const muted = dark ? 'text-bone/65' : 'text-ink-soft';
   const accent = dark ? 'text-sun' : 'text-sun-deep';
   const rule = dark ? 'border-bone/15' : 'border-basalt/15';
   return (
-    <details className="group mt-10">
-      <summary className={`btn-link cursor-pointer list-none [&::-webkit-details-marker]:hidden ${dark ? 'text-bone/80' : 'text-ink-soft'}`}>
-        <span className="group-open:hidden">{l(P.viewExperience)}</span>
-        <span className="hidden group-open:inline">{l(P.hideExperience)}</span>
-        <span aria-hidden className="transition-transform duration-500 group-open:rotate-45">+</span>
-      </summary>
-      <div className={`mt-8 grid gap-10 border-t pt-8 sm:grid-cols-2 ${rule}`}>
+    <div className="mt-12">
+      <h3 className={`label ${accent}`}>{l(P.menu)}</h3>
+      <ol className={`mt-4 border-t ${rule}`}>
+        {e.pairings.map((p) => (
+          <li key={p.wine.en} className={`border-b py-3 ${rule}`}>
+            <span className="block text-[1.05rem] leading-snug">{l(p.wine)}</span>
+            <span className={`block text-[0.95rem] italic ${muted}`}>{l(p.food)}</span>
+          </li>
+        ))}
+      </ol>
+      <dl className={`mt-6 grid grid-cols-2 gap-x-6 gap-y-4 text-[0.9rem] ${muted}`}>
         <div>
-          <h3 className={`label ${muted}`}>{l(P.expect)}</h3>
-          <ol className="mt-4 space-y-3">
-            {e.schedule.map((s) => (
-              <li key={s.minute} className="grid grid-cols-[3.25rem_1fr] gap-3 text-[0.95rem] leading-snug">
-                <span className={`font-mono text-sm ${accent}`}>{clock(s.minute)}</span>
-                <span>{l(s.text)}</span>
-              </li>
-            ))}
-          </ol>
+          <dt className="label">{l(P.duration)}</dt>
+          <dd className={`mt-1 ${dark ? 'text-bone' : 'text-basalt'}`}>{duration(e.durationMinutes, locale)}</dd>
         </div>
-        <dl className="space-y-5 text-[0.95rem]">
-          <div>
-            <dt className={`label ${muted}`}>{l(P.wines)}</dt>
-            <dd className="mt-1">{e.wines.map(wineName).join(' · ')}</dd>
+        <div>
+          <dt className="label">{l(P.languages)}</dt>
+          <dd className={`mt-1 ${dark ? 'text-bone' : 'text-basalt'}`}>{e.languages.map((x) => P.langNames[locale][x]).join(', ')}</dd>
+        </div>
+        <div className="col-span-2">
+          <dt className="label">{l(P.children)}</dt>
+          <dd className="mt-1">{l(e.childPolicy)}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+function Gallery({ ids, cols }: { ids: string[]; cols: 3 | 'wide' }) {
+  return (
+    <Reveal delay={150} className={`grid gap-4 sm:gap-6 ${cols === 3 ? 'grid-cols-3' : 'grid-cols-2 md:grid-cols-3'}`}>
+      {ids.map((id) => (
+        <ImageSlot key={id} id={id as ImageSlotId} zoom="experience" ratio="1/1" compact sizes="(min-width: 768px) 33vw, 50vw" />
+      ))}
+    </Reveal>
+  );
+}
+
+function Compare({ a, b, locale }: { a: Experience; b: Experience; locale: Locale }) {
+  const l = (x: L) => x[locale];
+  const C = P.compare;
+  const rows: { label: string; a: string; b: string }[] = [
+    { label: l(C.price), a: typeof a.pricePerPerson === 'number' ? formatEur(a.pricePerPerson, locale) : 'TBD', b: typeof b.pricePerPerson === 'number' ? formatEur(b.pricePerPerson, locale) : 'TBD' },
+    { label: l(C.length), a: duration(a.durationMinutes, locale), b: duration(b.durationMinutes, locale) },
+    { label: l(C.format), a: l(C.formatA), b: l(C.formatB) },
+    ...a.pairings
+      .map((p, i) => ({ label: l(p.wine), a: l(p.food), b: b.pairings[i] ? l(b.pairings[i].food) : '' }))
+      .filter((row) => row.a !== row.b), // the same in both (olive oil with bread) says nothing
+  ];
+  return (
+    <section id="compare" className="surface-limestone grain scroll-mt-[var(--nav-h)] py-24 md:py-36" aria-labelledby="compare-title">
+      <div className="container-x">
+        <Reveal className="max-w-3xl">
+          <p className="label text-sun-deep">{l(C.eyebrow)}</p>
+          <h2 id="compare-title" className="mt-5 text-display-l font-light">{l(C.title)}</h2>
+          <p className="mt-6 text-lede text-ink-soft">{l(C.lede)}</p>
+        </Reveal>
+        <Reveal delay={120} className="mt-14">
+          <div className="grid grid-cols-2 gap-x-4 border-b border-basalt/20 pb-5 sm:grid-cols-[minmax(10rem,1fr)_2fr_2fr] sm:gap-x-8">
+            <span className="hidden sm:block" />
+            <p className="text-display-s font-light">{a.name}</p>
+            <p className="rounded-sm bg-plavac-deep px-3 py-2 text-display-s font-light text-bone sm:-my-2">{b.name}</p>
           </div>
-          <div>
-            <dt className={`label ${muted}`}>{l(P.food)}</dt>
-            <dd className="mt-1">{e.food ? l(e.food) : l(P.noFood)}</dd>
+          <dl>
+            {rows.map((row) => (
+              <div key={row.label} className="grid grid-cols-2 gap-x-4 border-b border-basalt/15 py-4 sm:grid-cols-[minmax(10rem,1fr)_2fr_2fr] sm:gap-x-8">
+                <dt className="col-span-2 mb-1 label text-ink-soft sm:col-span-1 sm:mb-0 sm:pt-1">{row.label}</dt>
+                <dd className="text-ink-soft">{row.a}</dd>
+                <dd className="font-medium text-basalt">{row.b}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-[minmax(10rem,1fr)_2fr_2fr] sm:gap-x-8">
+            <span className="hidden sm:block" />
+            <a href={`#book=${a.slug}`} className="btn btn-ghost max-w-full whitespace-normal text-center">
+              {fill(l(P.bookNamed), { name: a.name })}
+            </a>
+            <a href={`#book=${b.slug}`} className="btn btn-primary max-w-full whitespace-normal text-center">
+              {fill(l(P.bookNamed), { name: b.name })} <ArrowRight size={16} />
+            </a>
           </div>
-          <div>
-            <dt className={`label ${muted}`}>{l(P.languages)}</dt>
-            <dd className="mt-1">{e.languages.map((x) => P.langNames[locale][x]).join(', ')}</dd>
-          </div>
-          <div>
-            <dt className={`label ${muted}`}>{l(P.children)}</dt>
-            <dd className={`mt-1 ${muted}`}>{l(e.childPolicy)}</dd>
-          </div>
-        </dl>
+        </Reveal>
       </div>
-    </details>
+    </section>
   );
 }
 
@@ -219,6 +257,11 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
                   <Details e={e} locale={locale} />
                 </Reveal>
               </div>
+              {e.gallery && (
+                <div className="lg:col-span-12">
+                  <Gallery ids={e.gallery} cols={3} />
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -257,13 +300,16 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
                 </Reveal>
               </div>
             </div>
-            <Reveal delay={150} className="mt-16 grid grid-cols-2 gap-4 sm:gap-6 lg:w-7/12">
-              <ImageSlot id="mateo-decanting" zoom="experience" ratio="1/1" compact sizes="(min-width: 1024px) 28vw, 50vw" />
-              <ImageSlot id="tasting-table-sun" zoom="experience" ratio="1/1" compact sizes="(min-width: 1024px) 28vw, 50vw" />
-            </Reveal>
+            {signature.gallery && (
+              <div className="mt-16">
+                <Gallery ids={signature.gallery} cols="wide" />
+              </div>
+            )}
           </div>
         </section>
       )}
+      {/* ── Compare: why the Vineyard Table costs more ── */}
+      {signature && editorial[0] && <Compare a={editorial[0]} b={signature} locale={locale} />}
       {experiences.some((e) => e.proposalValues) && <p className="surface-sun container-x py-4 text-center text-xs text-ink-soft">{l(P.proposal)}</p>}
 
       {/* ── Booking ── */}

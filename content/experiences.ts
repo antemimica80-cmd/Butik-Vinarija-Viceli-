@@ -52,14 +52,15 @@ export const experiences = [
       { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['12:00'], onRequestOnly: true },
     ],
     capacityPerSlot: 12,
-    schedule: [
-      { minute: 0, text: { en: 'Welcome in the vineyard. Vicelić extra virgin olive oil with bread.', hr: 'Dobrodošlica u vinogradu. Vicelić ekstra djevičansko maslinovo ulje s kruhom.' } }, // REVIEW
-      { minute: 15, text: { en: 'Opolo Rosé 2024 with anchovies and olives.', hr: 'Opolo rosé 2024 uz inćune i masline.' } },
-      { minute: 35, text: { en: 'Plavac Mali 2020 with pancetta.', hr: 'Plavac mali 2020 uz pancetu.' } },
-      { minute: 55, text: { en: 'Dingač 2020 with hard cheese.', hr: 'Dingač 2020 uz tvrdi sir.' } },
-      { minute: 75, text: { en: 'Archive Dingač Selection 2018 with dark chocolate.', hr: 'Arhivska selekcija Dingač 2018 uz crnu čokoladu.' } },
+    pairings: [
+      { wine: { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' }, food: { en: 'with bread', hr: 's kruhom' } },
+      { wine: { en: 'Opolo Rosé 2024', hr: 'Opolo rosé 2024' }, food: { en: 'anchovies and olives', hr: 'inćuni i masline' } },
+      { wine: { en: 'Plavac Mali 2020', hr: 'Plavac mali 2020' }, food: { en: 'pancetta', hr: 'panceta' } },
+      { wine: { en: 'Dingač 2020', hr: 'Dingač 2020' }, food: { en: 'hard cheese', hr: 'tvrdi sir' } },
+      { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'dark chocolate', hr: 'crna čokolada' } },
     ],
     imageSlot: 'tasting-table',
+    gallery: ['guests-couple', 'dingac-2021-stone', 'vineyard-blue-sea'],
     proposalValues: true,
   },
   {
@@ -101,14 +102,15 @@ export const experiences = [
       { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['13:00'], onRequestOnly: true },
     ],
     capacityPerSlot: 8,
-    schedule: [
-      { minute: 0, text: { en: 'To the table in the vineyard. Vicelić olive oil with bread.', hr: 'Za stol u vinogradu. Vicelić maslinovo ulje s kruhom.' } }, // REVIEW
-      { minute: 20, text: { en: 'Opolo Rosé 2024 with wild oysters.', hr: 'Opolo rosé 2024 uz divlje kamenice.' } },
-      { minute: 45, text: { en: 'Plavac Mali 2020 with Dalmatian sea bass sashimi.', hr: 'Plavac mali 2020 uz dalmatinski sashimi od brancina.' } }, // REVIEW
-      { minute: 70, text: { en: 'Dingač 2020 with beef carpaccio.', hr: 'Dingač 2020 uz goveđi carpaccio.' } },
-      { minute: 95, text: { en: 'Archive Dingač Selection 2018 with bottarga.', hr: 'Arhivska selekcija Dingač 2018 uz butargu.' } }, // REVIEW
+    pairings: [
+      { wine: { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' }, food: { en: 'with bread', hr: 's kruhom' } },
+      { wine: { en: 'Opolo Rosé 2024', hr: 'Opolo rosé 2024' }, food: { en: 'wild oysters', hr: 'divlje kamenice' } },
+      { wine: { en: 'Plavac Mali 2020', hr: 'Plavac mali 2020' }, food: { en: 'Dalmatian sea bass sashimi', hr: 'dalmatinski sashimi od brancina' } },
+      { wine: { en: 'Dingač 2020', hr: 'Dingač 2020' }, food: { en: 'beef carpaccio', hr: 'goveđi carpaccio' } },
+      { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'bottarga — cured coastal caviar', hr: 'butarga — sušeni kavijar s obale' } },
     ],
     imageSlot: 'vineyard-tasting',
+    gallery: ['mateo-decanting', 'tasting-table-sun', 'private-pour', 'pouring-wine', 'terrace-swing', 'rose-toast-swing'],
     proposalValues: true,
   },
 ] satisfies Experience[];

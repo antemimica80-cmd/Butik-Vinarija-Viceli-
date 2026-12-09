@@ -530,6 +530,18 @@ export const imageSlots = {
     },
     src: '/media/terrace-swing.jpg',
   },
+  'pouring-wine': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Red wine poured into a glass by the terrace swing (estate photo).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Dingač poured into a glass on the tasting terrace.',
+      hr: 'Dingač se toči u čašu na terasi za kušanje.', // REVIEW
+    },
+    src: '/media/pouring-wine.jpg',
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;

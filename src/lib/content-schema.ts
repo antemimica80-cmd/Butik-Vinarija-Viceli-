@@ -86,9 +86,11 @@ export const experienceSchema = z.object({
     }),
   ),
   capacityPerSlot: z.number().int().positive(),
-  /** What to expect, minute by minute. */
-  schedule: z.array(z.object({ minute: z.number().int().min(0), text: localized })),
+  /** The menu: each wine (or the olive oil) and what is served with it, in order. */
+  pairings: z.array(z.object({ wine: localized, food: localized })),
   imageSlot: z.string().min(1),
+  /** Extra photos shown with the tasting (image slot ids). */
+  gallery: z.array(z.string()).optional(),
   proposalValues: z.boolean(),
 });
 export type Experience = z.infer<typeof experienceSchema>;
