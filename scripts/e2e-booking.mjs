@@ -12,9 +12,18 @@ const t0 = Date.now();
 await p.goto(`${base}/en/experience#book=vineyard-tasting`, { waitUntil: 'networkidle' });
 await p.waitForTimeout(600);
 await shot(p, '1-widget');
-// first open day
-const day = p.locator('#book button[aria-pressed]:not([disabled])').first();
-await day.click();
+// first bookable day (skips months that are on request only, e.g. winter)
+for (let i = 0; i < 8; i++) {
+  const days = p.locator('#book button[aria-pressed]:not([disabled])');
+  const labels = await days.evaluateAll((bs) => bs.map((x) => x.getAttribute('aria-label') ?? ''));
+  const idx = labels.findIndex((t) => /Available/.test(t));
+  if (idx >= 0) {
+    await days.nth(idx).click();
+    break;
+  }
+  await p.getByRole('button', { name: 'Next month' }).click();
+  await p.waitForTimeout(600);
+}
 await p.waitForTimeout(300);
 await p.locator('#book input[name="time"]:not([disabled])').first().locator('..').click();
 await p.getByRole('button', { name: 'Adults +' }).first().click();
@@ -29,6 +38,9 @@ await p.locator('input[name="terms"]').check();
 await p.locator('#book form button[type="submit"]').scrollIntoViewIfNeeded();
 await shot(p, '3-details');
 await p.locator('#book form button[type="submit"]').click();
+await p.getByRole('dialog', { name: /Vineyard/ }).waitFor();
+await shot(p, '3b-review');
+await p.getByRole('button', { name: /Continue to payment/ }).click();
 await p.waitForURL(/checkout/);
 await p.waitForTimeout(500);
 await shot(p, '4-checkout');

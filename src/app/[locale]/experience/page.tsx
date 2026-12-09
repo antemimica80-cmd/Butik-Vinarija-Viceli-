@@ -217,17 +217,7 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
             <span className="block">{l(P.heroTitle)[0]}</span>
             <span className="block text-[0.62em] tracking-[0] normal-case italic">{l(P.heroTitle)[1]}</span>
           </h1>
-          <div className="gate-in mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-md text-lede text-bone/85">{l(P.heroLede)}</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a href="#book" className="btn btn-sun">
-                {l(P.heroCta)} <ArrowRight size={16} />
-              </a>
-              <a href="#tastings" className="btn btn-ghost">
-                {l(P.heroSecondary)}
-              </a>
-            </div>
-          </div>
+          <p className="gate-in mt-10 max-w-md text-lede text-bone/85">{l(P.heroLede)}</p>
         </div>
       </section>
 

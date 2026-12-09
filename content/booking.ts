@@ -167,6 +167,22 @@ export const widget = {
     too_many_guests: { en: 'For more than {max} guests, please contact us.', hr: 'Za više od {max} gostiju, javite nam se.' }, // REVIEW
     invalid: { en: 'Please check the highlighted fields.', hr: 'Provjerite označena polja.' }, // REVIEW
   },
+  selected: { en: 'Your tasting', hr: 'Vaša degustacija' },
+  pickDate: { en: 'Choose a date', hr: 'Odaberite datum' },
+  change: { en: 'Change', hr: 'Promijeni' },
+  perPerson: { en: 'per person', hr: 'po osobi' },
+  review: {
+    open: { en: 'Review booking', hr: 'Pregled rezervacije' },
+    title: { en: 'Review your booking', hr: 'Pregled rezervacije' },
+    lede: { en: 'Check the details below, then continue to secure payment.', hr: 'Provjerite podatke, zatim nastavite na sigurno plaćanje.' }, // REVIEW
+    date: { en: 'Date', hr: 'Datum' },
+    time: { en: 'Time', hr: 'Vrijeme' },
+    guests: { en: 'Guests', hr: 'Gosti' },
+    guestsLine: { en: '{adults} adults · {children} children', hr: 'odrasli: {adults} · djeca: {children}' }, // REVIEW
+    contact: { en: 'Booked by', hr: 'Rezervira' },
+    edit: { en: 'Edit', hr: 'Uredi' },
+    continue: { en: 'Continue to payment', hr: 'Nastavi na plaćanje' },
+  },
   weekdaysShort: { en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], hr: ['Po', 'Ut', 'Sr', 'Če', 'Pe', 'Su', 'Ne'] },
 };
 
