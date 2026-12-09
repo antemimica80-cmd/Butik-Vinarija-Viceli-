@@ -7,7 +7,7 @@ import { imageSlots } from '../content/image-slots';
 import { historyClaims } from '../content/history-claims';
 import { wines } from '../content/wines';
 import { experiences } from '../content/experiences';
-import { bottlePrice, giftBox, initialStock } from '../content/products';
+import { bottlePrice, initialStock } from '../content/products';
 import { zones } from '../content/shipping';
 import { experienceSchema, historyClaimSchema, imageSlotSchema, wineSchema } from '../src/lib/content-schema';
 
@@ -47,7 +47,6 @@ for (const w of wines) {
   if (!(bottlePrice[w.slug] > 0)) fail(`products: no bottle price for ${w.slug}`);
   if (!(w.slug in initialStock)) fail(`products: no initial stock for ${w.slug}`);
 }
-for (const wine of Object.keys(giftBox.formats[0].bottles)) if (!wines.some((w) => w.slug === wine)) fail(`gift box → unknown wine ${wine}`);
 for (const z of zones) if (z.rate < 0 || z.maxBottles < 1) fail(`shipping zone ${z.id}: bad rate or maxBottles`);
 console.log('✓ products & shipping');
 

@@ -1,6 +1,6 @@
 /** Catalogue + pricing. Pure — used by the cart page (display) and the server (truth). */
 import { wines } from '@content/wines';
-import { caseOf, giftBox, type Format, type Product } from '@content/products';
+import { caseOf, type Format, type Product } from '@content/products';
 import { shippingCost, zoneFor, type Zone } from '@content/shipping';
 
 export const products: Product[] = [
@@ -13,7 +13,6 @@ export const products: Product[] = [
     summary: w.summary,
     formats: [caseOf(w.slug, 1), caseOf(w.slug, 3), caseOf(w.slug, 6)],
   })),
-  giftBox,
 ];
 
 export function findFormat(sku: string): { product: Product; format: Format } | undefined {

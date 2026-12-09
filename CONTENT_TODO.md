@@ -55,7 +55,7 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - 🟡 Dingač Selekcija (~400 bottles) — add to the shop?
 - ✅ Press: Decanter (DWWA 2020 Silver 90 pts; 2015 "30 offbeat buys"; 2022 88 pts), Berry Bros & Rudd quotes
 - 🔴 Cases are priced as n × bottle (no discount) — confirm, or set a case discount
-- 🔴 Gift box: three bottles, proposal price €60 — confirm price and packaging
+- ✅ No gift box — not on offer, removed from the shop (owner, Dec 2026)
 - 🔴 Current vintage for each wine
 - 🔴 Stock counts (proposal: 600 / 300 / 240 bottles in content/products.ts)
 - 🔴 Shipping rates — proposal in content/shipping.ts: Croatia €7 (free from 6 bottles), EU €25; courier and parcel limits (36 HR / 18 EU bottles)

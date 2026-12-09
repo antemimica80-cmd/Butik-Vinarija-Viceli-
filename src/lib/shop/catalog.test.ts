@@ -2,21 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { priceCart, products } from './catalog';
 
 describe('shop pricing', () => {
-  it('has 3 formats per wine plus the gift box', () => {
-    expect(products.map((p) => p.formats.length)).toEqual([3, 3, 3, 1]);
+  it('has 3 formats per wine', () => {
+    expect(products.map((p) => p.formats.length)).toEqual([3, 3, 3]);
   });
 
   it('prices lines, counts bottles per wine and ignores unknown SKUs', () => {
     const p = priceCart([
       { sku: 'dingac-1', qty: 2 },
       { sku: 'plavac-mali-3', qty: 1 },
-      { sku: 'gift-box', qty: 1 },
+      { sku: 'opolo-rose-1', qty: 1 },
       { sku: 'nope', qty: 3 },
     ]);
     expect(p.lines).toHaveLength(3);
-    expect(p.bottlesByWine).toEqual({ dingac: 3, 'plavac-mali': 4, 'opolo-rose': 1 });
-    expect(p.bottles).toBe(8);
-    expect(p.subtotal).toBe(30 * 2 + 15 * 3 + 60);
+    expect(p.bottlesByWine).toEqual({ dingac: 2, 'plavac-mali': 3, 'opolo-rose': 1 });
+    expect(p.bottles).toBe(6);
+    expect(p.subtotal).toBe(30 * 2 + 15 * 3 + 15);
   });
 
   it('applies zone rates and free Croatian shipping from 6 bottles', () => {

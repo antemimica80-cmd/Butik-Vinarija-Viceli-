@@ -1,11 +1,11 @@
 /**
  * Shop catalogue. Prices are VAT-inclusive EUR. PROPOSAL VALUES (proposalPrices: true)
  * chosen for the pitch — the owner confirms them (see CONTENT_TODO.md).
- * A "case" is n bottles of one wine; the gift box holds one of each wine.
+ * A "case" is n bottles of one wine. (No gift box: not on offer — owner, Dec 2026.)
  */
 type L = { en: string; hr: string };
 
-/** Bottle prices confirmed by the owner (Dec 2026). The gift box price is still a proposal (CONTENT_TODO). */
+/** Bottle prices confirmed by the owner (Dec 2026). */
 export const proposalPrices = false;
 
 /** Price of one bottle, per wine. */
@@ -41,31 +41,12 @@ export const caseOf = (wine: string, n: 1 | 3 | 6): Format => ({
   price: bottlePrice[wine] * n,
 });
 
-export const giftBox: Product = {
-  slug: 'gift-box',
-  name: 'The Three Suns Box', // REVIEW — name to confirm with the owner
-  kind: 'gift',
-  bottleSlot: 'gift-box',
-  summary: {
-    en: 'All three wines together — Dingač, Plavac Mali and Opolo Rosé. A bottle of each.',
-    hr: 'Sva tri vina zajedno — Dingač, Plavac mali i Opolo rosé. Po jedna boca.', // REVIEW
-  },
-  formats: [
-    {
-      sku: 'gift-box',
-      label: { en: 'Three bottles, 3 × 0.75 L', hr: 'Tri boce, 3 × 0,75 L' },
-      bottles: { dingac: 1, 'plavac-mali': 1, 'opolo-rose': 1 },
-      price: 60, // proposal: the three bottles at their prices (30 + 15 + 15)
-    },
-  ],
-};
-
 export const shopCopy = {
   eyebrow: { en: 'Shop', hr: 'Trgovina' },
   title: { en: 'From the cellar, to your table.', hr: 'Iz podruma, na vaš stol.' }, // REVIEW
   lede: {
-    en: 'Bottles, cases and the gift box, shipped from the estate across Croatia and the EU.',
-    hr: 'Boce, kutije i poklon kutija, šaljemo s imanja diljem Hrvatske i EU.', // REVIEW
+    en: 'Bottles and cases, shipped from the estate across Croatia and the EU.',
+    hr: 'Boce i kutije, šaljemo s imanja diljem Hrvatske i EU.', // REVIEW
   },
   proposal: { en: 'Proposal prices — to be confirmed by the estate.', hr: 'Predložene cijene — potvrđuje vinarija.' },
   from: { en: 'from', hr: 'od' },

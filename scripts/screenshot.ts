@@ -26,7 +26,6 @@ const views: View[] = [
   { name: 'dingac', path: '/en/dingac', fullPage: true },
   { name: 'wines', path: '/en/wines', fullPage: true },
   { name: 'wine-dingac', path: '/en/wines/dingac', fullPage: true },
-  { name: 'gift-box', path: '/en/wines/gift-box', fullPage: true },
   { name: 'experience', path: '/en/experience', fullPage: true },
   { name: 'visit-hr', path: '/hr/posjet', fullPage: true },
   { name: 'legal-terms', path: '/en/legal/terms', fullPage: true },

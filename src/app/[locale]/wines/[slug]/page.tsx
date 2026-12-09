@@ -46,7 +46,6 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
   setRequestLocale(locale);
   const product = products.find((x) => x.slug === slug);
   if (!product) notFound();
-  if (product.kind === 'gift') return <GiftPage slug={slug} locale={locale} />;
   const index = wines.findIndex((x) => x.slug === slug);
   const w = wines[index];
   const l = (x: L) => x[locale];
@@ -292,54 +291,6 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
           })}
         </div>
       </nav>
-    </>
-  );
-}
-
-/** The gift box: no dossier of its own — what is inside, and the buy box. */
-function GiftPage({ slug, locale }: { slug: string; locale: Locale }) {
-  const p = products.find((x) => x.slug === slug)!;
-  const l = (x: L) => x[locale];
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productLd(p.slug, locale, absolute(locale, { pathname: '/wines/[slug]', params: { slug: p.slug } })))} />
-      <section className="surface-limestone grain pt-[calc(var(--nav-h)+2rem)] pb-20 md:pt-[calc(var(--nav-h)+4rem)] md:pb-32">
-        <div className="container-x">
-          <Link href="/wines" className="label text-ink-soft hover:text-basalt">
-            ← {l(W.all)}
-          </Link>
-          <div className="mt-8 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
-            <div className="md:col-span-5">
-              <div className="mx-auto w-3/4 max-w-80 md:w-full">
-                <ImageSlot id={p.bottleSlot as ImageSlotId} zoom priority sizes="(min-width: 768px) 30vw, 75vw" />
-              </div>
-            </div>
-            <div className="min-w-0 md:col-span-7 lg:col-span-6">
-              <p className="label text-sun-deep">{l(S.giftEyebrow)}</p>
-              <h1 className="mt-4 text-display-l font-light">{p.name}</h1>
-              <p className="mt-6 text-lede text-ink-soft">{l(p.summary)}</p>
-              <ul className="mt-8 border-t border-basalt/15">
-                {wines.map((w) => (
-                  <li key={w.slug} className="border-b border-basalt/15">
-                    <Link href={{ pathname: '/wines/[slug]', params: { slug: w.slug } }} className="flex items-baseline justify-between gap-4 py-3 hover:text-plavac">
-                      <span className="font-mono text-sm">1 × {w.name}</span>
-                      <span className="text-sm text-ink-soft">{l(w.style)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-10">
-                <AddToCart formats={p.formats} locale={locale} />
-              </div>
-              <div className="mt-10 space-y-2 border-t border-basalt/15 pt-6 text-sm text-ink-soft">
-                <p>{l(S.shipsTo)}</p>
-                <p>{l(W.methodUncertified)}</p>
-                {proposalPrices && <p>{l(S.proposal)}</p>}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

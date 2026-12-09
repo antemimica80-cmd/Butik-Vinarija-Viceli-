@@ -17,7 +17,7 @@ await p.getByText('Case of 6').click();
 await p.waitForTimeout(400);
 await shot(p, '2-product');
 await p.getByRole('button', { name: /Add to cart/ }).click();
-await p.goto(`${base}/en/wines/gift-box`, { waitUntil: 'networkidle' });
+await p.goto(`${base}/en/wines/opolo-rose`, { waitUntil: 'networkidle' });
 await p.getByRole('button', { name: /Add to cart/ }).click();
 await p.goto(`${base}/en/shop/cart`, { waitUntil: 'networkidle' });
 await p.waitForTimeout(500);
