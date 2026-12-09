@@ -21,6 +21,9 @@ export type WidgetExperience = {
   maxGuests: number;
   durationLabel: string;
   winterSlots: string[];
+  /** One line on what it is, and the menu — so guests can compare right here. */
+  tagline: string;
+  menu: { wine: string; food: string }[];
 };
 
 type Props = {
@@ -252,11 +255,11 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
         {/* 01 — tasting */}
         <fieldset>
           {stepLabel(1, l(w.chooseTasting))}
-          <div className="mt-5 grid gap-2 sm:grid-cols-3" role="radiogroup">
+          <div className="mt-5 grid gap-2 sm:grid-cols-2" role="radiogroup">
             {experiences.map((e) => (
               <label
                 key={e.slug}
-                className={`flex cursor-pointer flex-col gap-1 border p-4 transition-colors duration-500 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 ${
+                className={`flex cursor-pointer flex-col gap-1 border p-4 sm:p-5 transition-colors duration-500 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 ${
                   e.slug === slug ? 'border-plavac bg-plavac text-bone' : 'border-transparent bg-bone hover:border-basalt/30'
                 }`}
               >
@@ -268,6 +271,16 @@ export function BookingWidget({ locale, experiences, today: builtToday, demo }: 
                 <span className="text-sm opacity-80">
                   {money(e.price)} · {e.durationLabel}
                 </span>
+                <span className="mt-2 text-[0.95rem] leading-snug italic opacity-90" style={{ fontFamily: 'var(--font-display)' }}>
+                  {e.tagline}
+                </span>
+                <ul className={`mt-3 space-y-1.5 border-t pt-3 text-[0.8rem] leading-snug ${e.slug === slug ? 'border-bone/20' : 'border-basalt/15'}`}>
+                  {e.menu.map((m) => (
+                    <li key={m.wine}>
+                      <span>{m.wine}</span> <span className="opacity-70">— {m.food}</span>
+                    </li>
+                  ))}
+                </ul>
               </label>
             ))}
           </div>

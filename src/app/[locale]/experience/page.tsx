@@ -167,6 +167,8 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
     maxGuests: e.maxGuests,
     durationLabel: duration(e.durationMinutes, locale),
     winterSlots: e.seasons.find((s) => s.onRequestOnly)?.slots ?? [],
+    tagline: l(e.tagline),
+    menu: e.pairings.map((p) => ({ wine: l(p.wine), food: l(p.food) })),
   }));
 
   const faqLd = {
