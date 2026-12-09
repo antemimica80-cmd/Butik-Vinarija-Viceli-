@@ -59,7 +59,7 @@ export const experiences = [
       { minute: 55, text: { en: 'Dingač 2020 with hard cheese.', hr: 'Dingač 2020 uz tvrdi sir.' } },
       { minute: 75, text: { en: 'Archive Dingač Selection 2018 with dark chocolate.', hr: 'Arhivska selekcija Dingač 2018 uz crnu čokoladu.' } },
     ],
-    imageSlot: 'keepers-table-food',
+    imageSlot: 'tasting-table',
     proposalValues: true,
   },
   {

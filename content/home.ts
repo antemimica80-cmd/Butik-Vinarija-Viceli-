@@ -116,17 +116,17 @@ export const home = {
       {
         from: { en: 'From Dubrovnik', hr: 'Iz Dubrovnika' },
         via: { en: 'North along the coast road to Ston, then along the Pelješac road.', hr: 'Obalnom cestom na sjever do Stona, zatim cestom kroz Pelješac.' }, // REVIEW
-        time: { en: '~TODO min by car', hr: '~TODO min automobilom' },
+        time: { en: '~1 h 40 min by car · 86 km', hr: '~1 h 40 min automobilom · 86 km' }, // Google Maps, Dec 2026
       },
       {
         from: { en: 'From Ston', hr: 'Iz Stona' },
         via: { en: 'Along the Pelješac road towards Orebić.', hr: 'Cestom kroz Pelješac prema Orebiću.' }, // REVIEW
-        time: { en: '~TODO min by car', hr: '~TODO min automobilom' },
+        time: { en: '~45 min by car · 35 km', hr: '~45 min automobilom · 35 km' }, // Google Maps, Dec 2026
       },
       {
         from: { en: 'From Split', hr: 'Iz Splita' },
         via: { en: 'South on the motorway, then across the Pelješac Bridge.', hr: 'Autocestom na jug, zatim preko Pelješkog mosta.' }, // REVIEW
-        time: { en: '~TODO h by car', hr: '~TODO h automobilom' },
+        time: { en: '~2 h 20 min by car · 181 km (tolls)', hr: '~2 h 20 min automobilom · 181 km (cestarina)' }, // Google Maps, Dec 2026
       },
     ],
     transfer: {

@@ -34,8 +34,8 @@ export const experiencePage = {
   },
   route: [
     { name: { en: 'Dubrovnik', hr: 'Dubrovnik' }, time: { en: 'start', hr: 'polazak' } },
-    { name: { en: 'Ston', hr: 'Ston' }, time: { en: '~TODO min', hr: '~TODO min' } },
-    { name: { en: 'Dingač', hr: 'Dingač' }, time: { en: '~TODO min', hr: '~TODO min' } },
+    { name: { en: 'Ston', hr: 'Ston' }, time: { en: '~55 min', hr: '~55 min' } },
+    { name: { en: 'Dingač', hr: 'Dingač' }, time: { en: '~1 h 40 min', hr: '~1 h 40 min' } },
   ],
   tradeBanner: {
     label: { en: 'For hotels, concierges & private drivers', hr: 'Za hotele, concierge službe i privatne vozače' }, // REVIEW
@@ -64,7 +64,7 @@ export const experiencePage = {
   where: {
     eyebrow: { en: 'Where', hr: 'Gdje' },
     title: { en: 'On the Pelješac peninsula, above the sea.', hr: 'Na poluotoku Pelješcu, iznad mora.' }, // REVIEW
-    fromDubrovnik: { en: 'From Dubrovnik: ~TODO min by car', hr: 'Iz Dubrovnika: ~TODO min automobilom' },
+    fromDubrovnik: { en: 'From Dubrovnik: ~1 h 40 min by car (86 km)', hr: 'Iz Dubrovnika: ~1 h 40 min automobilom (86 km)' }, // Google Maps, Dec 2026
     transfer: {
       en: 'No car? Our transfer partner collects from Dubrovnik and Ston. Mention it in your booking notes.',
       hr: 'Nemate automobil? Naš partner za prijevoz dolazi po vas u Dubrovnik i Ston. Navedite to u napomeni uz rezervaciju.', // REVIEW
@@ -238,8 +238,8 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Getting here', hr: 'Kako doći' }, // REVIEW
     a: {
-      en: 'By car along the coast to Ston, then along the Pelješac road (~TODO min). No car? Our transfer partner collects from Dubrovnik and Ston — mention it when you book. For a special day, arriving by helicopter from Dubrovnik can be arranged on request.',
-      hr: 'Automobilom uz obalu do Stona, zatim cestom kroz Pelješac (~TODO min). Nemate automobil? Naš partner za prijevoz dolazi po vas u Dubrovnik i Ston — navedite to pri rezervaciji. Za poseban dan na upit se može dogovoriti i dolazak helikopterom iz Dubrovnika.', // REVIEW
+      en: 'By car along the coast to Ston, then along the Pelješac road (about 1 h 40 min, 86 km). No car? Our transfer partner collects from Dubrovnik and Ston — mention it when you book. For a special day, arriving by helicopter from Dubrovnik can be arranged on request.',
+      hr: 'Automobilom uz obalu do Stona, zatim cestom kroz Pelješac (oko 1 h 40 min, 86 km). Nemate automobil? Naš partner za prijevoz dolazi po vas u Dubrovnik i Ston — navedite to pri rezervaciji. Za poseban dan na upit se može dogovoriti i dolazak helikopterom iz Dubrovnika.', // REVIEW
     },
   },
   {

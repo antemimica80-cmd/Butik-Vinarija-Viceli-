@@ -186,7 +186,7 @@ export const imageSlots = {
     kind: 'image',
     ratio: '4/5',
     tone: 'sun',
-    shot: 'The tasting table set with glasses, sea view behind. Guests optional, hands only.',
+    shot: 'Guests toasting at the terrace table, bread and snacks on the board (estate photo).',
     light: 'Golden hour.',
     alt: {
       en: 'Guests raising glasses of red wine at the tasting table.',
