@@ -114,8 +114,8 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - ✅ Dingač: new hero photo, 1964 (Geneva Convention), 15th-century Ragusa entry, grand-cru classification paragraph removed
 - ✅ Family: 1957 demijohn + caption, "A boutique winery. A family legacy.", 4 ha, 15,000–20,000 bottles, Meet Mateo
 - ✅ Wines: owner's intro, 3 columns, all three wines labelled certified organic, US shipping
-- 🔴 Rosé organic: the 2025 certificate PDF (HR-EKO-04.191-0001428.2025.001) lists Dingač and Plavac Mali wines — confirm the rosé is covered (or send the updated certificate)
-- 🔴 US shipping: rate €59/order (max 12 bottles) is a PROPOSAL; US import (FDA, importer, state rules) to be arranged
-- 🟡 Map: the embedded Google map searches "Vicelić Grand Vineyard Dingač"; directions use the owner's exact link. Exact coordinates would make the embed exact.
+- ✅ Rosé labelled certified organic at the owner's explicit instruction (10 Dec 2026: "all our wines are organic"), although the 2025 certificate lists Dingač and Plavac Mali
+- ✅ US, UK, CH, NO: orders via the partner shop (Craft Technology / wineandmore.com) — link, QR code and flyer on the Wines page, in the cart and on the tasting pages; our shop ships Croatia + EU
+- ✅ Map location confirmed by the owner
 - 🟡 Change 07: new Sky / Sea / Stone photos "provided by us" — not received yet
-- 🟡 Dingač dossier still says 9,500 bottles of Dingač (per-wine figure) — confirm or replace
+- ✅ Dingač: 10,000–15,000 bottles depending on the vintage (owner)

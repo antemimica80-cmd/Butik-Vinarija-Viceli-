@@ -7,6 +7,7 @@ import { proposalPrices, shopCopy as S } from '@content/products';
 import type { ImageSlotId } from '@content/image-slots';
 import { products } from '@/lib/shop/catalog';
 import { formatEur } from '@/lib/format';
+import { ExportShop } from '@/components/shop/ExportShop';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
 import { OrganicBadge } from '@/components/ui/OrganicBadge';
@@ -74,6 +75,7 @@ export default async function WinesPage({ params }: PageProps<'/[locale]/wines'>
             <p>{l(S.shipsTo)}</p>
             {proposalPrices && <p>{l(S.proposal)}</p>}
           </div>
+          <ExportShop locale={locale} />
           <p className="mt-10 font-mono text-xs tracking-[0.1em] text-ink-soft uppercase">{l(W.method)}</p>
         </div>
       </section>

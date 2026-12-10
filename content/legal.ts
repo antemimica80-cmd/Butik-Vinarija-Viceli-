@@ -63,8 +63,8 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
       { h: { en: '5. Wine orders and delivery', hr: '5. Narudžbe vina i dostava' } },
       {
         p: {
-          en: 'We ship within Croatia, to the EU countries listed at checkout and to the United States. Delivery times: TODO (courier to be confirmed). Collection at the estate is free.',
-          hr: 'Šaljemo unutar Hrvatske, u zemlje EU navedene pri plaćanju i u SAD. Rokovi dostave: TODO (dostavna služba za potvrdu). Preuzimanje na imanju je besplatno.',
+          en: 'We ship within Croatia and to the EU countries listed at checkout. Orders to the United States, United Kingdom, Switzerland and Norway are handled by our partner shop (Craft Technology) under its own terms. Delivery times: TODO (courier to be confirmed). Collection at the estate is free.',
+          hr: 'Šaljemo unutar Hrvatske i u zemlje EU navedene pri plaćanju. Narudžbe za SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku obrađuje naš partnerski shop (Craft Technology) prema vlastitim uvjetima. Rokovi dostave: TODO (dostavna služba za potvrdu). Preuzimanje na imanju je besplatno.',
         },
       },
       { h: { en: '6. Right of withdrawal (wine orders)', hr: '6. Pravo na jednostrani raskid (narudžbe vina)' } },

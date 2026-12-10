@@ -27,6 +27,11 @@ export const experiencePage = {
   bookShort: { en: 'Book', hr: 'Rezerviraj' },
   other: { en: 'The other tasting', hr: 'Druga degustacija' },
   includes: { en: 'Included', hr: 'Uključeno' },
+  shipHome: {
+    en: 'Flying home? Order the wines you tasted at the winery — we ship them to your door across the EU, and to the United Kingdom, the United States, Norway and Switzerland, with all export costs included.',
+    hr: 'Putujete avionom? Vina koja ste kušali naručite u vinariji — šaljemo ih na kućnu adresu diljem EU te u Ujedinjeno Kraljevstvo, SAD, Norvešku i Švicarsku, sa svim uključenim izvoznim troškovima.', // REVIEW
+  },
+  shipHomeLink: { en: 'How shipping works (PDF)', hr: 'Kako funkcionira dostava (PDF)' },
   compare: {
     eyebrow: { en: 'Which one?', hr: 'Koju odabrati?' }, // REVIEW
     title: { en: 'The same four wines. Two ways to meet them.', hr: 'Ista četiri vina. Dva načina da ih upoznate.' }, // REVIEW

@@ -50,6 +50,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
   const w = wines[index];
   const l = (x: L) => x[locale];
   const n = (x: number) => new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-US').format(x);
+  const bottles = (s: { bottles: number; bottlesMax?: number }) => (s.bottlesMax ? `${n(s.bottles)}–${n(s.bottlesMax)}` : n(s.bottles));
   const no = String(index + 1).padStart(2, '0');
   const prev = wines[(index - 1 + wines.length) % wines.length];
   const next = wines[(index + 1) % wines.length];
@@ -163,7 +164,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
                     <span className="text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">{l(W.fields.bottles)}</span>
                   </dt>
                   <dd className="col-start-2 text-display-s font-light sm:col-start-auto" style={{ fontFamily: 'var(--font-display)' }}>
-                    {n(w.sheet.bottles)}
+                    {bottles(w.sheet)}
                   </dd>
                 </div>
               </dl>
@@ -245,8 +246,8 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
       <section className="surface-plavac grain py-20 md:py-32">
         <div className="container-x grid items-end gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="text-[clamp(4rem,2rem+10vw,11rem)] leading-[0.85] font-extralight tracking-[-0.04em]" style={{ fontFamily: 'var(--font-display)' }}>
-              {n(w.sheet.bottles)}
+            <p className={`${w.sheet.bottlesMax ? 'text-[clamp(3rem,1rem+9vw,8.5rem)]' : 'text-[clamp(4rem,2rem+10vw,11rem)]'} leading-[0.85] font-extralight tracking-[-0.04em]`} style={{ fontFamily: 'var(--font-display)' }}>
+              {bottles(w.sheet)}
             </p>
             <p className="mt-4 text-display-m font-light">
               {l(W.bottlesLine)} <span className="text-sun-pale italic">{l(W.worldwide)}</span>

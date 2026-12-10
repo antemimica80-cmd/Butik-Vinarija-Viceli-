@@ -60,7 +60,26 @@ export const shopCopy = {
   left: { en: 'Only {n} left', hr: 'Još samo {n}' }, // REVIEW
   dossier: { en: 'Read the dossier', hr: 'Pročitajte dosje' },
   giftEyebrow: { en: 'Gift', hr: 'Poklon' },
-  shipsTo: { en: 'Shipping available across Croatia, the European Union and the United States.', hr: 'Dostava diljem Hrvatske, Europske unije i u Sjedinjene Američke Države.' }, // owner, Dec 2026; HR REVIEW
+  shipsTo: {
+    en: 'We ship directly across Croatia and the European Union. United States, United Kingdom, Switzerland and Norway: through our partner shop.',
+    hr: 'Šaljemo izravno diljem Hrvatske i Europske unije. SAD, Ujedinjeno Kraljevstvo, Švicarska i Norveška: putem našeg partnerskog shopa.', // REVIEW
+  },
+  exportShop: {
+    eyebrow: { en: 'Outside the EU', hr: 'Izvan EU' },
+    title: { en: 'United States, United Kingdom, Switzerland, Norway.', hr: 'SAD, Ujedinjeno Kraljevstvo, Švicarska, Norveška.' },
+    body: {
+      en: 'For these countries we ship through our partner shop (Craft Technology). Prices include all export costs — excise, customs and the labels each country requires — and the delivery cost to your door is shown upfront. Order online, or at the winery after your tasting.',
+      hr: 'U ove zemlje šaljemo preko našeg partnerskog shopa (Craft Technology). Cijene uključuju sve izvozne troškove — trošarine, carine i oznake koje svaka zemlja traži — a trošak dostave do vrata vidi se unaprijed. Naručite online ili u vinariji nakon degustacije.', // REVIEW
+    },
+    cta: { en: 'Open the partner shop', hr: 'Otvorite partnerski shop' },
+    qr: { en: 'Scan to open the shop on your phone', hr: 'Skenirajte za otvaranje shopa na mobitelu' },
+    flyer: { en: 'Download the flyer (PDF)', hr: 'Preuzmite letak (PDF)' },
+    cart: {
+      en: 'For this country we ship through our partner shop, with all export costs included.',
+      hr: 'U ovu zemlju šaljemo preko našeg partnerskog shopa, sa svim uključenim izvoznim troškovima.', // REVIEW
+    },
+    group: { en: 'Outside the EU — partner shop', hr: 'Izvan EU — partnerski shop' },
+  },
   cart: {
     title: { en: 'Your cart', hr: 'Vaša košarica' },
     empty: { en: 'Your cart is empty.', hr: 'Vaša je košarica prazna.' },

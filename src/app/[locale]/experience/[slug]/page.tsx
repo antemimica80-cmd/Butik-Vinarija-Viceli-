@@ -16,6 +16,8 @@ import { todayIn } from '@/lib/booking/time';
 import { stripeEnabled } from '@/lib/stripe';
 import { absolute, alternates, jsonLd, siteUrl } from '@/lib/seo';
 import { formatEur } from '@/lib/format';
+import { mediaUrl } from '@/lib/static';
+import { site } from '@content/site';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => experiences.map((e) => ({ locale, slug: e.slug })));
@@ -99,6 +101,12 @@ export default async function TastingPage({ params }: PageProps<'/[locale]/exper
                 </li>
               ))}
             </ul>
+            <p className={`mt-10 text-sm ${dark ? 'text-bone/70' : 'text-ink-soft'}`}>
+              {l(P.shipHome)}{' '}
+              <a href={mediaUrl(site.exportShop.flyer)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                {l(P.shipHomeLink)}
+              </a>
+            </p>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-6">
             <Details e={e} locale={locale} dark={dark} />

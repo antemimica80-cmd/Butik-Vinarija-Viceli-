@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { shopCopy as S } from '@content/products';
 import { zones } from '@content/shipping';
+import { site } from '@content/site';
 import type { ImageSlotId } from '@content/image-slots';
 import { Link } from '@/i18n/navigation';
 import { addToCart, setQty, useCart } from '@/lib/cart';
@@ -37,7 +38,8 @@ export function CartView({ locale, demo }: { locale: 'en' | 'hr'; demo: boolean 
     const names = new Intl.DisplayNames([locale === 'hr' ? 'hr' : 'en'], { type: 'region' });
     const eu = zones.find((z) => z.id === 'eu' && z.enabled)?.countries ?? [];
     const list = eu.map((c) => ({ code: c, name: names.of(c) ?? c })).sort((a, b) => a.name.localeCompare(b.name, locale));
-    return { hr: hr.enabled ? { code: 'HR', name: names.of('HR')! } : null, eu: list };
+    const partnerList = site.exportShop.countries.map((c) => ({ code: c, name: names.of(c) ?? c }));
+    return { hr: hr.enabled ? { code: 'HR', name: names.of('HR')! } : null, eu: list, partner: partnerList };
   }, [locale, hr.enabled]);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -89,7 +91,8 @@ export function CartView({ locale, demo }: { locale: 'en' | 'hr'; demo: boolean 
   const bad = (f: string) => status.kind === 'error' && status.fields?.includes(f);
   const input = (f: string) => `mt-1.5 w-full border bg-transparent px-3 py-3 outline-none focus:border-basalt ${bad(f) ? 'border-plavac' : 'border-basalt/25'}`;
   const pickup = country === 'PICKUP';
-  const unavailable = country === 'OTHER' || !priced.zone || priced.overZoneLimit;
+  const partner = (site.exportShop.countries as readonly string[]).includes(country);
+  const unavailable = partner || country === 'OTHER' || !priced.zone || priced.overZoneLimit;
 
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -176,13 +179,28 @@ export function CartView({ locale, demo }: { locale: 'en' | 'hr'; demo: boolean 
                 </option>
               ))}
             </optgroup>
-            {zones.some((z) => z.id === 'us' && z.enabled) && <option value="US">{locale === 'hr' ? 'Sjedinjene Američke Države' : 'United States'}</option>}
+            <optgroup label={l(S.exportShop.group)}>
+              {countries.partner.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </optgroup>
             <option value="OTHER">{l(C.other)}</option>
           </select>
-          {unavailable && (
-            <p className="mt-3 border-l-2 border-plavac pl-3 text-sm" role="status">
-              {l(C.notAvailable)}
-            </p>
+          {partner ? (
+            <div className="mt-3 border-l-2 border-plavac pl-3 text-sm" role="status">
+              <p>{l(S.exportShop.cart)}</p>
+              <a href={site.exportShop.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-3 min-h-11 px-5">
+                {l(S.exportShop.cta)}
+              </a>
+            </div>
+          ) : (
+            unavailable && (
+              <p className="mt-3 border-l-2 border-plavac pl-3 text-sm" role="status">
+                {l(C.notAvailable)}
+              </p>
+            )
           )}
 
           <dl className="mt-6 space-y-2 border-t border-basalt/15 pt-5 text-sm">

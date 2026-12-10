@@ -5,11 +5,10 @@
  * the buyer's country, usually through a tax representative. Switch the EU zone off
  * (enabled: false) until that is in place. See CONTENT_TODO.md.
  *
- * ⚠ US (owner, Dec 2026: "ship to the United States"): the rate below is a PROPOSAL.
- * Wine to US consumers needs an importer / FDA registration and depends on state rules.
+ * Outside the EU (US, UK, CH, NO): orders go through the partner shop in site.exportShop.
  */
 export type Zone = {
-  id: 'hr' | 'eu' | 'us' | 'pickup';
+  id: 'hr' | 'eu' | 'pickup';
   enabled: boolean;
   name: { en: string; hr: string };
   countries: string[]; // ISO 3166-1 alpha-2
@@ -36,15 +35,6 @@ export const zones: Zone[] = [
     rate: 25,
     freeFromBottles: null,
     maxBottles: 18,
-  },
-  {
-    id: 'us',
-    enabled: true,
-    name: { en: 'United States', hr: 'Sjedinjene Američke Države' },
-    countries: ['US'],
-    rate: 59, // PROPOSAL — courier quote needed
-    freeFromBottles: null,
-    maxBottles: 12,
   },
   {
     id: 'pickup',

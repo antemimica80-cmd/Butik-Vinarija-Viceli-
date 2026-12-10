@@ -50,6 +50,8 @@ export const wineSchema = z.object({
     fermentation: localized,
     ageing: localized,
     bottles: z.number().int().positive(),
+    /** Upper end when production varies with the vintage (shown as a range). */
+    bottlesMax: z.number().int().positive().optional(),
   }),
   tasting: localized,
   serve: z.object({ glass: localized, temperature: z.string(), pairing: localized, ageing: localized }),

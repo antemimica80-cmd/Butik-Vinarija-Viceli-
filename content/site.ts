@@ -35,6 +35,17 @@ export const site = {
   whatsapp: '385953968114',
   email: 'mvicelic@gmail.com',
   instagram: { handle: '@butik_vinaria_vicelic', url: 'https://www.instagram.com/butik_vinaria_vicelic/' },
+  /**
+   * Orders outside the EU (owner, Dec 2026): the partner shop by Craft Technology
+   * handles the United States, United Kingdom, Switzerland and Norway, duties included.
+   * EU orders go through our own shop.
+   */
+  exportShop: {
+    url: 'https://www.wineandmore.com/b2b-shop/?store_id=38981&store_key=IIiN8PPbzauR8AGIC1lqJHlm',
+    countries: ['US', 'GB', 'CH', 'NO'],
+    qr: '/media/export-shop-qr.png',
+    flyer: '/media/vicelic-export-flyer.pdf',
+  },
   facebook: { handle: 'boutiquewineryvicelic', url: 'https://www.facebook.com/boutiquewineryvicelic' }, // from the 2025 brochure
   vatRegistered: true,
   vatRate: 0.25,

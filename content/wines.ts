@@ -34,7 +34,8 @@ export const wines = [
         en: '14–18 months in 225 L barriques, French and American oak, 50% new, 50% used',
         hr: '14–18 mjeseci u barrique bačvama od 225 L, francuski i američki hrast, 50 % novih, 50 % korištenih', // REVIEW
       },
-      bottles: 9500,
+      bottles: 10000, // owner, Dec 2026: 10,000–15,000 depending on the vintage
+      bottlesMax: 15000,
     },
     tasting: {
       en: 'Black cherry, plum, dried fig. Mediterranean herbs, wild sage, dried lavender. With age: dark chocolate, tobacco, sweet spice, a mineral line.',
@@ -135,8 +136,8 @@ export const winesCopy = {
     eyebrow: { en: 'The Wines', hr: 'Vina' },
     title: { en: 'Three wines. One grape. No shortcuts.', hr: 'Tri vina. Jedna sorta. Bez prečaca.' }, // REVIEW
     lede: {
-      en: 'Three expressions of Plavac Mali, grown in our own vineyards on the Pelješac peninsula. Hand-harvested, fermented exclusively with wild yeasts and crafted with minimal intervention. All our wines — Dingač, Plavac Mali and Rosé — are certified organic. We ship our wines directly to customers across Croatia, the European Union and the United States.',
-      hr: 'Tri izraza plavca malog, uzgojena u našim vinogradima na poluotoku Pelješcu. Ručno brana, fermentirana isključivo divljim kvascima i rađena uz minimalnu intervenciju. Sva naša vina — Dingač, Plavac mali i Rosé — ekološki su certificirana. Vina šaljemo izravno kupcima diljem Hrvatske, Europske unije i u Sjedinjene Američke Države.', // owner, Dec 2026; HR REVIEW
+      en: 'Three expressions of Plavac Mali, grown in our own vineyards on the Pelješac peninsula. Hand-harvested, fermented exclusively with wild yeasts and crafted with minimal intervention. All our wines — Dingač, Plavac Mali and Rosé — are certified organic. We ship our wines directly to customers across Croatia and the European Union, and through our partner shop to the United States, the United Kingdom, Switzerland and Norway.',
+      hr: 'Tri izraza plavca malog, uzgojena u našim vinogradima na poluotoku Pelješcu. Ručno brana, fermentirana isključivo divljim kvascima i rađena uz minimalnu intervenciju. Sva naša vina — Dingač, Plavac mali i Rosé — ekološki su certificirana. Vina šaljemo izravno kupcima diljem Hrvatske i Europske unije, a preko partnerskog shopa i u SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku.', // owner, Dec 2026; HR REVIEW
     },
     open: { en: 'View & buy', hr: 'Pogledajte i kupite' }, // REVIEW
     total: { en: 'bottles in all, the three wines together', hr: 'boca ukupno, sva tri vina zajedno' }, // REVIEW

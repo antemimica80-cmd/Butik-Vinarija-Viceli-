@@ -21,7 +21,7 @@ export function productLd(slug: string, locale: 'en' | 'hr', url: string) {
       ? {
           additionalProperty: [
             { '@type': 'PropertyValue', name: 'Grape', value: w.sheet.variety },
-            { '@type': 'PropertyValue', name: 'Bottles produced', value: w.sheet.bottles },
+            { '@type': 'PropertyValue', name: 'Bottles produced', value: w.sheet.bottlesMax ? `${w.sheet.bottles}–${w.sheet.bottlesMax}` : w.sheet.bottles },
           ],
         }
       : {}),
