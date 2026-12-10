@@ -91,7 +91,19 @@ export function SiteHeader() {
         }`}
       >
         <div className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
-          <Link href="/" aria-label={t('home')} className="shrink-0">
+          <Link
+            href="/"
+            aria-label={t('home')}
+            className="shrink-0"
+            onClick={(e) => {
+              // Already on the home page: the logo takes you back to the top.
+              if (pathname === '/') {
+                e.preventDefault();
+                const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+              }
+            }}
+          >
             <Wordmark />
           </Link>
 
