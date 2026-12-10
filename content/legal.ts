@@ -196,7 +196,7 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
           { en: 'VAT ID: TODO', hr: 'PDV ID: TODO' },
           { en: `Responsible person: ${site.winemaker}`, hr: `Odgovorna osoba: ${site.winemaker}` },
           { en: `Contact: ${site.email} · ${site.phone}`, hr: `Kontakt: ${site.email} · ${site.phone}` },
-          { en: 'Organic certification: certificate HR-EKO-04.191-0001428.2025.001 (Regulation (EU) 2018/848), control body Biotechnicon Poduzetnički centar d.o.o., Zagreb (HR-EKO-04), valid until 31 Dec 2026', hr: 'Ekološka proizvodnja: certifikat HR-EKO-04.191-0001428.2025.001 (Uredba (EU) 2018/848), kontrolno tijelo Biotechnicon Poduzetnički centar d.o.o., Zagreb (HR-EKO-04), vrijedi do 31. 12. 2026.' }, // REVIEW
+          { en: 'Organic production (Regulation (EU) 2018/848): control body HR-EKO-04, Biotechnicon Poduzetnički centar d.o.o., Zagreb', hr: 'Ekološka proizvodnja (Uredba (EU) 2018/848): kontrolno tijelo HR-EKO-04, Biotechnicon Poduzetnički centar d.o.o., Zagreb' }, // REVIEW
         ],
       },
       {

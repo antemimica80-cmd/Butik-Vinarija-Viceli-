@@ -94,10 +94,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
               ))}
             </ul>
             <p className="mt-8 text-sm text-ink-soft">
-              {l(organic.certificate.line)} ·{' '}
-              <a href={organic.certificate.url} target="_blank" rel="noopener noreferrer" className="underline decoration-basalt/30 underline-offset-4 hover:text-basalt">
-                {l(organic.certificate.link)}
-              </a>
+              {l(organic.certificate.line)}
             </p>
             <Link href={{ pathname: '/family', hash: 'farming' }} className="btn-link mt-8">
               {l(home.farming.cta)} <ArrowRight size={14} />

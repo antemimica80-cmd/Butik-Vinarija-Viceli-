@@ -22,15 +22,12 @@ export const organic = {
     { en: 'Wild yeast, nothing added', hr: 'Divlji kvasci, ništa dodano' },
   ],
   cta: { en: 'Read the Dingač dossier', hr: 'Pročitajte dosje Dingača' }, // REVIEW
-  /** The EU organic certificate, publicly listed in TRACES. */
+  /** Owner, 10 Dec 2026: no certificate document on the site, only the control body code and name. */
   certificate: {
-    number: 'HR-EKO-04.191-0001428.2025.001',
-    url: 'https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/HR-EKO-04.191-0001428.2025.001.pdf',
     line: {
-      en: 'Certified organic since 2017 · control body Biotechnicon (HR-EKO-04)',
-      hr: 'Ekološki certificirano od 2017. · kontrolno tijelo Biotechnicon (HR-EKO-04)', // REVIEW
+      en: 'Certified organic since 2017 · control body HR-EKO-04 Biotechnicon',
+      hr: 'Ekološki certificirano od 2017. · kontrolno tijelo HR-EKO-04 Biotechnicon', // REVIEW
     },
-    link: { en: 'View the EU certificate', hr: 'Pogledajte EU certifikat' }, // REVIEW
   },
   /** The "not in the bottle" card that stands in for a photo in the organic sections. */
   ledger: {

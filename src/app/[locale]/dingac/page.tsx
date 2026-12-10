@@ -141,10 +141,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
               <OrganicBadge locale={locale} tone="dark" />
               <p className="mt-5 text-lede text-bone/85">{l(historyClaims[organic.claim].text)}</p>
               <p className="mt-3 text-sm text-bone/60">
-                {organic.certificate.number} ·{' '}
-                <a href={organic.certificate.url} target="_blank" rel="noopener noreferrer" className="underline decoration-bone/30 underline-offset-4 hover:text-bone">
-                  {l(organic.certificate.link)}
-                </a>
+                {l(organic.certificate.line)}
               </p>
             </div>
           </Reveal>
