@@ -27,7 +27,8 @@ export function metaLine(e: Experience, locale: Locale) {
   const l = (x: L) => x[locale];
   const parts = [duration(e.durationMinutes, locale), `${e.winesIncluded} ${l(P.metaWines)}`];
   if (e.food) parts.push(l(P.metaFood));
-  parts.push(e.tier === signatureTier ? `${l(P.metaPrivate)} · ${e.minGuests}–${e.maxGuests}` : `${e.minGuests}–${e.maxGuests} ${l(P.metaGuests)}`);
+  // Owner, Dec 2026: every tasting is private.
+  parts.push(`${l(P.metaPrivate)} · ${e.minGuests}–${e.maxGuests} ${l(P.metaGuests)}`);
   return parts.join(' · ');
 }
 

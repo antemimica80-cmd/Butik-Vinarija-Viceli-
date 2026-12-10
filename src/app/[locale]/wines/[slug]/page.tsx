@@ -78,8 +78,8 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
     ['drink', w.serve.ageing],
   ];
   const tastingWith = experiences.filter((e) => e.wines.includes(w.slug)).length;
-  // On the organic certificate (HR-EKO-04.191-0001428.2025.001): Dingač and Plavac Mali, not the rosé.
-  const certified = w.slug !== 'opolo-rose';
+  // Owner, Dec 2026: all three wines are certified organic (CONTENT_TODO: rosé on the certificate).
+  const certified = true;
   const quotes = pressQuotes.filter((q) => q.wine === w.slug);
   const awards = accolades.filter((a) => a.wine === w.slug);
 

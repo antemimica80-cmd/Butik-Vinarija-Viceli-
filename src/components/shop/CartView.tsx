@@ -176,6 +176,7 @@ export function CartView({ locale, demo }: { locale: 'en' | 'hr'; demo: boolean 
                 </option>
               ))}
             </optgroup>
+            {zones.some((z) => z.id === 'us' && z.enabled) && <option value="US">{locale === 'hr' ? 'Sjedinjene Američke Države' : 'United States'}</option>}
             <option value="OTHER">{l(C.other)}</option>
           </select>
           {unavailable && (

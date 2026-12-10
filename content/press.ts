@@ -1,7 +1,6 @@
 /**
  * Awards and press — only what the estate's own material documents (owner's Drive, Dec 2026).
  * Each entry names its source. Do not add an award without a certificate or a publication.
- * Not used: "Kvarner Eco Wine Trophy 2021" — only an unofficial promo graphic exists so far (CONTENT_TODO).
  */
 type L = { en: string; hr: string };
 
@@ -23,13 +22,23 @@ export const accolades: Accolade[] = [
     wine: 'dingac',
   },
   {
-    source: 'Decanter',
-    year: '2022',
-    title: { en: '88 points', hr: '88 bodova' },
-    detail: { en: 'Dingač 2018', hr: 'Dingač 2018' },
+    source: 'Kvarner International Eco Wine Trophy',
+    year: '2021',
+    title: { en: 'Best Organic Wine', hr: 'Najbolje ekološko vino' }, // owner, Dec 2026
+    detail: { en: 'Dingač Vicelić 2021', hr: 'Dingač Vicelić 2021' },
+    wine: 'dingac',
+  },
+  {
+    source: 'Vivino',
+    year: '2013',
+    title: { en: 'Among the top 1% of all wines in the world', hr: 'Među 1 % najboljih vina na svijetu' }, // owner, Dec 2026
+    detail: { en: 'Dingač Vicelić 2013', hr: 'Dingač Vicelić 2013' },
     wine: 'dingac',
   },
 ];
+
+/** Images for the recognition carousel on the home page (owner's material). */
+export const awardImages = ['decanter-2020', 'award-kvarner', 'award-vivino'] as const;
 
 export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' | 'opolo-rose' };
 

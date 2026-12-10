@@ -47,6 +47,14 @@ export const familyPage = {
         text: { en: 'In the Second World War production was shut down. For decades the family made wine only for its own table — but the vineyards were never abandoned.', hr: 'U Drugom svjetskom ratu proizvodnja je ugašena. Desetljećima je obitelj radila vino samo za svoj stol — ali vinogradi nikad nisu bili zapušteni.' }, // REVIEW
       },
       {
+        year: { en: '1957', hr: '1957.' },
+        title: { en: 'The oldest known preserved Dingač.', hr: 'Najstariji poznati sačuvani Dingač.' }, // REVIEW
+        text: {
+          en: 'The Vicelić family is the proud custodian of what is believed to be the oldest preserved vintage of Dingač, dating back to 1957. This remarkable piece of Croatian winemaking history is preserved in a 20-litre glass demijohn in our family cellar in Pijavičino.',
+          hr: 'Obitelj Vicelić s ponosom čuva ono što se smatra najstarijom sačuvanom berbom Dingača, iz 1957. godine. Ovaj iznimni dio hrvatske vinarske povijesti čuva se u staklenoj demižani od 20 litara u našem obiteljskom podrumu u Pijavičinu.', // REVIEW
+        },
+      },
+      {
         year: { en: '2008', hr: '2008.' },
         title: { en: 'Mateo comes back', hr: 'Mateo se vraća' }, // REVIEW
         text: { en: 'Mateo Vicelić replants the old family plots on Dingač and starts making wine again — the fourth generation.', hr: 'Mateo Vicelić ponovno sadi stare obiteljske parcele na Dingaču i opet počinje raditi vino — četvrta generacija.' }, // REVIEW
@@ -54,8 +62,11 @@ export const familyPage = {
       { claim: 'organic-certified' },
       {
         year: { en: 'Today', hr: 'Danas' },
-        title: { en: 'Very little, very carefully', hr: 'Vrlo malo, vrlo pažljivo' }, // REVIEW
-        text: { en: 'Three wines from one grape, about 3.5 hectares of vines, a barrique cellar in Pijavičino. A few thousand bottles of each.', hr: 'Tri vina od jedne sorte, oko 3,5 hektara vinograda, barrique podrum u Pijavičinu. Nekoliko tisuća boca svakoga.' }, // REVIEW
+        title: { en: 'A boutique winery. A family legacy.', hr: 'Butik vinarija. Obiteljsko nasljeđe.' }, // owner, Dec 2026; HR REVIEW
+        text: {
+          en: 'Today, Vicelić is a family-owned boutique winery cultivating four hectares of certified organic vineyards and producing between 15,000 and 20,000 bottles annually. Three distinctive wines from one indigenous grape variety — Plavac Mali.',
+          hr: 'Danas je Vicelić obiteljska butik vinarija koja obrađuje četiri hektara ekološki certificiranih vinograda i proizvodi između 15.000 i 20.000 boca godišnje. Tri osebujna vina od jedne autohtone sorte — plavca malog.', // REVIEW
+        },
       },
     ] as Beat[],
   },
@@ -84,8 +95,18 @@ export const familyPage = {
   cta: {
     title: { en: 'Meet Mateo.', hr: 'Upoznajte Matea.' }, // REVIEW
     body: {
-      en: 'The Vineyard Table: four wines and a private lunch or dinner among the vines, with the story of the family.',
-      hr: 'The Vineyard Table: četiri vina i privatni ručak ili večera među trsovima, uz priču o obitelji.', // REVIEW
+      en: 'Join Mateo Vicelić for an exclusive private wine tasting in our Grand Dingač vineyard, overlooking the Adriatic Sea. Discover our certified organic wines, the exceptional Dingač terroir and the story behind every bottle, personally guided by the winemaker himself.',
+      hr: 'Pridružite se Mateu Viceliću na ekskluzivnoj privatnoj degustaciji u našem vinogradu na Dingaču, s pogledom na Jadransko more. Otkrijte naša ekološki certificirana vina, izniman terroir Dingača i priču iza svake boce, uz vodstvo samog vinara.', // REVIEW
+    },
+    keys: [
+      { en: 'Private & exclusive wine experience', hr: 'Privatno i ekskluzivno vinsko iskustvo' },
+      { en: 'Hosted by the winemaker himself', hr: 'Vodi ga sam vinar' },
+      { en: 'By appointment only', hr: 'Isključivo uz najavu' },
+    ], // REVIEW
+    archiveCaption: {
+      title: 'Dingač · 1957',
+      en: 'The oldest known preserved Dingač, kept in our family cellar in Pijavičino.',
+      hr: 'Najstariji poznati sačuvani Dingač, čuva se u našem obiteljskom podrumu u Pijavičinu.', // REVIEW
     },
     book: { en: 'Book The Vineyard Table', hr: 'Rezervirajte The Vineyard Table' },
     all: { en: 'All tastings', hr: 'Sve degustacije' },

@@ -22,7 +22,7 @@ await p.getByRole('button', { name: /Add to cart/ }).click();
 await p.goto(`${base}/en/shop/cart`, { waitUntil: 'networkidle' });
 await p.waitForTimeout(500);
 await shot(p, '3-cart', true);
-await p.selectOption('#c-country', 'US').catch(() => p.selectOption('#c-country', 'OTHER'));
+await p.selectOption('#c-country', 'OTHER');
 await p.waitForTimeout(300);
 await shot(p, '4-not-available');
 await p.selectOption('#c-country', 'HR');

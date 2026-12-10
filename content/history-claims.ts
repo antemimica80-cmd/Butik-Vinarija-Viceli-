@@ -9,14 +9,25 @@
 import type { HistoryClaim } from '../src/lib/content-schema';
 
 export const historyClaims = {
-  'pdo-1961': {
-    year: '1961',
+  'pdo-1964': {
+    year: '1964',
     text: {
-      en: 'Dingač became the first Croatian wine with a legally protected designation of origin.',
-      hr: 'Dingač je postao prvo hrvatsko vino sa zakonski zaštićenim podrijetlom.', // REVIEW
+      en: 'Dingač was Croatia’s first protected wine-growing area, granted international protection under the Geneva Convention in 1964.',
+      hr: 'Dingač je bio prvo zaštićeno vinogorje u Hrvatskoj, s međunarodnom zaštitom prema Ženevskoj konvenciji iz 1964. godine.', // REVIEW
     },
-    source: 'TODO: cite the 1961 protection (e.g. official gazette or a wine authority source)',
-    verified: false,
+    // Owner, Dec 2026 (replaces the earlier 1961 / 1962 dates).
+    source: 'Owner (Dec 2026); Dingač – čuveno dalmatinsko vino, Matica hrvatska, Split, 1964.',
+    verified: true,
+  },
+  'ragusa-15c': {
+    year: '15th century · Republic of Ragusa',
+    yearHr: '15. stoljeće · Dubrovačka Republika',
+    text: {
+      en: 'As early as the 15th century, during the Republic of Ragusa, Dingač wines commanded three to four times the price of other fine Dalmatian wines.',
+      hr: 'Već u 15. stoljeću, u doba Dubrovačke Republike, vina s Dingača postizala su tri do četiri puta višu cijenu od drugih vrhunskih dalmatinskih vina.', // REVIEW
+    },
+    source: 'Official Dingač PDO specification, Croatian Ministry of Agriculture; Dingač – čuveno dalmatinsko vino, Matica hrvatska, Split, 1964 (https://www.tehnologijahrane.com/knjiga/dingac-cuveno-dalmatinsko-vino).',
+    verified: true,
   },
   'bordeaux-19c': {
     year: '19th c.',

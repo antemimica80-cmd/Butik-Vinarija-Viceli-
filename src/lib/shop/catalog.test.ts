@@ -26,8 +26,8 @@ describe('shop pricing', () => {
     expect(priceCart([{ sku: 'dingac-1', qty: 1 }], 'PICKUP').shipping).toBe(0);
   });
 
-  it('refuses countries outside the zones (e.g. the US)', () => {
-    const p = priceCart([{ sku: 'dingac-1', qty: 1 }], 'US');
+  it('refuses countries outside the zones (e.g. Japan)', () => {
+    const p = priceCart([{ sku: 'dingac-1', qty: 1 }], 'JP');
     expect(p.zone).toBeUndefined();
   });
 

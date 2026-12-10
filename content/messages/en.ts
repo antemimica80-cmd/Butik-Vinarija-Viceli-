@@ -7,7 +7,7 @@ const en = {
     siteName: 'Vicelić Boutique Winery',
     defaultTitle: 'Vicelić — certified organic Dingač. Pelješac, Croatia.',
     defaultDescription:
-      'Certified organic Dingač. A family winery on the Dingač terroir of Pelješac, Croatia — guided tastings above the Adriatic, bookable online.',
+      'Certified organic Dingač. A family winery on the Dingač terroir of Pelješac, Croatia — private tastings in the Dingač vineyard, hosted by the winemaker, by appointment.',
   },
   masterLine: 'Certified organic. Grown on Dingač.',
   nav: {
@@ -60,7 +60,10 @@ const en = {
     contact: 'Contact',
     explore: 'Explore',
     legal: 'Legal',
-    season: 'Tastings all year. Winter by appointment.',
+    season: 'Private tastings · By appointment only',
+    experience: 'Wine Experience',
+    winery: 'Winery & Cellar',
+    maps: 'Google Maps — tasting location',
     responsible: 'Please enjoy wine responsibly. Not for sale to persons under 18.',
     rights: 'All rights reserved.',
     terms: 'Terms of purchase',
@@ -80,7 +83,7 @@ const en = {
     family: { eyebrow: 'Dingač · Pelješac', title: 'The Family' },
     wines: { eyebrow: 'Three wines', title: 'The Wines' },
     shop: { eyebrow: 'Bottles', title: 'Shop' },
-    visit: { eyebrow: 'Pijavičino, Pelješac', title: 'Visit' },
+    visit: { eyebrow: 'Dingač, Pelješac', title: 'Visit' },
     legal: { eyebrow: 'Legal', title: 'Legal' },
   },
   home: {

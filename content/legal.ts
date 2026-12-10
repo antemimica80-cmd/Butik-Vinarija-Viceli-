@@ -53,7 +53,7 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
           { en: 'A tasting is booked when payment is complete and you receive our confirmation email.', hr: 'Degustacija je rezervirana kad je plaćanje dovršeno i primite našu potvrdu e-poštom.' },
           { en: 'Cancel 48 hours or more before the start: full refund.', hr: 'Otkaz najkasnije 48 sati prije početka: puni povrat novca.' },
           { en: 'Cancel less than 48 hours before, or no-show: no refund. We will try to move you to another day.', hr: 'Otkaz manje od 48 sati prije početka ili nedolazak: bez povrata novca. Pokušat ćemo vas premjestiti na drugi dan.' },
-          { en: 'If we must cancel (weather, harvest, force majeure), you choose a new date or a full refund.', hr: 'Ako mi moramo otkazati (vrijeme, berba, viša sila), birate novi termin ili puni povrat novca.' },
+          { en: 'If we must cancel (harvest, force majeure), you choose a new date or a full refund.', hr: 'Ako mi moramo otkazati (berba, viša sila), birate novi termin ili puni povrat novca.' },
           {
             en: 'Tastings are leisure services on a fixed date, so the 14-day right of withdrawal for distance contracts does not apply to them; the cancellation terms above apply instead.',
             hr: 'Degustacije su usluge slobodnog vremena na određeni datum, pa se na njih ne primjenjuje pravo na jednostrani raskid ugovora sklopljenog na daljinu u roku od 14 dana; umjesto toga vrijede gornji uvjeti otkazivanja.',
@@ -63,8 +63,8 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
       { h: { en: '5. Wine orders and delivery', hr: '5. Narudžbe vina i dostava' } },
       {
         p: {
-          en: 'We ship within Croatia and to EU countries listed at checkout. We do not ship to the United States or outside the EU. Delivery times: TODO (courier to be confirmed). Collection at the estate is free.',
-          hr: 'Šaljemo unutar Hrvatske i u zemlje EU navedene pri plaćanju. Ne šaljemo u SAD niti izvan EU. Rokovi dostave: TODO (dostavna služba za potvrdu). Preuzimanje na imanju je besplatno.',
+          en: 'We ship within Croatia, to the EU countries listed at checkout and to the United States. Delivery times: TODO (courier to be confirmed). Collection at the estate is free.',
+          hr: 'Šaljemo unutar Hrvatske, u zemlje EU navedene pri plaćanju i u SAD. Rokovi dostave: TODO (dostavna služba za potvrdu). Preuzimanje na imanju je besplatno.',
         },
       },
       { h: { en: '6. Right of withdrawal (wine orders)', hr: '6. Pravo na jednostrani raskid (narudžbe vina)' } },

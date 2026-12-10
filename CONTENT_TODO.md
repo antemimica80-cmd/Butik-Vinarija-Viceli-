@@ -105,3 +105,17 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - Hosting (Vercel Pro recommended for a commercial site)
 - Domain / DNS for vicelic.hr, and a sending address for confirmations
 - Plausible account
+
+## Owner's changes 01–12 (emails "Web Vicelic 1/2", 10 Dec 2026) — applied
+- ✅ Home hero, recognition carousel (Decanter 2020, Kvarner Eco Wine Trophy 2021, Vivino top 1%), triple insolation, "Dingač. Exclusively yours."
+- ✅ WhatsApp button in WhatsApp green (#25D366) on every page
+- ✅ Tasting location = Vicelić Grand Vineyard Dingač (Google Maps link) on Experience, Visit, footer, booking confirmations, e-mail and calendar; winery & cellar in Pijavičino kept separate
+- ✅ Driving times 1 h 15 min (Dubrovnik) / 2 h (Split), no kilometres
+- ✅ Dingač: new hero photo, 1964 (Geneva Convention), 15th-century Ragusa entry, grand-cru classification paragraph removed
+- ✅ Family: 1957 demijohn + caption, "A boutique winery. A family legacy.", 4 ha, 15,000–20,000 bottles, Meet Mateo
+- ✅ Wines: owner's intro, 3 columns, all three wines labelled certified organic, US shipping
+- 🔴 Rosé organic: the 2025 certificate PDF (HR-EKO-04.191-0001428.2025.001) lists Dingač and Plavac Mali wines — confirm the rosé is covered (or send the updated certificate)
+- 🔴 US shipping: rate €59/order (max 12 bottles) is a PROPOSAL; US import (FDA, importer, state rules) to be arranged
+- 🟡 Map: the embedded Google map searches "Vicelić Grand Vineyard Dingač"; directions use the owner's exact link. Exact coordinates would make the embed exact.
+- 🟡 Change 07: new Sky / Sea / Stone photos "provided by us" — not received yet
+- 🟡 Dingač dossier still says 9,500 bottles of Dingač (per-wine figure) — confirm or replace

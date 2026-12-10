@@ -50,7 +50,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
     <>
       {/* ── Hero ── */}
       <section data-nav-tone="dark" className="surface-shade relative flex min-h-[92svh] items-end overflow-hidden">
-        <ImageSlot id="dingac-slope" fill priority labelTop />
+        <ImageSlot id="dingac-panorama" fill priority labelTop />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt/90 via-basalt/25 to-transparent" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-basalt/70 to-transparent md:h-56" />
         <div className="container-x relative pt-[var(--nav-h)] pb-20 md:pb-28">
@@ -95,6 +95,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             <Reveal className="lg:col-span-5">
               <Label>{l(D.suns.label)}</Label>
               <h2 className="mt-6 text-display-l font-light">{l(D.suns.title)}</h2>
+              <p className="label mt-5 text-sun-deep">{l(D.suns.subtitle)}</p>
               <p className="mt-8 text-lede text-ink-soft">{l(D.suns.body)}</p>
             </Reveal>
             <Reveal fade delay={150} className="lg:col-span-7">
@@ -121,7 +122,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
         </div>
       </section>
 
-      {/* ── IV · Protected since 1961 ── */}
+      {/* ── IV · Protected since 1964 ── */}
       <section className="surface-shade grain py-24 md:py-40">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6">
@@ -136,7 +137,6 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
               <Note id={D.protected.claim} dark />
             </h2>
             <p className="mt-6 text-lede text-bone/80">{l(historyClaims[D.protected.claim].text)}</p>
-            <p className="mt-8 border-l border-sun/60 pl-5 text-bone/70">{l(D.protected.positioning)}</p>
             <div className="mt-10 border-t border-bone/15 pt-8">
               <OrganicBadge locale={locale} tone="dark" />
               <p className="mt-5 text-lede text-bone/85">{l(historyClaims[organic.claim].text)}</p>
@@ -177,7 +177,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             <Label>{l(D.science.label)}</Label>
             <h2 className="mt-6 text-display-l font-light">{l(D.science.title)}</h2>
           </Reveal>
-          <ol className="mt-14 grid border-t border-basalt/15 md:grid-cols-2">
+          <ol className="mt-14 grid border-t border-basalt/15 md:grid-cols-3">
             {D.science.claims.map((id, i) => (
               <Reveal as="li" key={id} delay={i * 150} className="border-b border-basalt/15 py-10 md:border-b-0 md:py-12 md:pr-12 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:pl-12">
                 <p className="font-mono text-sm text-sun-deep">{year(id)}</p>
@@ -202,7 +202,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
               const c = historyClaims[id];
               const pending = !c.verified || c.source.startsWith('TODO');
               return (
-                <li key={id} id={`source-${i + 1}`} className="grid scroll-mt-[calc(var(--nav-h)+1rem)] grid-cols-[1.5rem_1fr] gap-3">
+                <li key={id} id={`source-${i + 1}`} className="grid scroll-mt-[calc(var(--nav-h)+1rem)] grid-cols-[1.5rem_minmax(0,1fr)] gap-3 [overflow-wrap:anywhere]">
                   <span>{i + 1}.</span>
                   <span>
                     <span className="text-basalt">{year(id)}</span> — {l(c.text)} <br />

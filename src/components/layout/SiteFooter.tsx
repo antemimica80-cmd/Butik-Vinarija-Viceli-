@@ -31,16 +31,25 @@ export function SiteFooter() {
         <hr className="rule mt-16 mb-12" />
 
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <h2 className="label text-sun">{t('footer.visit')}</h2>
-            <address className="mt-4 not-italic leading-relaxed text-bone/85">
-              {site.address.street}
-              <br />
-              {site.address.postalCode} {site.address.city}, {site.address.region}
-              <br />
-              {locale === 'hr' ? site.address.countryHr : site.address.country}
-            </address>
-            <p className="mt-4 text-sm text-stone-light">{t('footer.season')}</p>
+          <div className="space-y-8">
+            <div>
+              <h2 className="label text-sun">{t('footer.experience')}</h2>
+              <p className="mt-4 leading-relaxed text-bone/85">{site.tasting.name}</p>
+              <p className="mt-1 text-sm text-stone-light">{t('footer.season')}</p>
+              <a href={site.tasting.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-bone/85 underline underline-offset-4 hover:text-bone">
+                {t('footer.maps')}
+              </a>
+            </div>
+            <div>
+              <h2 className="label text-sun">{t('footer.winery')}</h2>
+              <address className="mt-4 not-italic leading-relaxed text-bone/85">
+                {locale === 'hr' ? site.nameHr : site.nameEn}
+                <br />
+                {site.address.street}, {site.address.postalCode} {site.address.city}
+                <br />
+                {site.address.region}, {locale === 'hr' ? site.address.countryHr : site.address.country}
+              </address>
+            </div>
           </div>
 
           <div>
@@ -64,6 +73,11 @@ export function SiteFooter() {
               <li>
                 <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-bone">
                   Instagram {site.instagram.handle}
+                </a>
+              </li>
+              <li>
+                <a href={site.facebook.url} target="_blank" rel="noopener noreferrer" className="hover:text-bone">
+                  Facebook
                 </a>
               </li>
             </ul>

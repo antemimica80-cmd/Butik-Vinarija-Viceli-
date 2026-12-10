@@ -68,9 +68,13 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+3rem)]">
               <p className="label text-sun-deep">{l(F.timeline.label)}</p>
               <h2 className="mt-5 text-display-l font-light">{l(F.timeline.title)}</h2>
-              <div className="mt-10 hidden lg:block">
-                <ImageSlot id="archive-1935" sizes="30vw" />
-              </div>
+              <figure className="mt-10 max-w-sm">
+                <ImageSlot id="dingac-1957" zoom="family" sizes="(min-width: 1024px) 30vw, 90vw" />
+                <figcaption className="mt-3">
+                  <span className="label block text-sun-deep">{F.cta.archiveCaption.title}</span>
+                  <span className="mt-1 block text-sm text-ink-soft">{F.cta.archiveCaption[locale]}</span>
+                </figcaption>
+              </figure>
             </div>
           </Reveal>
           <ol className="relative border-l border-basalt/20 lg:col-span-7 lg:col-start-6">
@@ -125,7 +129,14 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
         <div className="container-x flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <Reveal>
             <h2 className="text-display-xl font-light">{l(F.cta.title)}</h2>
-            <p className="mt-6 max-w-lg text-lede text-bone/80">{l(F.cta.body)}</p>
+            <p className="mt-6 max-w-xl text-lede text-bone/80">{l(F.cta.body)}</p>
+            <ul className="mt-8 space-y-2">
+              {F.cta.keys.map((k) => (
+                <li key={k.en} className="label text-sun-pale">
+                  {l(k)}
+                </li>
+              ))}
+            </ul>
           </Reveal>
           <Reveal delay={150} className="flex flex-col gap-3 sm:flex-row">
             <Link href={{ pathname: '/experience/[slug]', params: { slug: 'vineyard-table' }, hash: 'book' }} className="btn btn-sun">

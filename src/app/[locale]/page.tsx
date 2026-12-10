@@ -9,7 +9,8 @@ import { home, organic } from '@content/home';
 import { Leaf, OrganicBadge } from '@/components/ui/OrganicBadge';
 import { OrganicLedger } from '@/components/signature/OrganicLedger';
 import { site } from '@content/site';
-import { accolades, pressCopy } from '@content/press';
+import { accolades, awardImages, pressCopy } from '@content/press';
+import { Carousel } from '@/components/ui/Carousel';
 import type { ImageSlotId } from '@content/image-slots';
 import type { Metadata } from 'next';
 import { absolute, alternates, jsonLd, siteUrl, wineryLd } from '@/lib/seo';
@@ -54,13 +55,11 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         <div className="container-x relative pt-[var(--nav-h)] pb-36 md:pb-28">
           <OrganicBadge locale={locale} tone="dark" className="gate-in bg-basalt/30 backdrop-blur-sm" />
           <h1 className="gate-in mt-8 text-display-xl font-light">
-            {t('masterLine')
-              .split(/(?<=\.) /)
-              .map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
+            {home.hero.title[locale].map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h1>
           <p className="gate-in mt-6 max-w-xl text-lede text-bone/80">{l(home.hero.lede)}</p>
           <div className="gate-in mt-10 flex flex-col gap-3 sm:flex-row">
@@ -158,7 +157,11 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             </Link>
           </Reveal>
           <Reveal delay={150} className="mx-auto w-full max-w-sm lg:col-span-4 lg:col-start-9">
-            <ImageSlot id="decanter-2020" zoom sizes="(min-width: 1024px) 30vw, 80vw" />
+            <Carousel label={l(pressCopy.eyebrow)} prev={locale === 'hr' ? 'Prethodna' : 'Previous'} next={locale === 'hr' ? 'Sljedeća' : 'Next'}>
+              {awardImages.map((id) => (
+                <ImageSlot key={id} id={id} zoom="awards" ratio="1/1" sizes="(min-width: 1024px) 30vw, 80vw" />
+              ))}
+            </Carousel>
           </Reveal>
         </div>
       </section>
@@ -174,6 +177,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             <h2 id="story-title" className="mt-6 text-display-l font-light">
               {l(home.story.title)}
             </h2>
+            <p className="label mt-5 text-sun-deep">{l(home.story.subtitle)}</p>
             <p className="mt-8 text-lede text-ink-soft">{l(home.story.body)}</p>
             <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
               <Link href="/dingac" className="btn-link">
@@ -191,10 +195,18 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <section className="grain bg-adriatic py-24 text-bone md:py-36" aria-labelledby="final-title">
         <div className="container-x">
           <Reveal>
-            <h2 id="final-title" className="text-display-xl font-light">
+            <p className="label text-sun-pale">{l(home.final.eyebrow)}</p>
+            <h2 id="final-title" className="mt-6 text-display-xl font-light">
               {l(home.final.title)}
             </h2>
-            <p className="mt-8 max-w-lg text-lede text-bone/80">{l(home.final.body)}</p>
+            <p className="mt-8 max-w-2xl text-lede text-bone/80">{l(home.final.body)}</p>
+            <p className="label mt-10 space-y-2 text-sun-pale">
+              {home.final.promise[locale].map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
           </Reveal>
           <Reveal delay={200} className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
             <Link href="/experience" className="btn btn-sun">

@@ -39,6 +39,7 @@ export const dingacPage = {
   suns: {
     label: { en: 'III · Three suns', hr: 'III · Tri sunca' },
     title: { en: 'Sky, sea, stone.', hr: 'Nebo, more, kamen.' }, // REVIEW
+    subtitle: { en: 'We call it triple insolation.', hr: 'Mi to zovemo trostruka insolacija.' }, // owner, Dec 2026; HR REVIEW
     body: {
       en: 'On Dingač the vine gets three suns: the sun from the sky, the sun thrown back off the sea, and the heat stored in the white stone. It is why the grapes ripen as they do here, and nowhere else quite the same way.',
       hr: 'Na Dingaču loza dobiva tri sunca: sunce s neba, sunce koje se odbija od mora i toplinu pohranjenu u bijelom kamenu. Zato grožđe ovdje sazrijeva onako kako sazrijeva, i nigdje drugdje baš tako.', // REVIEW
@@ -46,12 +47,8 @@ export const dingacPage = {
   },
   protected: {
     label: { en: 'IV · Protected', hr: 'IV · Zaštićeno' },
-    claim: 'pdo-1961' as ClaimId,
+    claim: 'pdo-1964' as ClaimId,
     title: { en: 'Croatia’s first protected wine origin.', hr: 'Prvo zaštićeno podrijetlo vina u Hrvatskoj.' }, // REVIEW
-    positioning: {
-      en: 'Croatia has no legal classification of great vineyards, and we do not pretend otherwise. When we call Dingač the grand cru of the Adriatic, we mean what the history and the research say about this terroir — not a label on a map.',
-      hr: 'Hrvatska nema zakonsku klasifikaciju velikih vinograda i ne pravimo se da je ima. Kad Dingač zovemo grand cru Jadrana, mislimo na ono što o ovom terroiru govore povijest i istraživanja — ne na oznaku na karti.', // REVIEW
-    },
   },
   tunnel: {
     label: { en: 'V · The tunnel', hr: 'V · Tunel' },
@@ -64,7 +61,7 @@ export const dingacPage = {
   science: {
     label: { en: 'VI · The record', hr: 'VI · Zapis' }, // REVIEW
     title: { en: 'What the record shows.', hr: 'Što pokazuje zapis.' }, // REVIEW
-    claims: ['bordeaux-19c', 'mirosevic-interview'] as ClaimId[],
+    claims: ['ragusa-15c', 'bordeaux-19c', 'mirosevic-interview'] as ClaimId[],
   },
   sources: {
     title: { en: 'Sources', hr: 'Izvori' },

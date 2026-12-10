@@ -60,7 +60,7 @@ export const shopCopy = {
   left: { en: 'Only {n} left', hr: 'Još samo {n}' }, // REVIEW
   dossier: { en: 'Read the dossier', hr: 'Pročitajte dosje' },
   giftEyebrow: { en: 'Gift', hr: 'Poklon' },
-  shipsTo: { en: 'Ships to Croatia and the EU. Not available to the United States.', hr: 'Dostava u Hrvatsku i EU. Nije dostupno za SAD.' }, // REVIEW
+  shipsTo: { en: 'Shipping available across Croatia, the European Union and the United States.', hr: 'Dostava diljem Hrvatske, Europske unije i u Sjedinjene Američke Države.' }, // owner, Dec 2026; HR REVIEW
   cart: {
     title: { en: 'Your cart', hr: 'Vaša košarica' },
     empty: { en: 'Your cart is empty.', hr: 'Vaša je košarica prazna.' },

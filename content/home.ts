@@ -51,9 +51,10 @@ export const organic = {
 
 export const home = {
   hero: {
+    title: { en: ['Experience Dingač.', 'Taste its extraordinary wines.'], hr: ['Doživite Dingač.', 'Kušajte njegova izvanredna vina.'] }, // owner, Dec 2026; HR REVIEW
     lede: {
-      en: 'Plavac Mali from our own vines on the Dingač terroir of Pelješac. Certified organic, picked by hand, fermented with wild yeast.',
-      hr: 'Plavac mali s vlastitih trsova na terroiru Dingača na Pelješcu. Ekološki certificiran, ručno bran, fermentiran divljim kvascima.', // REVIEW
+      en: 'Discover our certified organic wines through an exclusive private wine tasting in our Grand Dingač vineyard, overlooking the Adriatic Sea.',
+      hr: 'Otkrijte naša ekološki certificirana vina na ekskluzivnoj privatnoj degustaciji u našem vinogradu na Dingaču, s pogledom na Jadransko more.', // REVIEW
     },
     secondary: { en: 'Shop the wines', hr: 'Kupite vina' }, // REVIEW
   },
@@ -90,6 +91,7 @@ export const home = {
   story: {
     eyebrow: { en: 'Dingač · Pelješac', hr: 'Dingač · Pelješac' },
     title: { en: 'One terroir. Three suns.', hr: 'Jedan terroir. Tri sunca.' }, // REVIEW
+    subtitle: { en: 'We call it triple insolation.', hr: 'Mi to zovemo trostruka insolacija.' }, // owner, Dec 2026; HR REVIEW
     body: {
       en: 'Dingač falls steeply from the ridge to the sea. The vines get three suns: from the sky, off the sea, and from the white stone that holds the heat. This is where the Vicelić family tends its vines.',
       hr: 'Dingač se strmo spušta od grebena do mora. Loza dobiva tri sunca: s neba, s mora i iz bijelog kamena koji drži toplinu. Ovdje obitelj Vicelić obrađuje svoje vinograde.', // REVIEW
@@ -111,19 +113,24 @@ export const home = {
   },
   route: {
     eyebrow: { en: 'Getting here', hr: 'Kako doći' },
-    title: { en: 'From Dubrovnik or Split, by car.', hr: 'Iz Dubrovnika ili Splita, automobilom.' }, // REVIEW
-    // Owner, Dec 2026. Route details are left to Google Maps ("Directions"); no transfer partner.
+    title: { en: 'To the vineyard at Dingač, by car.', hr: 'Do vinograda na Dingaču, automobilom.' }, // REVIEW
+    // Owner, Dec 2026: driving times to the tasting location, no kilometres; routes via Google Maps.
     legs: [
-      { from: { en: 'From Dubrovnik', hr: 'Iz Dubrovnika' }, time: { en: '110 km · ~1 h 50 min', hr: '110 km · ~1 h 50 min' } },
-      { from: { en: 'From Split', hr: 'Iz Splita' }, time: { en: '200 km · ~2 h 30 min', hr: '200 km · ~2 h 30 min' } },
+      { from: { en: 'From Dubrovnik', hr: 'Iz Dubrovnika' }, time: { en: 'approximately 1 h 15 min', hr: 'oko 1 h 15 min' } },
+      { from: { en: 'From Split', hr: 'Iz Splita' }, time: { en: 'approximately 2 h', hr: 'oko 2 h' } },
     ],
     directions: { en: 'Directions and map', hr: 'Upute i karta' },
   },
   final: {
-    title: { en: 'The terroir is open.', hr: 'Terroir je otvoren.' }, // REVIEW
+    eyebrow: { en: 'Private & exclusive wine experience', hr: 'Privatno i ekskluzivno vinsko iskustvo' }, // REVIEW
+    title: { en: 'Dingač. Exclusively yours.', hr: 'Dingač. Samo za vas.' }, // owner, Dec 2026; HR REVIEW
     body: {
-      en: 'Tastings all year. In summer, every day. In winter, by appointment.',
-      hr: 'Degustacije tijekom cijele godine. Ljeti svaki dan. Zimi uz najavu.', // REVIEW
+      en: 'Enjoy an exclusive wine tasting in our Grand Dingač vineyard, overlooking the Adriatic Sea. Personally hosted by the winemaker himself, every experience is reserved exclusively for you and your guests.',
+      hr: 'Uživajte u ekskluzivnoj degustaciji u našem vinogradu na Dingaču, s pogledom na Jadransko more. Svako iskustvo osobno vodi sam vinar i rezervirano je isključivo za vas i vaše goste.', // REVIEW
+    },
+    promise: {
+      en: ['Always private. Always hosted by the winemaker.', 'By appointment only.'],
+      hr: ['Uvijek privatno. Uvijek uz vinara.', 'Isključivo uz najavu.'], // REVIEW
     },
     cta: { en: 'Book a tasting', hr: 'Rezerviraj degustaciju' }, // REVIEW
     whatsapp: { en: 'Or write to us on WhatsApp', hr: 'Ili nam pišite na WhatsApp' }, // REVIEW

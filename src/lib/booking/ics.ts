@@ -27,8 +27,8 @@ function fold(line: string) {
 export function bookingIcs(opts: { id: string; title: string; date: string; time: string; durationMinutes: number; description: string }) {
   const start = zonedToUtc(opts.date, opts.time, availability.timezone);
   const end = new Date(start.getTime() + opts.durationMinutes * 60_000);
-  const a = site.address;
-  const location = `${site.nameEn}, ${a.street}, ${a.postalCode} ${a.city}, ${a.country}`;
+  // Tastings are held in the vineyard at Dingač (not at the winery address).
+  const location = `${site.tasting.name}, ${site.tasting.place.en}`;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -43,7 +43,7 @@ export function bookingIcs(opts: { id: string; title: string; date: string; time
     `SUMMARY:${esc(opts.title)}`,
     `DESCRIPTION:${esc(opts.description)}`,
     `LOCATION:${esc(location)}`,
-    ...(a.geo ? [`GEO:${a.geo.lat};${a.geo.lng}`] : []),
+    `URL:${site.tasting.mapsUrl}`,
     'BEGIN:VALARM',
     'TRIGGER:-PT3H',
     'ACTION:DISPLAY',

@@ -25,7 +25,7 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('whatsapp.label')}
-        className={`wa-fab fixed right-4 z-30 inline-flex size-13 items-center justify-center rounded-full bg-basalt text-bone shadow-[0_8px_30px_rgb(0_0_0/0.25)] ring-1 ring-bone/15 transition-transform duration-500 hover:scale-105 lg:right-6 lg:bottom-6 ${
+        className={`wa-fab fixed right-4 z-30 inline-flex size-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgb(0_0_0/0.25)] transition-transform duration-500 hover:scale-105 lg:right-6 lg:bottom-6 ${
           showBar ? 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(1rem+env(safe-area-inset-bottom))]'
         }`}
       >

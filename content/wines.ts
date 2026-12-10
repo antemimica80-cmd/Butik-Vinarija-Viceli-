@@ -20,7 +20,7 @@ export const wines = [
     sheet: {
       parcel: { en: 'Dingač', hr: 'Dingač' },
       soil: { en: 'Red, shallow, stony', hr: 'Crvenica, plitka, kamenita' }, // REVIEW
-      area: '3.5 ha',
+      area: '4 ha', // owner, Dec 2026: four hectares
       variety: 'Plavac Mali',
       rootstock: 'Richter 110',
       density: { en: '10,000 vines/ha', hr: '10.000 trsova/ha' }, // REVIEW
@@ -135,8 +135,8 @@ export const winesCopy = {
     eyebrow: { en: 'The Wines', hr: 'Vina' },
     title: { en: 'Three wines. One grape. No shortcuts.', hr: 'Tri vina. Jedna sorta. Bez prečaca.' }, // REVIEW
     lede: {
-      en: 'Plavac Mali from three grounds of the same family: the steep stone of Dingač, a deeper red soil, and limestone terraces. Wild yeast, nothing added, very little of each — shipped from the estate across Croatia and the EU. Dingač and Plavac Mali are certified organic.',
-      hr: 'Plavac mali s tri tla iste obitelji: strmi kamen Dingača, dublja crvenica i vapnenačke terase. Divlji kvasci, ništa dodano, vrlo malo svakoga — šaljemo s imanja diljem Hrvatske i EU. Dingač i Plavac mali ekološki su certificirani.', // REVIEW
+      en: 'Three expressions of Plavac Mali, grown in our own vineyards on the Pelješac peninsula. Hand-harvested, fermented exclusively with wild yeasts and crafted with minimal intervention. All our wines — Dingač, Plavac Mali and Rosé — are certified organic. We ship our wines directly to customers across Croatia, the European Union and the United States.',
+      hr: 'Tri izraza plavca malog, uzgojena u našim vinogradima na poluotoku Pelješcu. Ručno brana, fermentirana isključivo divljim kvascima i rađena uz minimalnu intervenciju. Sva naša vina — Dingač, Plavac mali i Rosé — ekološki su certificirana. Vina šaljemo izravno kupcima diljem Hrvatske, Europske unije i u Sjedinjene Američke Države.', // owner, Dec 2026; HR REVIEW
     },
     open: { en: 'View & buy', hr: 'Pogledajte i kupite' }, // REVIEW
     total: { en: 'bottles in all, the three wines together', hr: 'boca ukupno, sva tri vina zajedno' }, // REVIEW

@@ -6,7 +6,7 @@ const hr: Messages = {
     siteName: 'Butik vinarija Vicelić', // REVIEW
     defaultTitle: 'Vicelić — ekološki certificirani Dingač. Pelješac, Hrvatska.', // REVIEW
     defaultDescription:
-      'Ekološki certificirani Dingač. Obiteljska vinarija na terroiru Dingača na Pelješcu — vođene degustacije iznad Jadrana, s rezervacijom online.', // REVIEW
+      'Ekološki certificirani Dingač. Obiteljska vinarija na terroiru Dingača na Pelješcu — privatne degustacije u vinogradu na Dingaču, uz vinara, isključivo uz najavu.', // REVIEW
   },
   masterLine: 'Ekološki certificirano. Uzgojeno na Dingaču.', // REVIEW
   nav: {
@@ -59,7 +59,10 @@ const hr: Messages = {
     contact: 'Kontakt',
     explore: 'Istražite', // REVIEW
     legal: 'Pravne informacije',
-    season: 'Degustacije tijekom cijele godine. Zimi uz najavu.', // REVIEW
+    season: 'Privatne degustacije · Isključivo uz najavu', // REVIEW
+    experience: 'Vinsko iskustvo',
+    winery: 'Vinarija i podrum',
+    maps: 'Google karte — lokacija degustacija', // REVIEW
     responsible: 'Uživajte u vinu odgovorno. Zabranjena prodaja osobama mlađim od 18 godina.', // REVIEW
     rights: 'Sva prava pridržana.',
     terms: 'Uvjeti kupnje',
@@ -79,7 +82,7 @@ const hr: Messages = {
     family: { eyebrow: 'Dingač · Pelješac', title: 'Obitelj' },
     wines: { eyebrow: 'Tri vina', title: 'Vina' },
     shop: { eyebrow: 'Boce', title: 'Trgovina' },
-    visit: { eyebrow: 'Pijavičino, Pelješac', title: 'Posjet' },
+    visit: { eyebrow: 'Dingač, Pelješac', title: 'Posjet' },
     legal: { eyebrow: 'Pravno', title: 'Pravne informacije' },
   },
   home: {

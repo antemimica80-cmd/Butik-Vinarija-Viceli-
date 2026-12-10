@@ -542,6 +542,54 @@ export const imageSlots = {
     },
     src: '/media/pouring-wine.jpg',
   },
+  'award-kvarner': {
+    kind: 'image',
+    ratio: '1/1',
+    tone: 'sun',
+    shot: 'Kvarner Trophy 2021 certificate and trophy (owner image).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Kvarner International Eco Wine Trophy 2021: Best Organic Wine in Croatia, Dingač Vicelić 2021.',
+      hr: 'Kvarner International Eco Wine Trophy 2021: najbolje ekološko vino u Hrvatskoj, Dingač Vicelić 2021.', // REVIEW
+    },
+    src: '/media/kvarner-eco-wine-trophy-2021.jpg',
+  },
+  'award-vivino': {
+    kind: 'image',
+    ratio: '1/1',
+    tone: 'cellar',
+    shot: 'Vivino: Dingač 2013 among the top 1% of wines in the world (owner image).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Vivino: Dingač Vicelić 2013 among the top 1% of all wines in the world.',
+      hr: 'Vivino: Dingač Vicelić 2013 među 1 % najboljih vina na svijetu.', // REVIEW
+    },
+    src: '/media/vivino-top1-dingac-2013.jpg',
+  },
+  'dingac-1957': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'cellar',
+    shot: 'The 1957 Dingač in its 20-litre glass demijohn, family cellar in Pijavičino (owner photo).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'The 1957 Dingač in a dusty 20-litre glass demijohn on a barrel in the family cellar.',
+      hr: 'Dingač iz 1957. u prašnjavoj staklenoj demižani od 20 litara na bačvi u obiteljskom podrumu.', // REVIEW
+    },
+    src: '/media/dingac-1957-demijohn.jpg',
+  },
+  'dingac-panorama': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'shade',
+    shot: 'Drone panorama of the Dingač slopes above the Adriatic (owner photo Dingac1).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'The steep Dingač vineyards from the air, between the mountain and the Adriatic, islands in the distance.',
+      hr: 'Strmi vinogradi Dingača iz zraka, između planine i Jadrana, u daljini otoci.', // REVIEW
+    },
+    src: '/media/dingac-hero-panorama.jpg',
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;

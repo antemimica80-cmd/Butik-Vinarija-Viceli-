@@ -2,7 +2,7 @@ import 'server-only';
 import { site } from '@content/site';
 import { confirmation, email as copy } from '@content/booking';
 import { resendEnabled, sendMail } from '@/lib/email';
-import { directionsUrl, fill, formatEur } from '@/lib/format';
+import { fill, formatEur } from '@/lib/format';
 import { siteUrl } from '@/lib/stripe';
 import { bookingIcs } from './ics';
 import { claimEmails, findExperience, markPaid, slotOverbooked, type Booking } from './store';
@@ -11,7 +11,8 @@ import { formatDate } from './time';
 type Loc = 'en' | 'hr';
 const loc = (b: Booking): Loc => (b.locale === 'hr' ? 'hr' : 'en');
 
-export const address = `${site.address.street}, ${site.address.postalCode} ${site.address.city}, ${site.address.country}`;
+/** Tastings take place in the vineyard at Dingač, not at the winery in Pijavičino. */
+export const address = `${site.tasting.name}, ${site.tasting.place.en}`;
 
 export function describe(b: Booking) {
   const l = loc(b);
@@ -30,7 +31,7 @@ export function icsFor(b: Booking) {
     date: b.date,
     time: b.time,
     durationMinutes: d.exp?.durationMinutes ?? 90,
-    description: `${confirmation.reference[d.l]}: ${b.id}\n${d.guests}\n${site.phone} · WhatsApp https://wa.me/${site.whatsapp}\n${directionsUrl(address)}`,
+    description: `${confirmation.reference[d.l]}: ${b.id}\n${d.guests}\n${site.phone} · WhatsApp https://wa.me/${site.whatsapp}\n${site.tasting.mapsUrl}`,
   });
 }
 
@@ -62,7 +63,7 @@ ${row(l === 'hr' ? 'Degustacija' : 'Tasting', esc(d.exp?.name ?? b.experience))}
 ${row(confirmation.when[l], d.when)}
 ${row(confirmation.guests[l], d.guests)}
 ${row(confirmation.paid[l], d.total)}
-${row(confirmation.where[l], `${esc(address)}<br><a href="${directionsUrl(address)}" style="color:#3b0a12">${confirmation.directions[l]}</a>`)}
+${row(confirmation.where[l], `${esc(address)}<br><a href="${site.tasting.mapsUrl}" style="color:#3b0a12">${confirmation.directions[l]}</a>`)}
 </table>
 <p style="margin:28px 0 0"><a href="${wa}" style="display:inline-block;background:#3b0a12;color:#ede7dc;padding:14px 22px;font:600 12px/1 Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none">WhatsApp</a>
 &nbsp; <a href="${manage}" style="color:#3b0a12;font:13px Helvetica,Arial,sans-serif">${l === 'hr' ? 'Vaša rezervacija' : 'Your booking'}</a></p>
@@ -82,7 +83,7 @@ ${row(confirmation.where[l], `${esc(address)}<br><a href="${directionsUrl(addres
     `${confirmation.guests[l]}: ${d.guests}`,
     `${confirmation.paid[l]}: ${d.total}`,
     `${confirmation.where[l]}: ${address}`,
-    directionsUrl(address),
+    site.tasting.mapsUrl,
     `WhatsApp: ${wa}`,
     '',
     confirmation.cancellation[l],

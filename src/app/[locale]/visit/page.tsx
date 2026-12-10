@@ -10,7 +10,6 @@ import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowRight, WhatsAppIcon } from '@/components/ui/icons';
 import { alternates, jsonLd, wineryLd } from '@/lib/seo';
-import { directionsUrl } from '@/lib/format';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/visit'>): Promise<Metadata> {
   const { locale } = await params;
@@ -24,7 +23,6 @@ export default async function VisitPage({ params }: PageProps<'/[locale]/visit'>
   setRequestLocale(locale);
   const l = (x: { en: string; hr: string }) => x[locale];
   const a = site.address;
-  const address = `${a.street}, ${a.postalCode} ${a.city}, ${a.country}`;
 
   return (
     <>
@@ -58,52 +56,80 @@ export default async function VisitPage({ params }: PageProps<'/[locale]/visit'>
         </div>
       </section>
 
-      <section className="surface-sun grain py-16 md:py-28">
+      {/* ── Where the tastings are: the vineyard at Dingač (primary) ── */}
+      <section className="surface-sun grain py-16 md:py-28" aria-labelledby="tasting-location">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-10 lg:col-span-4">
             <div>
-              <h2 className="label text-sun-deep">{l(V.address)}</h2>
-              <address className="mt-3 text-lede not-italic">
-                {locale === 'hr' ? site.nameHr : site.nameEn}
-                <br />
-                {a.street}
-                <br />
-                {a.postalCode} {a.city}, {a.region}
-                <br />
-                {locale === 'hr' ? a.countryHr : a.country}
-              </address>
-              <a href={directionsUrl(address)} target="_blank" rel="noopener noreferrer" className="btn-link mt-4">
-                {home.route.directions[locale]} <ArrowRight size={14} />
+              <h2 id="tasting-location" className="label text-sun-deep">
+                {l(V.tasting.label)}
+              </h2>
+              <p className="mt-3 text-display-s font-light">{site.tasting.name}</p>
+              <p className="mt-1 text-ink-soft">{site.tasting.place[locale]}</p>
+              <p className="mt-4">{l(V.tasting.text)}</p>
+              <a href={site.tasting.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6">
+                {l(V.tasting.directions)} <ArrowRight size={16} />
               </a>
             </div>
             <div>
-              <h2 className="label text-sun-deep">{l(V.contact)}</h2>
-              <ul className="mt-3 space-y-1">
-                <li>
-                  <a className="hover:underline" href={site.phoneHref}>
-                    {site.phone}
-                  </a>
-                </li>
-                <li>
-                  <a className="break-all hover:underline" href={`mailto:${site.email}`}>
-                    {site.email}
-                  </a>
-                </li>
-                <li>
-                  <a className="hover:underline" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
-                    Instagram {site.instagram.handle}
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
               <h2 className="label text-sun-deep">{l(V.season)}</h2>
-              <p className="mt-3">{l(V.seasonText)}</p>
-              <p className="mt-2 text-sm text-ink-soft">{l(V.hoursNote)}</p>
+              <p className="mt-3 text-lede">{l(V.seasonText)}</p>
+              <p className="mt-2 text-ink-soft">{l(V.seasonNote)}</p>
             </div>
           </div>
           <div className="lg:col-span-8">
-            <MapBlock locale={locale} />
+            <MapBlock locale={locale} directionsLabel={l(V.tasting.directions)} />
+          </div>
+        </div>
+      </section>
+
+      {/* ── The winery & cellar in Pijavičino (kept apart so nobody drives to the wrong place) ── */}
+      <section className="surface-limestone grain py-16 md:py-20" aria-labelledby="winery-title">
+        <div className="container-x grid gap-10 md:grid-cols-2 md:gap-16">
+          <div className="border border-basalt/15 p-6 sm:p-8">
+            <h2 id="winery-title" className="label text-ink-soft">
+              {l(V.winery.label)}
+            </h2>
+            <address className="mt-3 text-lede not-italic">
+              {locale === 'hr' ? site.nameHr : site.nameEn}
+              <br />
+              {a.street}
+              <br />
+              {a.postalCode} {a.city}, {a.region}
+              <br />
+              {locale === 'hr' ? a.countryHr : a.country}
+            </address>
+            <p className="mt-4 text-sm text-ink-soft">{l(V.winery.text)}</p>
+          </div>
+          <div>
+            <h2 className="label text-sun-deep">{l(V.contact)}</h2>
+            <ul className="mt-3 space-y-1">
+              <li>
+                <a className="hover:underline" href={site.phoneHref}>
+                  {site.phone}
+                </a>
+              </li>
+              <li>
+                <a className="hover:underline" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a className="break-all hover:underline" href={`mailto:${site.email}`}>
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <a className="hover:underline" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+                  Instagram {site.instagram.handle}
+                </a>
+              </li>
+              <li>
+                <a className="hover:underline" href={site.facebook.url} target="_blank" rel="noopener noreferrer">
+                  Facebook
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>

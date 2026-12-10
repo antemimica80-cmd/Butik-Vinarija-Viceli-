@@ -9,8 +9,8 @@ export const experiencePage = {
   title: { en: 'The Experience', hr: 'Degustacije' }, // REVIEW — used for the page title / SEO
   heroTitle: { en: ['Taste Dingač', 'where it is born.'], hr: ['Kušajte Dingač', 'ondje gdje nastaje.'] }, // REVIEW
   heroLede: {
-    en: 'The most organic of wine-tasting experiences: two tastings in the Dingač vineyards, above the Adriatic. Choose a date and the family will be waiting.',
-    hr: 'Najorganskije vinsko iskustvo: dvije degustacije u vinogradima Dingača, iznad Jadrana. Odaberite datum, a obitelj vas čeka.', // first clause from the estate brochure 2025; REVIEW
+    en: 'The most organic of wine-tasting experiences: two private tastings in our Grand Dingač vineyard, above the Adriatic — always hosted by the winemaker himself, by appointment only.',
+    hr: 'Najorganskije vinsko iskustvo: dvije privatne degustacije u našem vinogradu na Dingaču, iznad Jadrana — uvijek uz samog vinara, isključivo uz najavu.', // first clause from the estate brochure 2025; REVIEW
   },
   heroCta: { en: 'Book a tasting', hr: 'Rezerviraj degustaciju' },
   heroSecondary: { en: 'The two tastings', hr: 'Dvije degustacije' }, // REVIEW
@@ -37,7 +37,7 @@ export const experiencePage = {
     price: { en: 'Per person', hr: 'Po osobi' },
     length: { en: 'Duration', hr: 'Trajanje' },
     format: { en: 'At the table', hr: 'Za stolom' },
-    formatA: { en: 'Guided tasting with a snack for each wine', hr: 'Vođena degustacija uz zakusku za svako vino' }, // REVIEW
+    formatA: { en: 'Private tasting with a snack for each wine', hr: 'Privatna degustacija uz zakusku za svako vino' }, // REVIEW
     formatB: { en: 'Intimate private lunch or dinner in the vineyard', hr: 'Intimni privatni ručak ili večera u vinogradu' }, // REVIEW
   },
   hideExperience: { en: 'Close', hr: 'Zatvori' },
@@ -52,8 +52,8 @@ export const experiencePage = {
     hr: ['Iznad Jadrana.', 'Na južnim obroncima Pelješca.'], // REVIEW
   },
   route: [
-    { name: { en: 'Dubrovnik', hr: 'Dubrovnik' }, time: { en: '110 km · ~1 h 50 min', hr: '110 km · ~1 h 50 min' } },
-    { name: { en: 'Split', hr: 'Split' }, time: { en: '200 km · ~2 h 30 min', hr: '200 km · ~2 h 30 min' } },
+    { name: { en: 'Dubrovnik', hr: 'Dubrovnik' }, time: { en: '~1 h 15 min', hr: '~1 h 15 min' } },
+    { name: { en: 'Split', hr: 'Split' }, time: { en: '~2 h', hr: '~2 h' } },
   ],
   tradeBanner: {
     label: { en: 'For hotels, concierges & private drivers', hr: 'Za hotele, concierge službe i privatne vozače' }, // REVIEW
@@ -83,6 +83,10 @@ export const experiencePage = {
     eyebrow: { en: 'Where', hr: 'Gdje' },
     title: { en: 'On the Pelješac peninsula, above the sea.', hr: 'Na poluotoku Pelješcu, iznad mora.' }, // REVIEW
     directions: { en: 'Directions', hr: 'Upute za dolazak' },
+    location: {
+      en: 'All our private wine tastings take place in our Grand Dingač vineyard, not at the winery in Pijavičino. Please use the Google Maps location for directions.',
+      hr: 'Sve naše privatne degustacije održavaju se u našem vinogradu na Dingaču, a ne u vinariji u Pijavičinu. Za upute koristite lokaciju u Google kartama.', // REVIEW
+    },
   },
   faqTitle: { en: 'Before you come', hr: 'Prije dolaska' }, // REVIEW
   trade: {
@@ -275,8 +279,8 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Getting here', hr: 'Kako doći' }, // REVIEW
     a: {
-      en: 'By car: from Dubrovnik 110 km, about 1 h 50 min; from Split 200 km, about 2 h 30 min. “Directions” opens the route in Google Maps.',
-      hr: 'Automobilom: iz Dubrovnika 110 km, oko 1 h 50 min; iz Splita 200 km, oko 2 h 30 min. „Upute za dolazak” otvaraju rutu u Google kartama.', // REVIEW
+      en: 'All tastings take place at Vicelić Grand Vineyard Dingač — not at the winery in Pijavičino. By car: about 1 h 15 min from Dubrovnik, about 2 h from Split. “Get directions on Google Maps” opens the exact location.',
+      hr: 'Sve degustacije održavaju se u vinogradu Vicelić Grand Vineyard Dingač — ne u vinariji u Pijavičinu. Automobilom: oko 1 h 15 min iz Dubrovnika, oko 2 h iz Splita. „Upute u Google kartama” otvaraju točnu lokaciju.', // REVIEW
     },
   },
   {

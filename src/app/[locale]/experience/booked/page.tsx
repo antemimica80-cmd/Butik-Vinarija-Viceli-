@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { getBooking } from '@/lib/booking/store';
 import { address, describe, finalizeBooking } from '@/lib/booking/confirm';
 import { stripe, stripeEnabled } from '@/lib/stripe';
-import { directionsUrl, fill } from '@/lib/format';
+import { fill } from '@/lib/format';
 import { confirmation as C } from '@content/booking';
 import { site } from '@content/site';
 import { ArrowRight, WhatsAppIcon } from '@/components/ui/icons';
@@ -95,7 +95,7 @@ export default async function Booked({ params, searchParams }: PageProps<'/[loca
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               <WhatsAppIcon size={16} /> {l(C.whatsapp)}
             </a>
-            <a href={directionsUrl(address)} target="_blank" rel="noopener noreferrer" className="btn-link mt-3 self-start">
+            <a href={site.tasting.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-link mt-3 self-start">
               {l(C.directions)} <ArrowRight size={14} />
             </a>
             <p className="mt-6 text-sm text-ink-soft">{l(C.cancellation)}</p>

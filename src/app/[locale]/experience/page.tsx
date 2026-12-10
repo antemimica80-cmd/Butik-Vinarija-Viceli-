@@ -58,7 +58,8 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
           touristType: ['Wine lovers', 'Visitors to Dubrovnik and Pelješac'],
           isAccessibleForFree: false,
           image: `${siteUrl}/media/terrace-sea-view.jpg`,
-          address: { '@type': 'PostalAddress', streetAddress: site.address.street, postalCode: site.address.postalCode, addressLocality: site.address.city, addressCountry: 'HR' },
+          address: { '@type': 'PostalAddress', streetAddress: site.tasting.name, addressLocality: 'Dingač, Pelješac', addressCountry: 'HR' },
+          hasMap: site.tasting.mapsUrl,
           provider: { '@id': `${siteUrl}/#winery` },
           makesOffer: experiences
             .filter((e) => typeof e.pricePerPerson === 'number')
@@ -159,6 +160,9 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
                   </li>
                 ))}
               </ul>
+              <p className="mt-10 text-display-s font-light">{site.tasting.name}</p>
+              <p className="mt-1 text-ink-soft">{site.tasting.place[locale]}</p>
+              <p className="mt-4 text-ink-soft">{l(P.where.location)}</p>
             </div>
             <div className="lg:col-span-7">
               <MapBlock locale={locale} />

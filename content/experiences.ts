@@ -22,8 +22,8 @@ export const experiences = [
       hr: 'Četiri vina i maslinovo ulje, svako uz zalogaj s Pelješca.', // REVIEW
     },
     description: {
-      en: 'A guided tasting among the Dingač vines: our winemaking philosophy, our family’s history, and four wines, each paired with a small snack — from this year’s rosé to an archive Dingač.',
-      hr: 'Vođena degustacija u vinogradima Dingača: naša filozofija proizvodnje, povijest naše obitelji i četiri vina, svako uz malu zakusku — od ovogodišnjeg roséa do arhivskog Dingača.', // REVIEW
+      en: 'A private tasting among the Dingač vines, hosted by the winemaker himself: our winemaking philosophy, our family’s history, and four wines, each paired with a small snack — from this year’s rosé to an archive Dingač.',
+      hr: 'Privatna degustacija u vinogradima Dingača koju vodi sam vinar: naša filozofija proizvodnje, povijest naše obitelji i četiri vina, svako uz malu zakusku — od ovogodišnjeg roséa do arhivskog Dingača.', // REVIEW
     },
     durationMinutes: 90,
     winesIncluded: 4,
@@ -36,7 +36,7 @@ export const experiences = [
       { en: 'Four estate wines, one from the archive', hr: 'Četiri vina, jedno iz arhive' }, // REVIEW
       { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' },
       { en: 'A snack with every wine', hr: 'Zakuska uz svako vino' },
-      { en: 'A guided tasting in the vineyard', hr: 'Vođena degustacija u vinogradu' },
+      { en: 'Private, hosted by the winemaker himself', hr: 'Privatno, uz samog vinara' }, // REVIEW
     ],
     minGuests: 1,
     maxGuests: 12,
@@ -86,7 +86,7 @@ export const experiences = [
       { en: 'Four estate wines, one from the archive', hr: 'Četiri vina, jedno iz arhive' }, // REVIEW
       { en: 'A private lunch or dinner, five courses', hr: 'Privatni ručak ili večera, pet sljedova' }, // REVIEW
       { en: 'A table set in the vineyard', hr: 'Stol postavljen u vinogradu' }, // REVIEW
-      { en: 'A guided tasting with the family', hr: 'Vođena degustacija s obitelji' }, // REVIEW
+      { en: 'Private, hosted by the winemaker himself', hr: 'Privatno, uz samog vinara' }, // REVIEW
     ],
     minGuests: 2,
     maxGuests: 8,
