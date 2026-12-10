@@ -52,7 +52,7 @@ for src, name, w in [
     ('cellar-imag1153.jpg', 'cellar-dingac-formats.jpg', 1200),
     ('cellar-imag1552.jpg', 'cellar-bottles-barrel.jpg', 1600),
     ('decanter-2020.jpg', 'decanter-2020-silver.jpg', 1000),
-    ('rose-bottle.jpg', 'rose-bottle-white.jpg', 1000),
+    # rose-bottle.jpg → public/media/rose-bottle-cutout.png (background removed separately, Dec 2026)
     ('STO3611.jpg', 'vines-sea-islands.jpg', 1280),
     ('shoot-15-toast.jpg', 'toast-over-sea.jpg', 1200),
     ('shoot-8-pour.jpg', 'vineyard-pour.jpg', 1200),

@@ -72,7 +72,7 @@ export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill,
   if (slot.src) {
     const image = (
       <div className={`${frame} overflow-hidden ${className}`} style={style}>
-        <Image src={mediaUrl(slot.src)} alt={slot.alt[locale]} fill sizes={sizes} priority={priority} className={`object-cover ${position}`} />
+        <Image src={mediaUrl(slot.src)} alt={slot.alt[locale]} fill sizes={sizes} priority={priority} className={`${slot.src.endsWith('.png') ? 'object-contain' : 'object-cover'} ${position}`} />
       </div>
     );
     if (!zoom || fill) return image;

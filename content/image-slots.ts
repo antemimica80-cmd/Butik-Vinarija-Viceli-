@@ -372,7 +372,7 @@ export const imageSlots = {
       en: 'A bottle of Vicelić Opolo Rosé.',
       hr: 'Boca vina Vicelić Opolo rosé.', // REVIEW
     },
-    src: '/media/rose-bottle-white.jpg',
+    src: '/media/rose-bottle-cutout.png', // owner's packshot, white background removed (transparent PNG)
   },
   'rose-toast-swing': {
     kind: 'image',
