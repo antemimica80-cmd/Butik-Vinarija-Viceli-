@@ -11,7 +11,7 @@ export function HeroVideo() {
   const video = imageSlots['hero-video'];
   const still = imageSlots['hero-still'];
 
-  if (!video.src) return still.src ? <ImageSlot id="hero-still" fill priority sizes="100vw" /> : <ImageSlot id="hero-video" fill priority labelTop />;
+  if (!video.src) return still.src ? <ImageSlot id="hero-still" fill priority sizes="100vw" position="object-[72%_50%] md:object-center" /> : <ImageSlot id="hero-video" fill priority labelTop />;
 
   return (
     <div className="absolute inset-0">

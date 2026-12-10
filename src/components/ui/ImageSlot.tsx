@@ -13,6 +13,8 @@ const toneClass = {
 } as const;
 
 type Props = {
+  /** Tailwind object-position classes for the photo, e.g. to frame a wide photo on phones. */
+  position?: string;
   id: ImageSlotId;
   sizes?: string;
   priority?: boolean;
@@ -35,7 +37,7 @@ type Props = {
  * A named photography slot. Renders the real image when `src` is set in
  * content/image-slots.ts, otherwise a neutral tone with the art-direction label.
  */
-export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill, compact, labelTop, bare, ratio, zoom }: Props) {
+export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill, compact, labelTop, bare, ratio, zoom, position = '' }: Props) {
   const locale = useLocale() as 'en' | 'hr';
   const slot: ImageSlotDef = imageSlots[id];
   const style = {
@@ -70,7 +72,7 @@ export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill,
   if (slot.src) {
     const image = (
       <div className={`${frame} overflow-hidden ${className}`} style={style}>
-        <Image src={mediaUrl(slot.src)} alt={slot.alt[locale]} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={mediaUrl(slot.src)} alt={slot.alt[locale]} fill sizes={sizes} priority={priority} className={`object-cover ${position}`} />
       </div>
     );
     if (!zoom || fill) return image;
