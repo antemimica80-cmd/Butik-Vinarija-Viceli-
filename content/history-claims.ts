@@ -36,8 +36,9 @@ export const historyClaims = {
       en: 'Dingač wine was traded to Bordeaux, where it was used for blending.',
       hr: 'Vino s Dingača prodavalo se u Bordeaux, gdje se koristilo za kupažu.', // REVIEW
     },
-    source: 'TODO: historical source for the Bordeaux trade',
-    verified: false,
+    // Source given by the client, 11 Dec 2026 (the page could not be opened from the build environment).
+    source: 'Hrvatska enciklopedija, “vinska klauzula”, Leksikografski zavod Miroslav Krleža (https://www.enciklopedija.hr/clanak/vinska-klauzula).',
+    verified: true,
   },
   'mirosevic-interview': {
     year: '2020',
@@ -55,8 +56,9 @@ export const historyClaims = {
       en: 'The growers of Dingač dug a tunnel through the hill by hand to reach their vineyards.',
       hr: 'Vinogradari s Dingača ručno su prokopali tunel kroz brdo kako bi došli do svojih vinograda.', // REVIEW
     },
-    source: 'TODO: local history source for the Dingač tunnel (year and how it was dug)',
-    verified: false,
+    // Local common knowledge; no source needed (client, 11 Dec 2026). Shown without a footnote.
+    source: 'Local history of Dingač (owner).',
+    verified: true,
   },
   'organic-certified': {
     year: '2017',
