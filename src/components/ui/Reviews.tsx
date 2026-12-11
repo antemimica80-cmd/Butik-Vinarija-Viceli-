@@ -37,7 +37,9 @@ export function Reviews({ locale, tone = 'light', paper = 'limestone', limit }: 
         </Reveal>
 
         <ul
-          className={`mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden border-t ${rule}`}
+          tabIndex={0}
+          aria-label={l(R.title)}
+          className={`mt-12 focus-visible:outline-2 focus-visible:outline-offset-4 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden border-t ${rule}`}
         >
           {list.map((r, i) => (
             <Reveal
