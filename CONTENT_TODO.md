@@ -63,7 +63,7 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - 🔴 **EU shipping of wine**: excise duty is due in the buyer's country, and a tax representative is usually required. The owner must confirm this is in place before EU zones are switched on.
 - 🟡 Technical sheet details for Plavac Mali and Opolo Rosé (confirm against labels)
 - 🟡 Parcel names for Plavac Mali and Opolo Rosé (`TBD` in content/wines.ts)
-- 🟡 Food pairing for Dingač (`TBD` — not stated on vicelic.hr)
+- ✅ Food pairing for all three wines (tasting menus + Croatian pairing guides, 11 Dec 2026) — owner to glance over
 
 ## Dingač & Family pages (content/dingac.ts, content/family.ts)
 - 🔴 Sources for the footnoted claims on /dingac (the Sources list shows "to be added" until then)

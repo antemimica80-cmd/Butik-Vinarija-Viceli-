@@ -44,7 +44,11 @@ export const wines = [
     serve: {
       glass: { en: 'Burgundy glass', hr: 'Čaša za burgundac' }, // REVIEW
       temperature: '18 °C',
-      pairing: { en: 'TBD', hr: 'TBD' }, // TODO: not stated on vicelic.hr — owner to supply
+      // Dec 2026: from the estate's tasting menus and Croatian pairing guides (Total Croatia News, Wine&more).
+      pairing: {
+        en: 'Pašticada, lamb from under the peka, game and wild boar, aged hard cheese',
+        hr: 'Pašticada, janjetina ispod peke, divljač i vepar, zreli tvrdi sir', // REVIEW
+      },
       ageing: { en: 'Drinking now. Will age.', hr: 'Spremno sada. Može odležati.' }, // REVIEW
     },
   },
@@ -83,7 +87,10 @@ export const wines = [
     serve: {
       glass: { en: 'Burgundy glass', hr: 'Čaša za burgundac' }, // REVIEW
       temperature: '15 °C',
-      pairing: { en: 'Tuna steak', hr: 'Odrezak tune' }, // REVIEW
+      pairing: {
+        en: 'Tuna steak, grilled lamb and beef, Dalmatian pršut and pancetta',
+        hr: 'Odrezak tune, janjetina i govedina s gradela, dalmatinski pršut i panceta', // REVIEW
+      },
       ageing: { en: 'Ready to drink. Will keep.', hr: 'Spremno sada. Može odležati.' }, // REVIEW
     },
   },
@@ -120,8 +127,8 @@ export const wines = [
       glass: { en: 'Tulip glass', hr: 'Čaša u obliku tulipana' }, // REVIEW
       temperature: '10–12 °C',
       pairing: {
-        en: 'Aperitif, seafood, shellfish, summer salads',
-        hr: 'Aperitiv, morski plodovi, školjke, ljetne salate', // REVIEW
+        en: 'Ston oysters, grilled fish and prawns, anchovies and olives, summer salads',
+        hr: 'Stonske kamenice, riba i škampi s gradela, inćuni i masline, ljetne salate', // REVIEW
       },
       ageing: { en: 'Drink young', hr: 'Piti mlado' }, // REVIEW
     },
