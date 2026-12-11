@@ -80,7 +80,7 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - ⚪ All English copy is a proposal in the brand voice — the owner should read it once end to end
 
 ## Reviews
-- 🟡 Real Tripadvisor/Google reviews with permission (placeholders are clearly marked)
+- ✅ Six public Google reviews (5★) on home, Wine Experience and tasting pages — original English, names shortened, HR is our translation (11 Dec 2026)
 
 ## Legal (content/legal.ts — drafts, shown with a "draft for review" notice)
 - 🔴 Lawyer review of all four pages: terms of purchase & booking, privacy, cookies, imprint

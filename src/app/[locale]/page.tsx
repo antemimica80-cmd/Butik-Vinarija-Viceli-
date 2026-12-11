@@ -11,6 +11,7 @@ import { OrganicLedger } from '@/components/signature/OrganicLedger';
 import { site } from '@content/site';
 import { accolades, awardImages, pressCopy } from '@content/press';
 import { Carousel } from '@/components/ui/Carousel';
+import { Reviews } from '@/components/ui/Reviews';
 import type { ImageSlotId } from '@content/image-slots';
 import type { Metadata } from 'next';
 import { absolute, alternates, jsonLd, siteUrl, wineryLd } from '@/lib/seo';
@@ -187,6 +188,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </Reveal>
         </div>
       </section>
+
+      {/* ── Guests: Google reviews ── */}
+      <Reviews locale={locale} />
 
       {/* ── Final call ───────────────────────────────────────── */}
       <section className="grain bg-adriatic py-24 text-bone md:py-36" aria-labelledby="final-title">

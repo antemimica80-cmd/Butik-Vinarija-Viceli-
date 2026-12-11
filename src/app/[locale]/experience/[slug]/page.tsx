@@ -8,6 +8,7 @@ import { experiences } from '@content/experiences';
 import { availability } from '@content/availability';
 import type { ImageSlotId } from '@content/image-slots';
 import { ImageSlot } from '@/components/ui/ImageSlot';
+import { Reviews } from '@/components/ui/Reviews';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowRight } from '@/components/ui/icons';
 import { BookingWidget } from '@/components/booking/BookingWidget';
@@ -118,6 +119,9 @@ export default async function TastingPage({ params }: PageProps<'/[locale]/exper
           </div>
         )}
       </section>
+
+      {/* ── Guests: Google reviews ── */}
+      <Reviews locale={locale} tone={dark ? 'light' : 'dark'} paper="sun" limit={3} />
 
       {/* ── Booking ── */}
       <section id="book" className="surface-limestone grain scroll-mt-[var(--nav-h)] py-20 md:py-28" aria-labelledby="book-title">
