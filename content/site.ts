@@ -26,9 +26,14 @@ export const site = {
   tasting: {
     name: 'Vicelić Grand Vineyard Dingač',
     place: { en: 'Dingač · Pelješac · Croatia', hr: 'Dingač · Pelješac · Hrvatska' },
-    mapsUrl: 'https://maps.app.goo.gl/xx2khkmUK3qKoag17',
-    /** Search used for the embedded Google map (the short link cannot be embedded). */
-    mapQuery: 'Vicelić Grand Vineyard Dingač',
+    /** Exact spot of the tasting terrace (client, 11 Dec 2026): 42°55'01.1"N 17°22'36.9"E. */
+    geo: { lat: 42.916959, lng: 17.376922 },
+    /** "Get directions": Google Maps navigation straight to the coordinates. */
+    mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=42.916959%2C17.376922',
+    /** The Google Maps listing (reviews). Earlier short link from the owner: https://maps.app.goo.gl/xx2khkmUK3qKoag17 */
+    reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Vicelić%20Grand%20Vineyard%20Dingač',
+    /** Used for the embedded Google map. */
+    mapQuery: '42.916959,17.376922',
   },
   phone: '+385 95 396 8114',
   phoneHref: 'tel:+385953968114',

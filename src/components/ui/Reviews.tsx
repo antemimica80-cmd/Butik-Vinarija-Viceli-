@@ -65,7 +65,7 @@ export function Reviews({ locale, tone = 'light', paper = 'limestone', limit }: 
         </ul>
 
         <Reveal className="mt-10">
-          <a href={site.tasting.mapsUrl} target="_blank" rel="noopener noreferrer" className={`btn-link ${dark ? 'text-bone' : ''}`}>
+          <a href={site.tasting.reviewsUrl} target="_blank" rel="noopener noreferrer" className={`btn-link ${dark ? 'text-bone' : ''}`}>
             {l(R.more)} <ArrowRight size={14} />
           </a>
         </Reveal>

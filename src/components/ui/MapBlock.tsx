@@ -37,7 +37,7 @@ export function MapBlock({ locale, directionsLabel }: { locale: 'en' | 'hr'; dir
             className="absolute inset-0 size-full"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(T.mapQuery)}&z=14&output=embed`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(T.mapQuery)}&z=15&output=embed`}
           />
           <a href={T.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary absolute bottom-4 left-4 min-h-11 px-5 shadow-lg">
             {t.directions}

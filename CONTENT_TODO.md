@@ -15,7 +15,7 @@ Google Drive folder "Vicelić" (drone shots of Dingač, tasting terrace, cellar,
 
 ## Estate facts (content/site.ts)
 - 🔴 OIB for the imprint and invoices
-- 🔴 Exact coordinates of the tasting room (map + schema.org)
+- ✅ Exact coordinates of the tasting spot: 42.916959, 17.376922 (map, directions, schema.org — 11 Dec 2026)
 - 🟡 Confirm phone/WhatsApp, email and Instagram handle
 - 🟡 Confirm VAT registration (assumed: yes, 25% included in prices)
 - 🟡 Opening hours and season (currently "all year, winter by appointment")
@@ -80,7 +80,7 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - ⚪ All English copy is a proposal in the brand voice — the owner should read it once end to end
 
 ## Reviews
-- ✅ Six public Google reviews (5★) on home, Wine Experience and tasting pages — original English, names shortened, HR is our translation (11 Dec 2026)
+- ✅ Six public Google reviews (5★) on the Wine Experience and tasting pages (not on home — client) — original English, names shortened, HR is our translation (11 Dec 2026)
 
 ## Legal (content/legal.ts — drafts, shown with a "draft for review" notice)
 - 🔴 Lawyer review of all four pages: terms of purchase & booking, privacy, cookies, imprint

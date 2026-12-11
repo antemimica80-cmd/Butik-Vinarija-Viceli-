@@ -60,7 +60,8 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
           isAccessibleForFree: false,
           image: `${siteUrl}/media/terrace-sea-view.jpg`,
           address: { '@type': 'PostalAddress', streetAddress: site.tasting.name, addressLocality: 'Dingač, Pelješac', addressCountry: 'HR' },
-          hasMap: site.tasting.mapsUrl,
+          geo: { '@type': 'GeoCoordinates', latitude: site.tasting.geo.lat, longitude: site.tasting.geo.lng },
+          hasMap: site.tasting.reviewsUrl,
           provider: { '@id': `${siteUrl}/#winery` },
           makesOffer: experiences
             .filter((e) => typeof e.pricePerPerson === 'number')
