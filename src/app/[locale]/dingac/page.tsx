@@ -19,8 +19,9 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/dingac'>
 }
 
 /** Claims in the order they appear on the page → footnote numbers. */
-// The tunnel is local common knowledge (owner, Dec 2026): no footnote.
-const cited: ClaimId[] = [D.protected.claim, ...D.science.claims];
+// Local common knowledge needs no footnote (client, Dec 2026): the tunnel and the Bordeaux trade.
+const uncited: ClaimId[] = ['bordeaux-19c'];
+const cited: ClaimId[] = [D.protected.claim, ...D.science.claims.filter((id) => !uncited.includes(id))];
 
 function Note({ id, dark }: { id: ClaimId; dark?: boolean }) {
   const n = cited.indexOf(id) + 1;
@@ -180,7 +181,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
                 <p className="font-mono text-sm text-sun-deep">{year(id)}</p>
                 <p className="mt-4 text-display-s font-light">
                   {l(historyClaims[id].text)}
-                  <Note id={id} />
+                  {!uncited.includes(id) && <Note id={id} />}
                 </p>
               </Reveal>
             ))}

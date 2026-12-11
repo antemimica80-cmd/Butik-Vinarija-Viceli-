@@ -27,7 +27,7 @@ Each claim has a `source` field (currently TODO) and `verified: false`. The home
 - 🔴 1961 vs 1962: the site says Dingač was protected in 1961; Slobodna Dalmacija says 1962 — confirm
 - ✅ 1973: growers dig the Dingač tunnel by hand — local common knowledge, no footnote (11 Dec 2026)
 - ✅ Dr. Nikola Mirošević — quoted from his interview in Kult Plave Kamenice (5 Jan 2020), not a research paper
-- ✅ 19th-century trade of Dingač wine to Bordeaux for blending — source: Hrvatska enciklopedija, "vinska klauzula" (11 Dec 2026)
+- ✅ 19th-century trade of Dingač wine to Bordeaux for blending — local common knowledge, no footnote (11 Dec 2026)
 - ✅ Mateo's quote (Slobodna Dalmacija 2024) is on the Family page
 - 🟡 Altitude range of the slope used by "the descent" (currently 350 m → 0 m)
 
