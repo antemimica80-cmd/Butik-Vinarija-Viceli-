@@ -25,8 +25,10 @@ export function HelicopterArrival({ locale }: { locale: Locale }) {
   useEffect(() => {
     const v = ref.current;
     if (!v || !H.video) return;
-    const small = window.matchMedia('(max-width: 768px)').matches;
-    v.src = mediaUrl(small ? H.video.src720 : H.video.src1080);
+    const upright = Boolean(H.video.srcVertical) && window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+    const small = window.matchMedia('(max-width: 1024px)').matches;
+    v.poster = mediaUrl((upright && H.video.posterVertical) || H.video.poster);
+    v.src = mediaUrl((upright && H.video.srcVertical) || (small ? H.video.src720 : H.video.src1080));
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     v.play().catch(() => {});
   }, []);
@@ -40,9 +42,12 @@ export function HelicopterArrival({ locale }: { locale: Locale }) {
 
   return (
     <section data-nav-tone="dark" className="surface-shade relative flex min-h-[88svh] items-end overflow-hidden" aria-labelledby="heli-title">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={poster} alt={l(H.alt)} className="absolute inset-0 size-full object-cover" loading="lazy" />
-      {has && <video ref={ref} className="absolute inset-0 size-full object-cover" poster={poster} muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden />}
+      <picture>
+        {H.video?.posterVertical && <source media="(max-width: 768px) and (orientation: portrait)" srcSet={mediaUrl(H.video.posterVertical)} />}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={poster} alt={l(H.alt)} className="absolute inset-0 size-full object-cover" loading="lazy" />
+      </picture>
+      {has && <video ref={ref} className="absolute inset-0 size-full object-cover" muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden />}
       <div className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/55 to-basalt/25 md:via-basalt/35 md:to-basalt/0" aria-hidden />
 
       <div className="container-x relative pt-40 pb-14 md:pb-20">
