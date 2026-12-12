@@ -590,6 +590,78 @@ export const imageSlots = {
     },
     src: '/media/dingac-hero-panorama.jpg',
   },
+  'vk-terroir': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Vines on the steep Dingač slope, the sea and an islet below (VIDIKOVAC album).',
+    light: 'As supplied by the estate (owner, 12 Dec 2026: Dingač page photos from the VIDIKOVAC album).',
+    alt: {
+      en: 'Green gobelet vines on the Dingač slope, the blue sea and a small island below.',
+      hr: 'Zeleni trsovi u gobeletu na obronku Dingača, ispod plavo more i otočić.', // REVIEW
+    },
+    src: '/media/vidikovac/vk-39.jpg',
+  },
+  'vk-stone': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Limestone cliffs above the Dingač vineyards and the sea (VIDIKOVAC album).',
+    light: 'As supplied by the estate (owner, 12 Dec 2026: Dingač page photos from the VIDIKOVAC album).',
+    alt: {
+      en: 'White limestone cliffs above the steep Dingač vineyards, the sea and the islands beyond.',
+      hr: 'Bijele vapnenačke litice iznad strmih vinograda Dingača, iza njih more i otoci.', // REVIEW
+    },
+    src: '/media/vidikovac/vk-68.jpg',
+  },
+  'vk-wide': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'The tasting terrace swing above the vines and the sea (VIDIKOVAC album).',
+    light: 'As supplied by the estate (owner, 12 Dec 2026: Dingač page photos from the VIDIKOVAC album).',
+    alt: {
+      en: 'The swing under the wooden pergola above the vines, the sea and the islands.',
+      hr: 'Ljuljačka pod drvenom pergolom iznad trsova, mora i otoka.', // REVIEW
+    },
+    src: '/media/vidikovac/vk-35.jpg',
+  },
+  'vk-tri-1': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Looking down the Dingač slope to the sea and a sailing boat (VIDIKOVAC album).',
+    light: 'As supplied by the estate (owner, 12 Dec 2026: Dingač page photos from the VIDIKOVAC album).',
+    alt: {
+      en: 'Looking down the Dingač vineyards to the sea, a sailing boat on the water.',
+      hr: 'Pogled niz vinograde Dingača na more i jedrilicu.', // REVIEW
+    },
+    src: '/media/vidikovac/vk-44.jpg',
+  },
+  'vk-tri-2': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Vines, pines and an islet in the blue sea (VIDIKOVAC album).',
+    light: 'As supplied by the estate (owner, 12 Dec 2026: Dingač page photos from the VIDIKOVAC album).',
+    alt: {
+      en: 'Vines and pines on the slope, an islet and a boat in the blue sea below.',
+      hr: 'Trsovi i borovi na obronku, ispod otočić i brod u plavom moru.', // REVIEW
+    },
+    src: '/media/vidikovac/vk-45.jpg',
+  },
+  'vk-tri-3': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Young vine leaves against the open sea (VIDIKOVAC album).',
+    light: 'As supplied by the estate (owner, 12 Dec 2026: Dingač page photos from the VIDIKOVAC album).',
+    alt: {
+      en: 'Young vine leaves in the foreground, the vineyard and the open sea behind.',
+      hr: 'Mladi listovi loze u prvom planu, iza vinograd i otvoreno more.', // REVIEW
+    },
+    src: '/media/vidikovac/vk-50.jpg',
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;

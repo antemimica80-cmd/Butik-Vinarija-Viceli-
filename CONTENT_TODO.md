@@ -119,3 +119,4 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - ✅ Map location confirmed by the owner
 - 🟡 Change 07: new Sky / Sea / Stone photos "provided by us" — not received yet
 - ✅ Dingač: 10,000–15,000 bottles depending on the vintage (owner)
+- ✅ Change 13 (12 Dec 2026): six Dingač page photos replaced with VIDIKOVAC album photos (public/media/vidikovac), no repeats, original colours

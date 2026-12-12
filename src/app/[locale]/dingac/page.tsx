@@ -71,7 +71,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             <p className="mt-8 max-w-xl text-lede text-ink-soft">{l(D.slope.body)}</p>
           </Reveal>
           <Reveal delay={150} className="lg:col-span-5 lg:col-start-8">
-            <ImageSlot id="vines-sea-islands" zoom="dingac" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <ImageSlot id="vk-terroir" zoom="dingac" sizes="(min-width: 1024px) 40vw, 100vw" />
           </Reveal>
         </div>
       </section>
@@ -85,7 +85,7 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             <p className="mt-8 max-w-xl text-lede text-ink-soft">{l(D.stone.body)}</p>
           </Reveal>
           <Reveal delay={150} className="lg:order-1 lg:col-span-5">
-            <ImageSlot id="vines-limestone-cliffs" zoom="dingac" ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <ImageSlot id="vk-stone" position="object-[22%_50%]" zoom="dingac" ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" />
           </Reveal>
         </div>
       </section>
@@ -114,12 +114,12 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             ))}
           </ol>
           <Reveal className="mx-auto mt-16 max-w-4xl">
-            <ImageSlot id="vines-golden-hour" zoom="dingac" sizes="(min-width: 1024px) 900px, 100vw" />
+            <ImageSlot id="vk-wide" zoom="dingac" sizes="(min-width: 1024px) 900px, 100vw" />
           </Reveal>
           <Reveal delay={120} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
-            <ImageSlot id="vineyard-blue-sea" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
-            <ImageSlot id="vine-tendril" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
-            <ImageSlot id="vineyard-road" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
+            <ImageSlot id="vk-tri-1" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
+            <ImageSlot id="vk-tri-2" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
+            <ImageSlot id="vk-tri-3" zoom="dingac" ratio="4/5" compact sizes="(min-width: 640px) 33vw, 100vw" />
           </Reveal>
         </div>
       </section>
