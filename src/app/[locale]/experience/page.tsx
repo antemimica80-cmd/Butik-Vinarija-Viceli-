@@ -10,6 +10,7 @@ import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
 import { MapBlock } from '@/components/ui/MapBlock';
 import { Reviews } from '@/components/ui/Reviews';
+import { HelicopterArrival } from '@/components/experience/HelicopterArrival';
 import { ArrowRight } from '@/components/ui/icons';
 import { TradeForm } from '@/components/booking/TradeForm';
 import { Compare, duration, signatureTier } from '@/components/experience/parts';
@@ -135,6 +136,9 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
       {/* ── Compare: why the Vineyard Table costs more ── */}
       {signature && first && <Compare a={first} b={signature} locale={locale} />}
       {experiences.some((e) => e.proposalValues) && <p className="surface-sun container-x py-4 text-center text-xs text-ink-soft">{l(P.proposal)}</p>}
+
+      {/* ── Helicopter arrivals: cinematic aerial film ── */}
+      <HelicopterArrival locale={locale} />
 
       {/* ── Guests: Google reviews ── */}
       <Reviews locale={locale} tone="dark" />

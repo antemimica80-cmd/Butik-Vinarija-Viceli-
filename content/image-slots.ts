@@ -662,6 +662,18 @@ export const imageSlots = {
     },
     src: '/media/vidikovac/vk-50.jpg',
   },
+  'business-card-mato': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'The original business card of Mato Vicelić (over 100 years old): Mato Vicelić · Posjednik · Pijavičino, Pelješac. Photo to be supplied by the owner; keep the marks of time, no heavy retouching.',
+    light: 'Soft daylight, flat, true colours.',
+    alt: {
+      en: 'The original business card of Mato Vicelić, landowner, Pijavičino, Pelješac — over a century old.',
+      hr: 'Originalna posjetnica Mate Vicelića, posjednika iz Pijavičina na Pelješcu, stara više od stoljeća.', // REVIEW
+    },
+    src: null,
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;

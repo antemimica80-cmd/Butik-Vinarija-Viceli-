@@ -92,6 +92,23 @@ export const familyPage = {
       },
     ],
   },
+  /** Owner, 12 Dec 2026 (change 14): the great-grandfather's business card. Text is the owner's. */
+  heritage: {
+    label: { en: 'A century of heritage', hr: 'Stoljeće nasljeđa' }, // REVIEW
+    title: { en: 'A piece of our history. Over a century old.', hr: 'Djelić naše povijesti. Star više od stoljeća.' }, // REVIEW
+    card: ['Mato Vicelić', 'Posjednik', 'Pijavičino, Pelješac'],
+    body: [
+      {
+        en: 'More than a century ago, my great-grandfather, Mato Vicelić, carried this business card bearing his name, the title “Posjednik” (landowner), and the name of our family’s village, Pijavičino, Pelješac.',
+        hr: 'Prije više od stotinu godina moj pradjed, Mato Vicelić, nosio je ovu posjetnicu s vlastitim imenom, titulom „Posjednik” i imenom našeg obiteljskog sela, Pijavičino, Pelješac.', // REVIEW
+      },
+      {
+        en: 'Preserved by our family for generations, this small piece of history is a tangible connection to our roots and a reminder of our family’s longstanding connection to this land.',
+        hr: 'Sačuvan u obitelji kroz generacije, ovaj mali djelić povijesti opipljiva je veza s našim korijenima i podsjetnik na dugu povezanost naše obitelji s ovom zemljom.', // REVIEW
+      },
+    ],
+    signature: '— Mateo Vicelić',
+  },
   cta: {
     title: { en: 'Meet Mateo.', hr: 'Upoznajte Matea.' }, // REVIEW
     body: {

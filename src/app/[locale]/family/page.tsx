@@ -102,6 +102,32 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
         </div>
       </section>
 
+      {/* ── Heritage: the great-grandfather's business card ── */}
+      <section className="surface-sun grain py-24 md:py-36" aria-labelledby="heritage-title">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-6">
+            <figure>
+              <ImageSlot id="business-card-mato" zoom="family" sizes="(min-width: 1024px) 45vw, 100vw" />
+              <figcaption className="mt-4 font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
+                {F.heritage.card.join(' · ')}
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={150} className="lg:col-span-5 lg:col-start-8">
+            <p className="label text-sun-deep">{l(F.heritage.label)}</p>
+            <h2 id="heritage-title" className="mt-5 text-display-m font-light">
+              {l(F.heritage.title)}
+            </h2>
+            {F.heritage.body.map((p, i) => (
+              <p key={i} className="mt-6 text-lede text-ink-soft">
+                {l(p)}
+              </p>
+            ))}
+            <p className="mt-8 text-display-s font-light italic">{F.heritage.signature}</p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── Philosophy ── */}
       <section id="farming" className="surface-shade grain scroll-mt-[var(--nav-h)] py-24 md:py-36">
         <div className="container-x">
