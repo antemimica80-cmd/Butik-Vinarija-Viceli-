@@ -65,7 +65,7 @@ export function HelicopterArrival({ locale }: { locale: Locale }) {
           type="button"
           onClick={toggle}
           aria-label={playing ? l(H.pause) : l(H.play)}
-          className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full border border-bone/40 bg-basalt/40 text-bone backdrop-blur-sm hover:bg-basalt/60 md:right-8 md:bottom-8"
+          className="absolute top-[calc(var(--nav-h)+1rem)] right-4 grid size-11 place-items-center rounded-full border border-bone/40 bg-basalt/40 text-bone backdrop-blur-sm hover:bg-basalt/60 md:right-8"
         >
           {playing ? (
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><rect x="2" y="1" width="3.5" height="12" fill="currentColor" /><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor" /></svg>

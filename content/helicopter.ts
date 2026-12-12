@@ -3,8 +3,8 @@
  * Always communicated as available on prior arrangement only.
  */
 export const helicopter = {
-  /** Cinematic loop; null until the edit is supplied — the aerial still is shown instead. */
-  video: null as null | { src1080: string; src720: string; poster: string },
+  /** Cinematic loop cut from the estate's helicopter film (Drive: Vicelić/Heli/Compilation.mp4), no audio. */
+  video: { src1080: '/media/heli/heli-1080.mp4', src720: '/media/heli/heli-720.mp4', poster: '/media/heli/heli-poster.jpg' } as null | { src1080: string; src720: string; poster: string },
   /** Aerial still of the Dingač slope (VIDIKOVAC album), used as poster / fallback. */
   still: '/media/vidikovac/vk-137.jpg',
   eyebrow: { en: 'Private helicopter arrivals', hr: 'Privatni dolazak helikopterom' }, // REVIEW
