@@ -8,6 +8,9 @@ export const helicopter = {
     src1080: '/media/heli/heli-1080.mp4',
     src720: '/media/heli/heli-720.mp4',
     poster: '/media/heli/heli-poster.jpg',
+    /** 9:16 cut of the same film for phones held upright (crop chosen per shot). */
+    srcVertical: '/media/heli/heli-vertical.mp4',
+    posterVertical: '/media/heli/heli-poster-vertical.jpg',
   } as null | { src1080: string; src720: string; poster: string; srcVertical?: string; posterVertical?: string },
   /** Aerial still of the Dingač slope (VIDIKOVAC album), used as poster / fallback. */
   still: '/media/vidikovac/vk-137.jpg',
