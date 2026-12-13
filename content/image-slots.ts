@@ -228,7 +228,7 @@ export const imageSlots = {
       en: 'The Dingač terraces and tracks from above, the deep blue sea beside them.',
       hr: 'Terase i putovi Dingača odozgo, uz njih tamnoplavo more.', // REVIEW
     },
-    src: '/media/dingac-slope-drone.jpg',
+    src: '/media/dingac-aerial-0668.jpg',
   },
   'private-pour': {
     kind: 'image',
@@ -269,8 +269,20 @@ export const imageSlots = {
   'experience-hero': {
     kind: 'image',
     ratio: '16/9',
+    tone: 'shade',
+    shot: 'Drone over the Dingač vineyards, the sea and an islet above (estate photo DJI_0668, client 13 Dec 2026).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'The Dingač vineyards from the air: vines, white tracks and pines running down to the deep blue sea.',
+      hr: 'Vinogradi Dingača iz zraka: trsovi, bijeli putovi i borovi koji se spuštaju do tamnoplavog mora.', // REVIEW
+    },
+    src: '/media/dingac-aerial-0668.jpg',
+  },
+  'experience-deck': {
+    kind: 'image',
+    ratio: '16/9',
     tone: 'sun',
-    shot: 'Vines and the sea from the tasting terrace (estate photo Dingač Medium).',
+    shot: 'Vines and the sea from the tasting terrace (estate photo Dingač Medium) — formerly the Wine Experience hero.',
     light: 'As supplied by the estate.',
     alt: {
       en: 'Young vines and the open sea seen from the tasting terrace on Dingač.',

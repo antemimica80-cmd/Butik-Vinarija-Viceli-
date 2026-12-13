@@ -72,7 +72,7 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
 
       {/* ── Cinematic hero ── */}
       <section data-nav-tone="dark" className="surface-shade relative flex min-h-[58svh] md:min-h-[64svh] items-end overflow-hidden">
-        <ImageSlot id="experience-hero" fill priority labelTop sizes="100vw" />
+        <ImageSlot id="experience-hero" fill priority labelTop sizes="100vw" position="object-[30%_0%]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/35 to-transparent" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-basalt/70 to-transparent md:h-56" />
         <div className="container-x relative pt-[var(--nav-h)] pb-12 md:pb-16">
@@ -146,7 +146,7 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
       {/* ── Where: travel editorial ── */}
       <section aria-labelledby="where-title">
         <div data-nav-tone="dark" className="surface-shade relative flex min-h-[70svh] items-end overflow-hidden">
-          <ImageSlot id="hero-still" fill sizes="100vw" />
+          <ImageSlot id="experience-deck" fill sizes="100vw" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt/90 via-basalt/30 to-transparent" />
           <div className="container-x relative py-16 md:py-24">
             <Reveal>
