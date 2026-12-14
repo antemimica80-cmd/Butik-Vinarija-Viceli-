@@ -103,7 +103,7 @@ export const familyPage = {
         hr: 'Prije više od stotinu godina moj pradjed, Mato Vicelić, nosio je ovu posjetnicu s vlastitim imenom, titulom „Posjednik” i imenom našeg obiteljskog sela, Pijavičino, Pelješac.', // REVIEW
       },
       // Owner, 14 Dec 2026 (mail "Vizitka"): winemaker, landowner, one of the larger wine merchants
-      // on Pelješac; exports to Vienna and Prague; cards found in the old family cellar. Wording ours — owner to approve.
+      // on Pelješac; exports to Vienna and Prague; cards found in the old family cellar. Wording ours — approved by the owner 14 Dec 2026.
       {
         en: 'He was a winemaker, a landowner and one of the larger wine merchants on Pelješac. In his day, our family’s wines travelled as far as Vienna and Prague.',
         hr: 'Bio je vinar, posjednik i jedan od većih vinskih trgovaca na Pelješcu. U njegovo doba vina naše obitelji putovala su sve do Beča i Praga.', // REVIEW

@@ -120,6 +120,6 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - 🟡 Change 07: new Sky / Sea / Stone photos "provided by us" — not received yet
 - ✅ Dingač: 10,000–15,000 bottles depending on the vintage (owner)
 - ✅ Change 13 (12 Dec 2026): six Dingač page photos replaced with VIDIKOVAC album photos (public/media/vidikovac), no repeats, original colours
-- ✅ Change 14 (12 Dec 2026): Family page "A piece of our history. Over a century old." — Mato Vicelić's business card. Photos received 14 Dec 2026 (box featured + flat card + cellar). Added: winemaker, landowner, wine merchant; exports to Vienna and Prague — EN wording ours, owner to approve (no EN text was attached)
+- ✅ Change 14 (12 Dec 2026): Family page "A piece of our history. Over a century old." — Mato Vicelić's business card. Owner chose the box photo only (14 Dec 2026); EN text approved. Added: winemaker, landowner, wine merchant; exports to Vienna and Prague — EN wording ours, owner to approve (no EN text was attached)
 - ✅ Change 15 (12 Dec 2026): Wine Experience "Arrive in extraordinary style." — helicopter arrivals, WhatsApp enquiry, prior arrangement only; full-width aerial film (content/helicopter.ts → video)
 - ✅ Change 16 (14 Dec 2026): Dingač page 'VI · Dingac Superiore' — Austrian cadastre 1836 (3 maps + 3 details, zoom, full map link). 🟡 EN/HR text is ours (owner's texts were not attached); the 'present-day cadastre' image he mentions was not attached either
