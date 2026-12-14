@@ -102,6 +102,16 @@ export const familyPage = {
         en: 'More than a century ago, my great-grandfather, Mato Vicelić, carried this business card bearing his name, the title “Posjednik” (landowner), and the name of our family’s village, Pijavičino, Pelješac.',
         hr: 'Prije više od stotinu godina moj pradjed, Mato Vicelić, nosio je ovu posjetnicu s vlastitim imenom, titulom „Posjednik” i imenom našeg obiteljskog sela, Pijavičino, Pelješac.', // REVIEW
       },
+      // Owner, 14 Dec 2026 (mail "Vizitka"): winemaker, landowner, one of the larger wine merchants
+      // on Pelješac; exports to Vienna and Prague; cards found in the old family cellar. Wording ours — owner to approve.
+      {
+        en: 'He was a winemaker, a landowner and one of the larger wine merchants on Pelješac. In his day, our family’s wines travelled as far as Vienna and Prague.',
+        hr: 'Bio je vinar, posjednik i jedan od većih vinskih trgovaca na Pelješcu. U njegovo doba vina naše obitelji putovala su sve do Beča i Praga.', // REVIEW
+      },
+      {
+        en: 'We found his cards, still in their original box, in our old family cellar in Pijavičino.',
+        hr: 'Njegove posjetnice pronašli smo, još u originalnoj kutiji, u našem starom obiteljskom podrumu u Pijavičinu.', // REVIEW
+      },
       {
         en: 'Preserved by our family for generations, this small piece of history is a tangible connection to our roots and a reminder of our family’s longstanding connection to this land.',
         hr: 'Sačuvan u obitelji kroz generacije, ovaj mali djelić povijesti opipljiva je veza s našim korijenima i podsjetnik na dugu povezanost naše obitelji s ovom zemljom.', // REVIEW

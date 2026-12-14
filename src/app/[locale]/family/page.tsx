@@ -107,7 +107,11 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
         <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6">
             <figure>
-              <ImageSlot id="business-card-mato" zoom="family" sizes="(min-width: 1024px) 45vw, 100vw" />
+              <ImageSlot id="business-card-mato" zoom="heritage" sizes="(min-width: 1024px) 45vw, 100vw" />
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <ImageSlot id="business-card-flat" zoom="heritage" sizes="(min-width: 1024px) 22vw, 50vw" />
+                <ImageSlot id="business-card-cellar" zoom="heritage" sizes="(min-width: 1024px) 22vw, 50vw" />
+              </div>
               <figcaption className="mt-4 font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
                 {F.heritage.card.join(' · ')}
               </figcaption>

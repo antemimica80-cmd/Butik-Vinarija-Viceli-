@@ -676,15 +676,39 @@ export const imageSlots = {
   },
   'business-card-mato': {
     kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: "Mato Vicelić's business cards in their original box, over 100 years old (owner photo, 14 Dec 2026).",
+    light: 'As supplied by the estate — no retouching.',
+    alt: {
+      en: 'A stack of Mato Vicelić’s business cards — Mato Vicelić, Posjednik, Pijavičino, Pelješac — in their worn original box.',
+      hr: 'Snop posjetnica Mate Vicelića — Mato Vicelić, Posjednik, Pijavičino, Pelješac — u izlizanoj originalnoj kutiji.', // REVIEW
+    },
+    src: '/media/vizitka-box.jpg',
+  },
+  'business-card-flat': {
+    kind: 'image',
     ratio: '3/2',
     tone: 'sun',
-    shot: 'The original business card of Mato Vicelić (over 100 years old): Mato Vicelić · Posjednik · Pijavičino, Pelješac. Photo to be supplied by the owner; keep the marks of time, no heavy retouching.',
-    light: 'Soft daylight, flat, true colours.',
+    shot: "One of Mato Vicelić's business cards on an old wooden table (owner photo, 14 Dec 2026).",
+    light: 'As supplied by the estate — no retouching.',
     alt: {
-      en: 'The original business card of Mato Vicelić, landowner, Pijavičino, Pelješac — over a century old.',
-      hr: 'Originalna posjetnica Mate Vicelića, posjednika iz Pijavičina na Pelješcu, stara više od stoljeća.', // REVIEW
+      en: 'Mato Vicelić’s business card: Mato Vicelić, Posjednik, Pijavičino, Pelješac.',
+      hr: 'Posjetnica Mate Vicelića: Mato Vicelić, Posjednik, Pijavičino, Pelješac.', // REVIEW
     },
-    src: null,
+    src: '/media/vizitka-card.jpg',
+  },
+  'business-card-cellar': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'shade',
+    shot: "Mato Vicelić's business card on old Dingač bottles in the family cellar (owner photo, 14 Dec 2026).",
+    light: 'As supplied by the estate — no retouching.',
+    alt: {
+      en: 'Mato Vicelić’s business card resting on dusty Dingač bottles in the family cellar.',
+      hr: 'Posjetnica Mate Vicelića na prašnjavim bocama Dingača u obiteljskom podrumu.', // REVIEW
+    },
+    src: '/media/vizitka-cellar.jpg',
   },
 } satisfies Record<string, ImageSlotDef>;
 
