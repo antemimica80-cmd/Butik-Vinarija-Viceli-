@@ -736,15 +736,27 @@ export const imageSlots = {
   },
   'ks-vines': {
     kind: 'image',
-    ratio: '1/1',
+    ratio: '313/224',
     tone: 'sun',
-    shot: 'Detail: lilac parcels with small vine symbols.',
-    light: 'Scan as supplied by the owner — original colours, no retouching.',
+    shot: 'Detail: the Vicelić vineyard parcels (upper area circled by the owner), lilac with vine symbols.',
+    light: 'Scan as supplied by the owner — original colours, enlarged only.',
     alt: {
-      en: 'Detail of the 1836 map: numbered lilac parcels with small vine symbols.',
-      hr: 'Detalj karte iz 1836.: numerirane ljubičaste čestice s malim simbolima loze.', // REVIEW
+      en: 'Detail of the 1836 map: the Vicelić vineyard parcels, coloured lilac and drawn with small vine symbols.',
+      hr: 'Detalj karte iz 1836.: vinogradarske čestice obitelji Vicelić, obojene ljubičasto i ucrtane malim simbolima loze.', // REVIEW
     },
     src: '/media/katastar/detail-vines.jpg',
+  },
+  'ks-vines-2': {
+    kind: 'image',
+    ratio: '290/250',
+    tone: 'sun',
+    shot: 'Detail: the Vicelić vineyard parcels lower on the slope (circled by the owner), lilac with vine symbols.',
+    light: 'Scan as supplied by the owner — original colours, enlarged only.',
+    alt: {
+      en: 'Detail of the 1836 map: more Vicelić vineyard parcels lower on the slope, lilac with vine symbols.',
+      hr: 'Detalj karte iz 1836.: još vinogradarskih čestica obitelji Vicelić niže na padini, ljubičasto sa simbolima loze.', // REVIEW
+    },
+    src: '/media/katastar/detail-vines-2.jpg',
   },
   'ks-piavicino': {
     kind: 'image',

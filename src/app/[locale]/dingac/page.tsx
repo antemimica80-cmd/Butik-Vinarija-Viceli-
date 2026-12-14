@@ -204,11 +204,11 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
             </figure>
           </Reveal>
 
-          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {D.superiore.details.map((d, i) => (
-              <Reveal as="li" key={d.slot} delay={i * 120} className={i === 0 ? 'md:col-span-2' : ''}>
+              <Reveal as="li" key={d.slot} delay={i * 120} className={i === 0 ? 'md:col-span-3' : ''}>
                 <figure>
-                  <ImageSlot id={d.slot as ImageSlotId} zoom="superiore" ratio={i === 0 ? undefined : '16/9'} sizes={i === 0 ? '100vw' : '(min-width: 768px) 50vw, 100vw'} />
+                  <ImageSlot id={d.slot as ImageSlotId} zoom="superiore" ratio={i === 0 ? undefined : '4/3'} sizes={i === 0 ? '100vw' : '(min-width: 768px) 33vw, 100vw'} />
                   <figcaption className="label mt-3 text-sun-deep">{l(d.title)}</figcaption>
                 </figure>
               </Reveal>

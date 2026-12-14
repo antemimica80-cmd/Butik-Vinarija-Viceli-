@@ -87,7 +87,9 @@ export const dingacPage = {
     },
     details: [
       { slot: 'ks-hand', title: { en: 'The name, in the surveyor’s hand', hr: 'Ime, rukom geodeta' } },
-      { slot: 'ks-vines', title: { en: 'Lilac parcels with vine symbols', hr: 'Ljubičaste čestice sa simbolima loze' } },
+      // Owner, 14 Dec 2026 (16.2): only OUR vineyard parcels (lilac, with vine symbols), cut from his circled map.
+      { slot: 'ks-vines', title: { en: 'Our vineyards in 1836: lilac, with vine symbols', hr: 'Naši vinogradi 1836.: ljubičasto, sa simbolima loze' } },
+      { slot: 'ks-vines-2', title: { en: 'Our vineyards lower on the slope', hr: 'Naši vinogradi niže na padini' } },
       { slot: 'ks-piavicino', title: { en: 'Pijavičino, 1836', hr: 'Pijavičino, 1836.' } },
     ],
     wide: [
