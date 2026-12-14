@@ -710,6 +710,78 @@ export const imageSlots = {
     },
     src: '/media/vizitka-cellar.jpg',
   },
+  'ks-main': {
+    kind: 'image',
+    ratio: '1914/1113',
+    tone: 'sun',
+    shot: 'Austrian cadastre 1836: the sheet with the handwritten name Dingac Superiore (owner, 14 Dec 2026).',
+    light: 'Scan as supplied by the owner — original colours, no retouching.',
+    alt: {
+      en: 'Austrian cadastral map of 1836: lilac vineyard parcels with vine symbols and the handwritten name Dingac Superiore.',
+      hr: 'Austrijska katastarska karta iz 1836.: ljubičaste vinogradarske čestice sa simbolima loze i rukom pisan naziv Dingac Superiore.', // REVIEW
+    },
+    src: '/media/katastar/katastar-1836-dingac-superiore.jpg',
+  },
+  'ks-hand': {
+    kind: 'image',
+    ratio: '640/200',
+    tone: 'sun',
+    shot: 'Detail: the handwritten name Dingac Superiore.',
+    light: 'Scan as supplied by the owner — original colours, no retouching.',
+    alt: {
+      en: 'Detail of the 1836 map: Dingac Superiore written by hand.',
+      hr: 'Detalj karte iz 1836.: rukom pisano Dingac Superiore.', // REVIEW
+    },
+    src: '/media/katastar/detail-handwriting.jpg',
+  },
+  'ks-vines': {
+    kind: 'image',
+    ratio: '1/1',
+    tone: 'sun',
+    shot: 'Detail: lilac parcels with small vine symbols.',
+    light: 'Scan as supplied by the owner — original colours, no retouching.',
+    alt: {
+      en: 'Detail of the 1836 map: numbered lilac parcels with small vine symbols.',
+      hr: 'Detalj karte iz 1836.: numerirane ljubičaste čestice s malim simbolima loze.', // REVIEW
+    },
+    src: '/media/katastar/detail-vines.jpg',
+  },
+  'ks-piavicino': {
+    kind: 'image',
+    ratio: '370/170',
+    tone: 'sun',
+    shot: 'Detail: the Pijavičino label with the year 1836.',
+    light: 'Scan as supplied by the owner — original colours, no retouching.',
+    alt: {
+      en: 'Detail of the 1836 map: the cadastral municipality of Pijavičino, 1836.',
+      hr: 'Detalj karte iz 1836.: katastarska općina Pijavičino, 1836.', // REVIEW
+    },
+    src: '/media/katastar/detail-piavicino.jpg',
+  },
+  'ks-area': {
+    kind: 'image',
+    ratio: '1921/1100',
+    tone: 'sun',
+    shot: 'Wider view of the 1836 sheet: the vineyard slope above the sea.',
+    light: 'Scan as supplied by the owner — original colours, no retouching.',
+    alt: {
+      en: 'Wider view of the 1836 cadastral map: the lilac vineyard slope of Dingac Superiore above the sea.',
+      hr: 'Širi prikaz katastarske karte iz 1836.: ljubičasta vinogradarska padina Dingac Superiore iznad mora.', // REVIEW
+    },
+    src: '/media/katastar/katastar-1836-dingac.jpg',
+  },
+  'ks-coast': {
+    kind: 'image',
+    ratio: '1902/1122',
+    tone: 'sun',
+    shot: 'The 1836 cadastre along the Pelješac coast with Pijavičino.',
+    light: 'Scan as supplied by the owner — original colours, no retouching.',
+    alt: {
+      en: 'The 1836 cadastral sheets along the Pelješac coast, with Pijavičino and the Adriatic.',
+      hr: 'Katastarski listovi iz 1836. uz obalu Pelješca, s Pijavičinom i Jadranom.', // REVIEW
+    },
+    src: '/media/katastar/katastar-1836-peljesac.jpg',
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;

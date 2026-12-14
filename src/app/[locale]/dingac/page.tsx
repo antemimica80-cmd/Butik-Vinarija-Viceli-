@@ -11,6 +11,8 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ArrowRight } from '@/components/ui/icons';
 import { ThreeSuns } from '@/components/signature/ThreeSuns';
 import { alternates } from '@/lib/seo';
+import { mediaUrl } from '@/lib/static';
+import { imageSlots, type ImageSlotId } from '@content/image-slots';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/dingac'>): Promise<Metadata> {
   const { locale } = await params;
@@ -168,7 +170,69 @@ export default async function DingacPage({ params }: PageProps<'/[locale]/dingac
         </div>
       </section>
 
-      {/* ── VI · The record ── */}
+      {/* ── VI · Dingac Superiore: the Austrian cadastre of 1836 ── */}
+      <section className="surface-limestone grain py-24 md:py-40" aria-labelledby="superiore-title">
+        <div className="container-x">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <Label>{l(D.superiore.label)}</Label>
+              <p aria-hidden className="mt-6 font-light leading-[0.8] tracking-[-0.03em] text-sun-deep text-[clamp(6rem,3rem+14vw,15rem)]">
+                {D.superiore.year}
+              </p>
+              <h2 id="superiore-title" className="mt-6 text-display-m font-light">
+                {l(D.superiore.title)}
+              </h2>
+            </Reveal>
+            <Reveal delay={150} className="lg:col-span-6 lg:col-start-7 lg:pt-24">
+              {D.superiore.body.map((p, i) => (
+                <p key={i} className={`text-lede text-ink-soft ${i ? 'mt-6' : ''}`}>
+                  {l(p)}
+                </p>
+              ))}
+            </Reveal>
+          </div>
+
+          <Reveal className="mt-16 md:mt-24">
+            <figure>
+              <ImageSlot id="ks-main" zoom="superiore" sizes="(min-width: 1400px) 1300px, 100vw" />
+              <figcaption className="mt-4 flex flex-col justify-between gap-3 text-sm text-ink-soft md:flex-row md:items-start">
+                <span className="max-w-2xl italic">{l(D.superiore.caption)}</span>
+                <a href={mediaUrl(imageSlots['ks-main'].src!)} target="_blank" rel="noopener noreferrer" className="btn-link shrink-0">
+                  {l(D.superiore.openFull)} <ArrowRight size={14} />
+                </a>
+              </figcaption>
+            </figure>
+          </Reveal>
+
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+            {D.superiore.details.map((d, i) => (
+              <Reveal as="li" key={d.slot} delay={i * 120} className={i === 0 ? 'md:col-span-2' : ''}>
+                <figure>
+                  <ImageSlot id={d.slot as ImageSlotId} zoom="superiore" ratio={i === 0 ? undefined : '16/9'} sizes={i === 0 ? '100vw' : '(min-width: 768px) 50vw, 100vw'} />
+                  <figcaption className="label mt-3 text-sun-deep">{l(d.title)}</figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </ul>
+
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+            {D.superiore.wide.map((d, i) => (
+              <Reveal as="li" key={d.slot} delay={i * 120}>
+                <figure>
+                  <ImageSlot id={d.slot as ImageSlotId} zoom="superiore" sizes="(min-width: 768px) 50vw, 100vw" />
+                  <figcaption className="label mt-3 text-sun-deep">{l(d.title)}</figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </ul>
+
+          <Reveal className="mt-20 border-t border-basalt/15 pt-12 text-center md:mt-28">
+            <p className="text-display-m font-light italic">{l(D.superiore.closing)}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── VII · The record ── */}
       <section className="surface-sun grain py-24 md:py-40">
         <div className="container-x">
           <Reveal>

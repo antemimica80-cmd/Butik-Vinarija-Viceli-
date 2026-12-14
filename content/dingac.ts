@@ -58,8 +58,47 @@ export const dingacPage = {
       hr: 'Brdo stoji između sela i vinograda. Vinogradari su prošli kroz njega.', // REVIEW
     },
   },
+  /**
+   * Owner, 14 Dec 2026 (change 16): the Austrian cadastre of 1836. All Vicelić vineyards on Dingač lie
+   * within the area marked "Dingac Superiore". Speak ONLY of Dingac Superiore — no other positions.
+   * The owner's EN/HR texts were not attached; this wording is ours, owner to approve.
+   */
+  superiore: {
+    label: { en: 'VI · Dingac Superiore', hr: 'VI · Dingac Superiore' },
+    year: '1836',
+    title: { en: 'Written on the map in 1836.', hr: 'Upisano na kartu 1836.' }, // REVIEW
+    body: [
+      {
+        en: 'In 1836 surveyors of the Austrian Empire mapped Pelješac parcel by parcel for the land cadastre. On the sheet for Pijavičino, a clerk wrote two words across our slope by hand: Dingac Superiore.',
+        hr: 'Godine 1836. geodeti Austrijskog Carstva izmjerili su Pelješac česticu po česticu za zemljišni katastar. Na listu za Pijavičino službenik je preko naše padine rukom upisao dvije riječi: Dingac Superiore.', // REVIEW
+      },
+      {
+        en: 'Every one of our vineyards on Dingač lies within that area. Already then, its parcels were coloured lilac and drawn with small vine symbols: recorded as vineyard.',
+        hr: 'Svi naši vinogradi na Dingaču nalaze se unutar tog područja. Već su tada njegove čestice obojene ljubičasto i ucrtane malim simbolima vinove loze: upisane kao vinograd.', // REVIEW
+      },
+      {
+        en: 'Nearly two centuries later, our family tends the same slope, vine by vine, by hand.',
+        hr: 'Gotovo dva stoljeća kasnije naša obitelj obrađuje istu padinu, trs po trs, rukama.', // REVIEW
+      },
+    ],
+    caption: {
+      en: 'Original Austrian cadastral maps of 1836, showing the historic vineyard plots of Dingac Superiore, marked in lilac with vine symbols.',
+      hr: 'Originalne austrijske katastarske karte iz 1836., s povijesnim vinogradarskim česticama Dingac Superiore, označenima ljubičasto sa simbolima vinove loze.', // REVIEW
+    },
+    details: [
+      { slot: 'ks-hand', title: { en: 'The name, in the surveyor’s hand', hr: 'Ime, rukom geodeta' } },
+      { slot: 'ks-vines', title: { en: 'Lilac parcels with vine symbols', hr: 'Ljubičaste čestice sa simbolima loze' } },
+      { slot: 'ks-piavicino', title: { en: 'Pijavičino, 1836', hr: 'Pijavičino, 1836.' } },
+    ],
+    wide: [
+      { slot: 'ks-area', title: { en: 'The vineyard slope of Dingac Superiore', hr: 'Vinogradarska padina Dingac Superiore' } },
+      { slot: 'ks-coast', title: { en: 'The sheet for Pijavičino and the coast', hr: 'List za Pijavičino i obalu' } },
+    ],
+    openFull: { en: 'Open the full map', hr: 'Otvori cijelu kartu' }, // REVIEW
+    closing: { en: 'Documented in 1836. Cultivated for generations.', hr: 'Zabilježeno 1836. Njegovano generacijama.' }, // REVIEW
+  },
   science: {
-    label: { en: 'VI · The record', hr: 'VI · Zapis' }, // REVIEW
+    label: { en: 'VII · The record', hr: 'VII · Zapis' }, // REVIEW
     title: { en: 'What the record shows.', hr: 'Što pokazuje zapis.' }, // REVIEW
     claims: ['ragusa-15c', 'bordeaux-19c', 'mirosevic-interview'] as ClaimId[],
   },
