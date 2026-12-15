@@ -5,7 +5,7 @@ import { shopCopy as S } from '@content/products';
 import type { Format } from '@content/products';
 import { Link } from '@/i18n/navigation';
 import { addToCart } from '@/lib/cart';
-import { fill, formatEur } from '@/lib/format';
+import { formatEur } from '@/lib/format';
 import { STATIC_PREVIEW } from '@/lib/static';
 
 /** Format picker + quantity + add to cart, with live stock. */
@@ -26,7 +26,7 @@ export function AddToCart({ formats, locale }: { formats: Format[]; locale: 'en'
   }, []);
 
   // How many of this format can still be bought, limited by the scarcest wine in it.
-  const available = stock ? Math.min(...Object.entries(format.bottles).map(([w, n]) => Math.floor((stock[w] ?? 0) / n))) : 99;
+  const available = Math.min(99, stock ? Math.min(...Object.entries(format.bottles).map(([w, n]) => Math.floor((stock[w] ?? 0) / n))) : 99);
   const soldOut = available < 1;
 
   return (
@@ -85,7 +85,7 @@ export function AddToCart({ formats, locale }: { formats: Format[]; locale: 'en'
         </button>
       </div>
       <div className="mt-3 flex min-h-6 items-center justify-between gap-4 text-sm" aria-live="polite">
-        <span className="text-ink-soft">{!soldOut && available <= 12 ? fill(l(S.left), { n: available }) : l(S.vatIncl)}</span>
+        <span className="text-ink-soft">{l(S.vatIncl)}</span>
         {added && (
           <Link href="/shop/cart" className="btn-link">
             {l(S.viewCart)} →

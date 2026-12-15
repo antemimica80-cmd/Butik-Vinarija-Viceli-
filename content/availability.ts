@@ -1,6 +1,6 @@
 /**
  * Booking rules shared by every experience. Per-experience seasons, days, slots
- * and capacity live in experiences.ts. PROPOSAL VALUES — confirm with the owner.
+ * and capacity live in experiences.ts. Confirmed by the owner, 15 Dec 2026.
  */
 export const availability = {
   timezone: 'Europe/Zagreb',
@@ -12,7 +12,7 @@ export const availability = {
   holdMinutes: 35,
   /** Whole days with no tastings (YYYY-MM-DD). Harvest days, holidays, family days. */
   blackoutDates: [
-    // TODO: owner to add, e.g. '2026-12-25'
+    // Owner to add later (15 Dec 2026). Single days and slots can also be blocked in /admin.
   ] as string[],
   /**
    * Whether all experiences share one pool of seats per time slot.
@@ -20,4 +20,6 @@ export const availability = {
    * The Vineyard Table can run at the same time).
    */
   sharedCapacity: false,
+  /** One shared calendar: every tasting is private and hosted by the owner (15 Dec 2026). */
+  exclusive: true,
 };

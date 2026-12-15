@@ -64,8 +64,8 @@ export const familyPage = {
         year: { en: 'Today', hr: 'Danas' },
         title: { en: 'A boutique winery. A family legacy.', hr: 'Butik vinarija. Obiteljsko nasljeđe.' }, // owner, Dec 2026; HR REVIEW
         text: {
-          en: 'Today, Vicelić is a family-owned boutique winery cultivating four hectares of certified organic vineyards and producing between 15,000 and 20,000 bottles annually. Three distinctive wines from one indigenous grape variety — Plavac Mali.',
-          hr: 'Danas je Vicelić obiteljska butik vinarija koja obrađuje četiri hektara ekološki certificiranih vinograda i proizvodi između 15.000 i 20.000 boca godišnje. Tri osebujna vina od jedne autohtone sorte — plavca malog.', // REVIEW
+          en: 'Today, Vicelić is a family-owned boutique winery cultivating four hectares of certified organic vineyards and producing between 15,000 and 20,000 bottles annually. Four distinctive wines from one indigenous grape variety — Plavac Mali.',
+          hr: 'Danas je Vicelić obiteljska butik vinarija koja obrađuje četiri hektara ekološki certificiranih vinograda i proizvodi između 15.000 i 20.000 boca godišnje. Četiri osebujna vina od jedne autohtone sorte — plavca malog.', // REVIEW
         },
       },
     ] as Beat[],

@@ -52,6 +52,14 @@ async function takenFor(q: Query, keys: string[]) {
   return taken;
 }
 
+async function takenOnDate(q: Query, date: string) {
+  const rows = await q<{ slot_key: string; n: number }>(
+    `SELECT slot_key, SUM(guests)::int AS n FROM bookings WHERE date = $1 AND ${LIVE} GROUP BY slot_key`,
+    [date],
+  );
+  return new Map(rows.map((r) => [r.slot_key, Number(r.n)]));
+}
+
 /** Blocked keys are either a whole date ('2026-10-11') or one slot ('vineyard-tasting|2026-10-11|11:00'). */
 async function blockedSet(q: Query, datePrefix: string) {
   const rows = await q<{ key: string }>(`SELECT key FROM blocked WHERE key LIKE $1`, [`%${datePrefix}%`]);
@@ -102,8 +110,9 @@ export async function createHold(input: HoldInput): Promise<{ ok: true; booking:
   const { tx } = await db();
 
   return tx(async (q) => {
-    await q(`SELECT pg_advisory_xact_lock(hashtext($1))`, [key]);
-    const taken = await takenFor(q, [key]);
+    // Exclusive calendar: lock the whole day and look at every booking on it.
+    await q(`SELECT pg_advisory_xact_lock(hashtext($1))`, [rules.exclusive ? `day|${date}` : key]);
+    const taken = rules.exclusive ? await takenOnDate(q, date) : await takenFor(q, [key]);
     const blocked = await blockedSet(q, date);
     const reason = checkBookable(exp, date, time, guests, { rules, now: new Date(), taken, blocked });
     if (reason) return { ok: false as const, reason };

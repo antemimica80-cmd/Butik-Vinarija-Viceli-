@@ -42,7 +42,7 @@ export default async function WinesPage({ params }: PageProps<'/[locale]/wines'>
       </section>
       <section className="surface-sun grain pb-20 md:pb-32">
         <div className="container-x">
-          <ul className="grid gap-px bg-basalt/15 md:grid-cols-3">
+          <ul className="grid gap-px bg-basalt/15 sm:grid-cols-2 lg:grid-cols-4">
             {products.map((p, i) => {
               const wine = wines.find((w) => w.slug === p.slug);
               const from = Math.min(...p.formats.map((f) => f.price));

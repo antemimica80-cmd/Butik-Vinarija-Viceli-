@@ -1,6 +1,6 @@
 /**
  * Copy for the Experience page, the booking widget, confirmations and emails.
- * Policies are PROPOSAL VALUES — confirm with the owner (see CONTENT_TODO.md).
+ * Policies confirmed by the owner, 15 Dec 2026.
  */
 type L = { en: string; hr: string };
 
@@ -256,15 +256,15 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Can we bring children?', hr: 'Možemo li povesti djecu?' }, // REVIEW
     a: {
-      en: 'Yes. Children are welcome and free of charge; they get grape juice from our own grapes. Please add them when you book so we set a place.',
-      hr: 'Da. Djeca su dobrodošla i ne plaćaju; dobivaju sok od našeg grožđa. Dodajte ih pri rezervaciji kako bismo pripremili mjesto.', // REVIEW
+      en: 'Yes. Children under 18 do not pay for the tasting; they get grape juice instead. Please add them when you book so we set a place.',
+      hr: 'Da. Djeca mlađa od 18 godina ne plaćaju degustaciju; za njih je sok od grožđa. Dodajte ih pri rezervaciji kako bismo pripremili mjesto.', // REVIEW
     },
   },
   {
     q: { en: 'Accessibility', hr: 'Pristupačnost' }, // REVIEW
     a: {
-      en: 'TODO: owner to describe step-free access to the terrace and the cellar, and whether the vineyard walk suits limited mobility.',
-      hr: 'TODO: vlasnik treba opisati pristup bez stepenica do terase i podruma te je li šetnja vinogradom prikladna za osobe smanjene pokretljivosti.',
+      en: 'We have two tasting terraces: one can be reached without steps, the other by stairs. Tell us when you book and we will adapt the tasting for guests with limited mobility.',
+      hr: 'Imamo dvije terase za degustacije: do jedne se dolazi bez stepenica, a do druge stepenicama. Javite nam pri rezervaciji i prilagodit ćemo degustaciju gostima smanjene pokretljivosti.', // REVIEW
     },
   },
   {
@@ -284,8 +284,8 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Getting here', hr: 'Kako doći' }, // REVIEW
     a: {
-      en: 'All tastings take place at Vicelić Grand Vineyard Dingač — not at the winery in Pijavičino. By car: about 1 h 15 min from Dubrovnik, about 2 h from Split. “Get directions on Google Maps” opens the exact location.',
-      hr: 'Sve degustacije održavaju se u vinogradu Vicelić Grand Vineyard Dingač — ne u vinariji u Pijavičinu. Automobilom: oko 1 h 15 min iz Dubrovnika, oko 2 h iz Splita. „Upute u Google kartama” otvaraju točnu lokaciju.', // REVIEW
+      en: 'All tastings take place at Vicelić Grand Vineyard Dingač — not at the winery in Pijavičino. By car: about 1 h 15 min from Dubrovnik, about 2 h from Split. “Get directions on Google Maps” opens the exact location. There is parking at the vineyard for two minibuses and two cars.',
+      hr: 'Sve degustacije održavaju se u vinogradu Vicelić Grand Vineyard Dingač — ne u vinariji u Pijavičinu. Automobilom: oko 1 h 15 min iz Dubrovnika, oko 2 h iz Splita. „Upute u Google kartama” otvaraju točnu lokaciju. Kod vinograda je parking za dva kombija i dva osobna automobila.', // REVIEW
     },
   },
   {

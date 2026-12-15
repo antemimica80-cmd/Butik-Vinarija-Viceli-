@@ -7,7 +7,9 @@ export const site = {
   nameEn: 'Vicelić Boutique Winery',
   nameHr: 'Butik vinarija Vicelić',
   legalName: 'OPG Mateo Vicelić',
-  oib: 'TODO', // TODO: OIB for imprint / invoices
+  oib: '41630406160', // owner, 15 Dec 2026
+  mibpg: '174617',
+  vatId: 'HR41630406160', // the OPG is in the VAT system
   winemaker: 'Mateo Vicelić',
   address: {
     street: 'Pijavičino 33',

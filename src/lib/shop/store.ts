@@ -1,7 +1,7 @@
 import 'server-only';
 import { randomBytes } from 'node:crypto';
 import { db } from '@/lib/db';
-import { initialStock } from '@content/products';
+import { initialStock, OPEN_STOCK } from '@content/products';
 import type { Priced } from './catalog';
 
 export type Address = { street: string; postal: string; city: string; country: string } | { pickup: true };
@@ -50,6 +50,13 @@ export async function getStock(): Promise<Record<string, number>> {
   const { query } = await db();
   const rows = await query<{ wine: string; bottles: number }>(`SELECT wine, bottles FROM stock`);
   return Object.fromEntries(rows.map((r) => [r.wine, Number(r.bottles)]));
+}
+
+/** Admin: switch a wine between Available and Sold Out (no counts are ever shown to buyers). */
+export async function setAvailable(wine: string, available: boolean) {
+  await ensureStock();
+  const { query } = await db();
+  await query(`UPDATE stock SET bottles = $2 WHERE wine = $1`, [wine, available ? OPEN_STOCK : 0]);
 }
 
 export function shortOf(bottles: Record<string, number>, stock: Record<string, number>) {

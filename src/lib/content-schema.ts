@@ -38,17 +38,22 @@ export const wineSchema = z.object({
   /** Optional different image for the dossier page. */
   dossierSlot: z.string().min(1).optional(),
   summary: localized,
+  /** Longer story paragraphs shown under the summary (e.g. how the wine is made, who planted it). */
+  story: z.array(localized).optional(),
   sheet: z.object({
     parcel: localized,
     soil: localized,
-    area: z.string(),
+    area: z.string().optional(),
     variety: z.string(),
-    rootstock: z.string(),
-    density: localized,
-    training: localized,
+    planted: z.string().optional(),
+    rootstock: z.string().optional(),
+    density: localized.optional(),
+    training: localized.optional(),
     harvest: localized,
     fermentation: localized,
     ageing: localized,
+    alcohol: z.string().optional(),
+    sugar: localized.optional(),
     bottles: z.number().int().positive(),
     /** Upper end when production varies with the vintage (shown as a range). */
     bottlesMax: z.number().int().positive().optional(),

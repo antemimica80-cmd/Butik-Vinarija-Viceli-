@@ -4,7 +4,8 @@ import { availability } from '@content/availability';
 import { listBlocked, listBookings, setBlocked } from '@/lib/booking/store';
 import { formatDate, todayIn } from '@/lib/booking/time';
 import { formatEur } from '@/lib/format';
-import { getStock, listOrders } from '@/lib/shop/store';
+import { getStock, listOrders, setAvailable } from '@/lib/shop/store';
+import { wines } from '@content/wines';
 import { addressLines } from '@/lib/shop/confirm';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +18,12 @@ async function block(form: FormData) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
   const key = exp && time ? `${exp}|${date}|${time}` : date;
   await setBlocked(key, true, String(form.get('reason') ?? ''));
+  revalidatePath('/admin');
+}
+
+async function toggleWine(form: FormData) {
+  'use server';
+  await setAvailable(String(form.get('wine')), form.get('available') === '1');
   revalidatePath('/admin');
 }
 
@@ -100,9 +107,20 @@ export default async function Admin() {
           <h2 className="text-display-s font-light" style={{ fontFamily: 'Georgia, serif' }}>
             Narudžbe
           </h2>
-          <p className="font-mono text-sm text-ink-soft">
-            Zalihe: {Object.entries(stock).map(([w, n]) => `${w} ${n}`).join(' · ')}
-          </p>
+          <div className="flex flex-wrap gap-2 text-sm">
+            {wines.map((w) => {
+              const on = (stock[w.slug] ?? 0) > 0;
+              return (
+                <form key={w.slug} action={toggleWine} className="flex items-center gap-2 border border-basalt/20 px-3 py-1.5">
+                  <input type="hidden" name="wine" value={w.slug} />
+                  <input type="hidden" name="available" value={on ? '0' : '1'} />
+                  <span>{w.name}:</span>
+                  <strong className={on ? '' : 'text-plavac'}>{on ? 'Dostupno' : 'Rasprodano'}</strong>
+                  <button type="submit" className="underline">{on ? 'označi rasprodano' : 'vrati u prodaju'}</button>
+                </form>
+              );
+            })}
+          </div>
         </div>
         {orders.length === 0 && <p className="mt-4 text-ink-soft">Nema plaćenih narudžbi.</p>}
         <div className="mt-4 overflow-x-auto">

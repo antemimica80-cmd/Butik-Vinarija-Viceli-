@@ -43,8 +43,8 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
       { h: { en: '3. Prices and payment', hr: '3. Cijene i plaćanje' } },
       {
         p: {
-          en: 'All prices are in euros and include VAT at 25%. Shipping is shown before you pay. Payment is taken by card, Apple Pay or Google Pay through Stripe; we never see or store your card details. A receipt/invoice is sent by email.',
-          hr: 'Sve cijene izražene su u eurima i uključuju PDV od 25 %. Trošak dostave prikazuje se prije plaćanja. Plaćanje se obavlja karticom, Apple Payem ili Google Payem putem Stripea; podatke o kartici nikada ne vidimo niti pohranjujemo. Račun šaljemo e-poštom.',
+          en: 'All prices are in euros and include VAT at 25% and delivery within Croatia. Payment is taken by card, Apple Pay or Google Pay through Stripe; we never see or store your card details. A receipt/invoice is sent by email.',
+          hr: 'Sve cijene izražene su u eurima i uključuju PDV od 25 % i dostavu unutar Hrvatske. Plaćanje se obavlja karticom, Apple Payem ili Google Payem putem Stripea; podatke o kartici nikada ne vidimo niti pohranjujemo. Račun šaljemo e-poštom.',
         },
       },
       { h: { en: '4. Tastings: booking and cancellation', hr: '4. Degustacije: rezervacija i otkazivanje' } },
@@ -63,8 +63,8 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
       { h: { en: '5. Wine orders and delivery', hr: '5. Narudžbe vina i dostava' } },
       {
         p: {
-          en: 'We ship within Croatia and to the EU countries listed at checkout. Orders to the United States, United Kingdom, Switzerland and Norway are handled by our partner shop (Craft Technology) under its own terms. Delivery times: TODO (courier to be confirmed). Collection at the estate is free.',
-          hr: 'Šaljemo unutar Hrvatske i u zemlje EU navedene pri plaćanju. Narudžbe za SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku obrađuje naš partnerski shop (Craft Technology) prema vlastitim uvjetima. Rokovi dostave: TODO (dostavna služba za potvrdu). Preuzimanje na imanju je besplatno.',
+          en: 'We ship within Croatia with DPD; delivery is included in the price. For other EU countries, write to us and we will arrange it. Orders to the United States, United Kingdom, Switzerland and Norway are handled by our partner shop (Craft Technology) under its own terms. Delivery times: TODO (to be set by the estate). Collection at the estate is free.',
+          hr: 'Unutar Hrvatske šaljemo putem DPD-a; dostava je uključena u cijenu. Za ostale zemlje EU pišite nam i dogovorit ćemo dostavu. Narudžbe za SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku obrađuje naš partnerski shop (Craft Technology) prema vlastitim uvjetima. Rokovi dostave: TODO (odredit će vinarija). Preuzimanje na imanju je besplatno.',
         },
       },
       { h: { en: '6. Right of withdrawal (wine orders)', hr: '6. Pravo na jednostrani raskid (narudžbe vina)' } },
@@ -192,8 +192,8 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
           { en: 'Legal form: family farm (obiteljsko poljoprivredno gospodarstvo, OPG)', hr: 'Pravni oblik: obiteljsko poljoprivredno gospodarstvo (OPG)' },
           { en: `Address: ${a.street}, ${a.postalCode} ${a.city}, Croatia`, hr: `Adresa: ${a.street}, ${a.postalCode} ${a.city}, Hrvatska` },
           { en: `OIB: ${site.oib}`, hr: `OIB: ${site.oib}` },
-          { en: 'MIBPG (farm ID): TODO', hr: 'MIBPG: TODO' },
-          { en: 'VAT ID: TODO', hr: 'PDV ID: TODO' },
+          { en: `MIBPG (farm ID): ${site.mibpg}`, hr: `MIBPG: ${site.mibpg}` },
+          { en: `VAT ID: ${site.vatId}`, hr: `PDV ID: ${site.vatId}` },
           { en: `Responsible person: ${site.winemaker}`, hr: `Odgovorna osoba: ${site.winemaker}` },
           { en: `Contact: ${site.email} · ${site.phone}`, hr: `Kontakt: ${site.email} · ${site.phone}` },
           { en: 'Organic production (Regulation (EU) 2018/848): control body HR-EKO-04, Biotechnicon Poduzetnički centar d.o.o., Zagreb', hr: 'Ekološka proizvodnja (Uredba (EU) 2018/848): kontrolno tijelo HR-EKO-04, Biotechnicon Poduzetnički centar d.o.o., Zagreb' }, // REVIEW

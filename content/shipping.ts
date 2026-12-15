@@ -1,5 +1,6 @@
 /**
- * Shipping zones. PROPOSAL VALUES — confirm rates with the owner and the courier.
+ * Shipping zones (owner, 15 Dec 2026): delivery is included in the bottle price; courier DPD.
+ * Delivery times and the maximum bottles per order are still to be set by the owner.
  *
  * ⚠ EU: selling wine to consumers in other EU countries means excise duty is due in
  * the buyer's country, usually through a tax representative. Switch the EU zone off
@@ -23,18 +24,19 @@ export const zones: Zone[] = [
     enabled: true,
     name: { en: 'Croatia', hr: 'Hrvatska' },
     countries: ['HR'],
-    rate: 7,
-    freeFromBottles: 6,
-    maxBottles: 36,
+    rate: 0,
+    freeFromBottles: null,
+    maxBottles: 60, // TODO: owner to set the maximum per order
   },
   {
     id: 'eu',
-    enabled: true,
+    // Off until the excise / tax formalities for EU consumer sales are checked (owner, 15 Dec 2026).
+    enabled: false,
     name: { en: 'European Union', hr: 'Europska unija' },
     countries: ['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'],
-    rate: 25,
+    rate: 0,
     freeFromBottles: null,
-    maxBottles: 18,
+    maxBottles: 60,
   },
   {
     id: 'pickup',

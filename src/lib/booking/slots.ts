@@ -3,6 +3,7 @@
  * seats already taken and the admin-blocked slots, what can a guest book?
  */
 import type { Experience } from '@/lib/content-schema';
+import { experiences as allExperiences } from '@content/experiences';
 import { addDays, dayOfWeek, daysInMonth, inSeason, todayIn, zonedToUtc } from './time';
 
 export type Rules = {
@@ -11,6 +12,12 @@ export type Rules = {
   maxAdvanceDays: number;
   blackoutDates: string[];
   sharedCapacity: boolean;
+  /**
+   * One private group at a time across ALL experiences (owner, 15 Dec 2026: every tasting is
+   * private and hosted by him, one shared calendar). A booked slot is full, and any slot of any
+   * experience whose time overlaps it is full too.
+   */
+  exclusive?: boolean;
 };
 
 export type SlotStatus = 'open' | 'full' | 'past' | 'blocked';
@@ -50,6 +57,7 @@ export function dayAvailability(exp: Experience, date: string, ctx: Ctx): Day {
     if (start < earliest) return { time, status: 'past', remaining: 0 };
     if (ctx.blocked.has(slotKey(exp.slug, date, time))) return { time, status: 'blocked', remaining: 0 };
     const taken = ctx.taken.get(slotKey(exp.slug, date, time, rules.sharedCapacity)) ?? 0;
+    if (rules.exclusive && clashes(exp, date, time, ctx)) return { time, status: 'full', remaining: 0 };
     const remaining = Math.max(0, Math.min(capacity - taken, exp.maxGuests));
     return { time, status: remaining >= exp.minGuests ? 'open' : 'full', remaining };
   });
@@ -57,6 +65,25 @@ export function dayAvailability(exp: Experience, date: string, ctx: Ctx): Day {
   const bookable = slots.filter((s) => s.status !== 'past');
   if (bookable.length === 0) return { date, status: 'closed', slots };
   return { date, status: bookable.some((s) => s.status === 'open') ? 'open' : 'full', slots };
+}
+
+/** Exclusive calendar: does any live booking (this or another experience) overlap this slot? */
+function clashes(exp: Experience, date: string, time: string, ctx: Ctx) {
+  const { timezone } = ctx.rules;
+  const start = zonedToUtc(date, time, timezone).getTime();
+  const end = start + exp.durationMinutes * 60_000;
+  const list = allExperiences.some((e) => e.slug === exp.slug) ? allExperiences : [...allExperiences, exp];
+  for (const other of list) {
+    for (const season of other.seasons) {
+      for (const t of season.slots) {
+        if ((ctx.taken.get(slotKey(other.slug, date, t)) ?? 0) <= 0) continue;
+        const s2 = zonedToUtc(date, t, timezone).getTime();
+        const e2 = s2 + other.durationMinutes * 60_000;
+        if (s2 < end && start < e2) return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function monthAvailability(exp: Experience, month: string, ctx: Ctx): Day[] {

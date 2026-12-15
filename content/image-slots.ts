@@ -794,6 +794,18 @@ export const imageSlots = {
     },
     src: '/media/katastar/katastar-1836-peljesac.jpg',
   },
+  'bottle-selekcija': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'cellar',
+    shot: 'Dingač Selekcija bottle, packshot (owner to send the photo).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A bottle of Vicelić Dingač Selekcija.',
+      hr: 'Boca Vicelić Dingač Selekcija.', // REVIEW
+    },
+    src: null,
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;

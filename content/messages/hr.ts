@@ -80,7 +80,7 @@ const hr: Messages = {
     experience: { eyebrow: 'Degustacije', title: 'Iskustvo' }, // REVIEW
     dingac: { eyebrow: 'Grand cru Jadrana', title: 'Dingač' }, // REVIEW
     family: { eyebrow: 'Dingač · Pelješac', title: 'Obitelj' },
-    wines: { eyebrow: 'Tri vina', title: 'Vina' },
+    wines: { eyebrow: 'Četiri vina', title: 'Vina' },
     shop: { eyebrow: 'Boce', title: 'Trgovina' },
     visit: { eyebrow: 'Dingač, Pelješac', title: 'Posjet' },
     legal: { eyebrow: 'Pravno', title: 'Pravne informacije' },

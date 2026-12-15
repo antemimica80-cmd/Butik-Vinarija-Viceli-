@@ -71,7 +71,7 @@ export const home = {
       href: '/wines',
       slot: 'three-wines',
       eyebrow: { en: 'Wines', hr: 'Vina' },
-      title: { en: 'Three wines. One grape.', hr: 'Tri vina. Jedna sorta.' }, // REVIEW
+      title: { en: 'Four wines. One grape.', hr: 'Četiri vina. Jedna sorta.' }, // REVIEW
       cta: { en: 'Shop the wines', hr: 'Kupite vina' }, // REVIEW
     },
     {

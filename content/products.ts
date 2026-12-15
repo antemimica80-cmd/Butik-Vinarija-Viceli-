@@ -5,22 +5,23 @@
  */
 type L = { en: string; hr: string };
 
-/** Bottle prices confirmed by the owner (Dec 2026). */
+/** Retail prices confirmed by the owner (15 Dec 2026): VAT and delivery included. */
 export const proposalPrices = false;
 
 /** Price of one bottle, per wine. */
 export const bottlePrice: Record<string, number> = {
-  dingac: 30,
-  'plavac-mali': 15,
-  'opolo-rose': 15,
+  dingac: 35,
+  'plavac-mali': 18,
+  'opolo-rose': 18,
+  'dingac-selekcija': 65,
 };
 
-/** Bottles in stock at launch, per wine. TODO: owner to supply real counts. */
-export const initialStock: Record<string, number> = {
-  dingac: 600,
-  'plavac-mali': 300,
-  'opolo-rose': 240,
-};
+/**
+ * Availability, not stock counts (owner, 15 Dec 2026: never show how many bottles are left).
+ * Each wine is either Available (OPEN_STOCK bottles) or Sold Out (0), switched in /admin.
+ */
+export const OPEN_STOCK = 10000;
+export const initialStock: Record<string, number> = Object.fromEntries(Object.keys(bottlePrice).map((w) => [w, OPEN_STOCK]));
 
 export type Format = { sku: string; label: L; bottles: Record<string, number>; price: number };
 export type Product = {
@@ -45,12 +46,12 @@ export const shopCopy = {
   eyebrow: { en: 'Shop', hr: 'Trgovina' },
   title: { en: 'From the cellar, to your table.', hr: 'Iz podruma, na vaš stol.' }, // REVIEW
   lede: {
-    en: 'Bottles and cases, shipped from the estate across Croatia and the EU.',
-    hr: 'Boce i kutije, šaljemo s imanja diljem Hrvatske i EU.', // REVIEW
+    en: 'Any number of bottles, mixed as you like. Delivery across Croatia is included in the price.',
+    hr: 'Bilo koji broj boca, kombinirajte po želji. Dostava diljem Hrvatske uključena je u cijenu.', // REVIEW
   },
   proposal: { en: 'Proposal prices — to be confirmed by the estate.', hr: 'Predložene cijene — potvrđuje vinarija.' },
   from: { en: 'from', hr: 'od' },
-  vatIncl: { en: 'incl. VAT', hr: 's PDV-om' },
+  vatIncl: { en: 'incl. VAT and delivery in Croatia', hr: 's PDV-om i dostavom po Hrvatskoj' }, // REVIEW
   format: { en: 'Format', hr: 'Pakiranje' },
   quantity: { en: 'Quantity', hr: 'Količina' },
   add: { en: 'Add to cart', hr: 'Dodaj u košaricu' },
@@ -61,8 +62,8 @@ export const shopCopy = {
   dossier: { en: 'Read the dossier', hr: 'Pročitajte dosje' },
   giftEyebrow: { en: 'Gift', hr: 'Poklon' },
   shipsTo: {
-    en: 'We ship directly across Croatia and the European Union. United States, United Kingdom, Switzerland and Norway: through our partner shop.',
-    hr: 'Šaljemo izravno diljem Hrvatske i Europske unije. SAD, Ujedinjeno Kraljevstvo, Švicarska i Norveška: putem našeg partnerskog shopa.', // REVIEW
+    en: 'Free delivery across Croatia, or collect at the estate. Other EU countries: write to us and we will arrange it. United States, United Kingdom, Switzerland and Norway: through our partner shop.',
+    hr: 'Besplatna dostava diljem Hrvatske ili preuzimanje na imanju. Ostale zemlje EU: pišite nam i dogovorit ćemo dostavu. SAD, Ujedinjeno Kraljevstvo, Švicarska i Norveška: putem našeg partnerskog shopa.', // REVIEW
   },
   exportShop: {
     eyebrow: { en: 'Outside the EU', hr: 'Izvan EU' },
@@ -117,10 +118,10 @@ export const shopCopy = {
     pay: { en: 'Pay {total} securely', hr: 'Platite {total} sigurno' },
     paying: { en: 'Opening secure payment…', hr: 'Otvaramo sigurno plaćanje…' },
     notAvailable: {
-      en: 'We cannot ship wine to the United States or outside the EU. Visit us on Pelješac, or ask about export through an importer.',
-      hr: 'Vino ne možemo slati u SAD ni izvan EU. Posjetite nas na Pelješcu ili pitajte za izvoz preko uvoznika.', // REVIEW
+      en: 'For delivery to other EU countries, write to us (mvicelic@gmail.com or WhatsApp +385 95 396 8114) and we will arrange it.',
+      hr: 'Za dostavu u ostale zemlje EU pišite nam (mvicelic@gmail.com ili WhatsApp +385 95 396 8114) i dogovorit ćemo dostavu.', // REVIEW
     },
-    other: { en: 'Other country (not available)', hr: 'Druga država (nije dostupno)' },
+    other: { en: 'Other EU country — write to us', hr: 'Druga država EU — pišite nam' }, // REVIEW
     errors: {
       out_of_stock: { en: 'Some bottles just sold out. Please check your cart.', hr: 'Dio boca upravo je rasprodan. Provjerite košaricu.' }, // REVIEW
       zone: { en: 'We cannot ship to that country.', hr: 'U tu državu ne možemo slati.' },

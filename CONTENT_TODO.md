@@ -123,3 +123,23 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - ✅ Change 14 (12 Dec 2026): Family page "A piece of our history. Over a century old." — Mato Vicelić's business card. Owner chose the box photo only (14 Dec 2026); EN text approved. Added: winemaker, landowner, wine merchant; exports to Vienna and Prague — EN wording ours, owner to approve (no EN text was attached)
 - ✅ Change 15 (12 Dec 2026): Wine Experience "Arrive in extraordinary style." — helicopter arrivals, WhatsApp enquiry, prior arrangement only; full-width aerial film (content/helicopter.ts → video)
 - ✅ Change 16 (14 Dec 2026): Dingač page 'VI · Dingac Superiore' — Austrian cadastre 1836 (3 maps + 3 details, zoom, full map link). 🟡 EN/HR text is ours (owner's texts were not attached); the 'present-day cadastre' image he mentions was not attached either
+
+## Owner's answers, 15 Dec 2026 (mail "Re: Web Vicelić – što još treba da ga završimo") — applied
+- ✅ Vintages: Dingač Superiore 2022, Plavac Mali 2025, Opolo Rosé 2025. Positions: Dingač Superiore; Sut Andrija (Plavac Mali + Rosé, same vineyard)
+- ✅ Technical data (alcohol, planting year, ageing, residual sugar) per the owner; rest to be confirmed before launch
+- ✅ Food pairings approved
+- ✅ Fourth wine: Dingač Selekcija (65 €, ~500 bottles/yr, limited, count never shown). 🔴 Photos + current vintage to come; sweetness category after analysis
+- ✅ The Dingač wine is now named "Dingač Superiore" (modern expression) vs Dingač Selekcija (traditional)
+- ✅ Prices incl. VAT and delivery: 35 / 18 / 18 / 65 €. Any number of bottles, any mix (no cases). No pack discounts
+- ✅ Availability instead of stock: Available / Sold Out per wine, switched in /admin; counts never shown
+- ✅ Courier DPD. 🟡 Delivery times and max bottles per order to be set (limit 60 for now)
+- ✅ EU zone switched OFF until excise/tax formalities are checked; cart says "write to us" for other EU countries
+- ✅ Pickup at the estate on. 🟡 Pickup instructions to follow
+- ✅ Tastings: Vineyard Tasting 75 €, 90 min, 1–30, 11:00 / 14:00 / 17:30 / 19:30 daily Apr–Oct; Vineyard Table 150 €, 120 min, 2–15, 13:00 / 19:00; Nov–Mar on request. 🟡 Winter location of the Vineyard Table to be set
+- ✅ One shared private calendar: a booking makes its slot full and blocks any overlapping slot of the other tasting
+- ✅ Cancellation 48 h, children under 18 free (grape juice), 12 h lead time, 270 days ahead — confirmed. Blocking days/slots in /admin. 🟡 Dates to follow
+- ✅ FAQ: accessibility (two terraces, one step-free) and parking (2 minibuses + 2 cars)
+- ✅ Trade enquiries answered by the owner within one working day
+- 🔴 At deploy: WINERY_NOTIFY_EMAIL=mvicelic@gmail.com
+- ✅ Imprint: OIB 41630406160, MIBPG 174617, VAT ID HR41630406160 (OPG in the VAT system). IBAN received but NOT published (not required on the site)
+- 🔴 Fiscalisation of card payments, record retention and the legal texts — with the accountant / lawyer before launch

@@ -1,8 +1,8 @@
 /**
  * Tasting experiences — the estate's two "Wine, vineyard and food pairing" selections
  * (owner's document "Vicelić vineyard tasting selections", 2025). Names, prices (VAT incl.),
- * durations, wines and pairings are the owner's. Guest numbers, times, seasons and the
- * child policy are still PROPOSAL VALUES (proposalValues: true) — see CONTENT_TODO.md.
+ * durations, wines and pairings are the owner's. Prices, guest numbers, times, seasons and the
+ * child policy confirmed by the owner on 15 Dec 2026. Winter: on request (location to be set).
  *
  * days: 0 = Sunday … 6 = Saturday. Seasons are MM-DD ranges and may wrap the new year.
  */
@@ -39,19 +39,19 @@ export const experiences = [
       { en: 'Private, hosted by the winemaker himself', hr: 'Privatno, uz samog vinara' }, // REVIEW
     ],
     minGuests: 1,
-    maxGuests: 12,
-    pricePerPerson: 70,
+    maxGuests: 30,
+    pricePerPerson: 75,
     childPolicy: {
-      en: 'Children welcome. Grape juice for them, free of charge.',
-      hr: 'Djeca su dobrodošla. Za njih sok od grožđa, besplatno.', // REVIEW
+      en: 'Children under 18 come free, with grape juice for them.',
+      hr: 'Djeca mlađa od 18 godina ne plaćaju; za njih je sok od grožđa.', // REVIEW
     },
     depositPercent: 100,
     languages: ['en', 'hr'],
     seasons: [
-      { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['11:00', '14:00', '17:30'], onRequestOnly: false },
+      { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['11:00', '14:00', '17:30', '19:30'], onRequestOnly: false },
       { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['12:00'], onRequestOnly: true },
     ],
-    capacityPerSlot: 12,
+    capacityPerSlot: 30,
     pairings: [
       { wine: { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' }, food: { en: 'with bread', hr: 's kruhom' } },
       { wine: { en: 'Opolo Rosé 2024', hr: 'Opolo rosé 2024' }, food: { en: 'anchovies and olives', hr: 'inćuni i masline' } },
@@ -61,7 +61,7 @@ export const experiences = [
     ],
     imageSlot: 'tasting-table',
     gallery: ['guests-couple', 'dingac-2021-stone', 'vineyard-blue-sea'],
-    proposalValues: true,
+    proposalValues: false,
   },
   {
     slug: 'vineyard-table',
@@ -89,11 +89,11 @@ export const experiences = [
       { en: 'Private, hosted by the winemaker himself', hr: 'Privatno, uz samog vinara' }, // REVIEW
     ],
     minGuests: 2,
-    maxGuests: 8,
+    maxGuests: 15,
     pricePerPerson: 150,
     childPolicy: {
-      en: 'Children welcome. Grape juice for them, free of charge.',
-      hr: 'Djeca su dobrodošla. Za njih sok od grožđa, besplatno.', // REVIEW
+      en: 'Children under 18 come free, with grape juice for them.',
+      hr: 'Djeca mlađa od 18 godina ne plaćaju; za njih je sok od grožđa.', // REVIEW
     },
     depositPercent: 100,
     languages: ['en', 'hr'],
@@ -101,7 +101,7 @@ export const experiences = [
       { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['13:00', '19:00'], onRequestOnly: false },
       { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['13:00'], onRequestOnly: true },
     ],
-    capacityPerSlot: 8,
+    capacityPerSlot: 15,
     pairings: [
       { wine: { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' }, food: { en: 'with bread', hr: 's kruhom' } },
       { wine: { en: 'Opolo Rosé 2024', hr: 'Opolo rosé 2024' }, food: { en: 'wild oysters', hr: 'divlje kamenice' } },
@@ -111,7 +111,7 @@ export const experiences = [
     ],
     imageSlot: 'vineyard-tasting',
     gallery: ['mateo-decanting', 'tasting-table-sun', 'private-pour', 'pouring-wine', 'terrace-swing', 'rose-toast-swing'],
-    proposalValues: true,
+    proposalValues: false,
   },
 ] satisfies Experience[];
 

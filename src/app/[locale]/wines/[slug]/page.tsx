@@ -60,18 +60,22 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
     return s === 'TBD' ? tbd : s;
   };
 
-  const sheet: [keyof typeof W.fields, string | L][] = [
+  const sheetRows: [keyof typeof W.fields, string | L | undefined][] = [
     ['parcel', w.sheet.parcel],
     ['soil', w.sheet.soil],
-    ['area', w.sheet.area],
+    ['area', 'area' in w.sheet ? w.sheet.area : undefined],
     ['variety', w.sheet.variety],
-    ['rootstock', w.sheet.rootstock],
-    ['density', w.sheet.density],
-    ['training', w.sheet.training],
+    ['planted', 'planted' in w.sheet ? w.sheet.planted : undefined],
+    ['rootstock', 'rootstock' in w.sheet ? w.sheet.rootstock : undefined],
+    ['density', 'density' in w.sheet ? w.sheet.density : undefined],
+    ['training', 'training' in w.sheet ? w.sheet.training : undefined],
     ['harvest', w.sheet.harvest],
     ['fermentation', w.sheet.fermentation],
     ['ageing', w.sheet.ageing],
+    ['alcohol', 'alcohol' in w.sheet ? w.sheet.alcohol : undefined],
+    ['sugar', 'sugar' in w.sheet ? w.sheet.sugar : undefined],
   ];
+  const sheet = sheetRows.filter((r): r is [keyof typeof W.fields, string | L] => r[1] !== undefined);
   const serve: [keyof typeof W.fields, string | L][] = [
     ['glass', w.serve.glass],
     ['temperature', w.serve.temperature],
@@ -114,6 +118,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
                 <p className="font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
                   {l(W.vintage)}: {w.vintage === 'TBD' ? tbd : w.vintage}
                 </p>
+                {w.slug === 'dingac-selekcija' && <p className="label mt-2 text-sun-deep">{l(W.limited)}</p>}
                 <div className="mt-6">
                   <AddToCart formats={product.formats} locale={locale} />
                 </div>
@@ -132,6 +137,12 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
               <p className="label text-sun-deep">{l(w.style)}</p>
               <h1 className="mt-5 text-display-xl font-light">{w.name}</h1>
               <p className="mt-8 max-w-2xl text-lede text-ink-soft">{l(w.summary)}</p>
+              {'story' in w &&
+                w.story?.map((p, i) => (
+                  <p key={i} className="mt-5 max-w-2xl text-ink-soft">
+                    {l(p)}
+                  </p>
+                ))}
               <p className="mt-6 font-mono text-xs tracking-[0.1em] text-ink-soft uppercase">{l(certified ? W.method : W.methodUncertified)}</p>
             </Reveal>
 

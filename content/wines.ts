@@ -1,24 +1,31 @@
 /**
- * The three wines. Technical data from vicelic.hr — the owner should check it against the labels.
- * Prices and vintages are TBD (see CONTENT_TODO.md).
+ * The four wines. Vintages, positions and technical data from the owner (15 Dec 2026);
+ * anything still unconfirmed stays as it was on vicelic.hr. All wines certified organic since 2017.
  */
 import type { Wine } from '../src/lib/content-schema';
 
 export const wines = [
   {
     slug: 'dingac',
-    name: 'Dingač',
-    style: { en: 'Red · Dingač PDO', hr: 'Crno · ZOI Dingač' }, // REVIEW
-    vintage: 'TBD',
-    price: 'TBD',
+    name: 'Dingač Superiore',
+    style: { en: 'Red · Dingač PDO · the modern expression', hr: 'Crno · ZOI Dingač · moderni izraz' }, // REVIEW
+    vintage: 2022,
+    price: 35,
     bottleSlot: 'bottle-dingac',
     dossierSlot: 'dossier-dingac',
     summary: {
-      en: 'The estate wine, certified organic. Old gobelet vines on shallow red soil and white stone, above the sea.',
-      hr: 'Vino imanja, ekološki certificirano. Stari trsovi u gobeletu na plitkoj crvenici i bijelom kamenu, iznad mora.', // REVIEW
+      en: 'The modern expression of traditional Dingač. Elegant, complex and easy to drink, with a creamy texture — and the authentic character of the position kept intact.',
+      hr: 'Moderan izraz tradicionalnog Dingača. Elegantno, kompleksno i pitko vino kremaste teksture, uz očuvan autentičan karakter položaja.', // REVIEW
     },
+    // Owner, 15 Dec 2026.
+    story: [
+      {
+        en: 'We make it with today’s tools — stainless-steel tanks and temperature-controlled fermentation — so that the fruit and the place speak clearly. The grapes come from our vineyards within the historic position of Dingac Superiore, named on the Austrian cadastre of 1836.',
+        hr: 'Radimo ga uz današnju tehnologiju — inox tankove i kontrolu temperature fermentacije — kako bi voće i položaj jasno progovorili. Grožđe dolazi iz naših vinograda unutar povijesnog položaja Dingac Superiore, upisanog u austrijski katastar iz 1836.', // REVIEW
+      },
+    ],
     sheet: {
-      parcel: { en: 'Dingač', hr: 'Dingač' },
+      parcel: { en: 'Dingač Superiore', hr: 'Dingač Superiore' },
       soil: { en: 'Red, shallow, stony', hr: 'Crvenica, plitka, kamenita' }, // REVIEW
       area: '4 ha', // owner, Dec 2026: four hectares
       variety: 'Plavac Mali',
@@ -27,13 +34,14 @@ export const wines = [
       training: { en: 'En gobelet', hr: 'Gobelet' },
       harvest: { en: 'By hand, with selection', hr: 'Ručna berba i selekcija' }, // REVIEW
       fermentation: {
-        en: 'Stainless steel, temperature-controlled. Wild yeast.',
-        hr: 'Inox, uz kontrolu temperature. Divlji kvasci.', // REVIEW
+        en: 'Spontaneous, with natural yeasts. Stainless steel, temperature-controlled.',
+        hr: 'Spontana, na prirodnim kvascima. Inox, uz kontrolu temperature.', // REVIEW
       },
       ageing: {
-        en: '14–18 months in 225 L barriques, French and American oak, 50% new, 50% used',
-        hr: '14–18 mjeseci u barrique bačvama od 225 L, francuski i američki hrast, 50 % novih, 50 % korištenih', // REVIEW
+        en: '14–18 months in 225 L French and American oak barrels, about 50% new',
+        hr: '14–18 mjeseci u bačvama od 225 L, francuski i američki hrast, oko 50 % novih', // REVIEW
       },
+      sugar: { en: 'About 2 g/L', hr: 'Oko 2 g/L' },
       bottles: 10000, // owner, Dec 2026: 10,000–15,000 depending on the vintage
       bottlesMax: 15000,
     },
@@ -56,8 +64,8 @@ export const wines = [
     slug: 'plavac-mali',
     name: 'Plavac Mali',
     style: { en: 'Red', hr: 'Crno' },
-    vintage: 'TBD',
-    price: 'TBD',
+    vintage: 2025,
+    price: 18,
     bottleSlot: 'bottle-plavac',
     dossierSlot: 'dossier-plavac',
     summary: {
@@ -65,19 +73,21 @@ export const wines = [
       hr: 'Lagano, gotovo prozirno. Terroir u najizravnijem obliku. Poslužite lagano rashlađeno.', // REVIEW
     },
     sheet: {
-      parcel: { en: 'TBD', hr: 'TBD' }, // TODO: parcel name
-      soil: { en: 'Red, deep, little stone', hr: 'Crvenica, duboka, malo kamena' }, // REVIEW
+      parcel: { en: 'Sut Andrija', hr: 'Sut Andrija' },
+      soil: { en: 'Deep red soil (terra rossa)', hr: 'Duboka crvenica' }, // REVIEW
       area: '1 ha',
       variety: 'Plavac Mali',
+      planted: '2008',
       rootstock: 'Richter 110',
       density: { en: '10,000 vines/ha', hr: '10.000 trsova/ha' }, // REVIEW
       training: { en: 'En gobelet', hr: 'Gobelet' },
       harvest: { en: 'By hand', hr: 'Ručna berba' },
-      fermentation: { en: 'Wild yeast', hr: 'Divlji kvasci' },
+      fermentation: { en: 'Spontaneous, with natural yeasts', hr: 'Spontana, na prirodnim kvascima' }, // REVIEW
       ageing: {
-        en: '10–12 months in used French and American oak',
-        hr: '10–12 mjeseci u korištenim bačvama od francuskog i američkog hrasta', // REVIEW
+        en: '10–12 months in used 225 L oak barrels',
+        hr: '10–12 mjeseci u korištenim hrastovim bačvama od 225 L', // REVIEW
       },
+      alcohol: '13%',
       bottles: 3500,
     },
     tasting: {
@@ -98,25 +108,27 @@ export const wines = [
     slug: 'opolo-rose',
     name: 'Opolo Rosé',
     style: { en: 'Rosé', hr: 'Rosé' },
-    vintage: 'TBD',
-    price: 'TBD',
+    vintage: 2025,
+    price: 18,
     bottleSlot: 'bottle-rose',
     dossierSlot: 'dossier-rose',
     summary: {
-      en: 'Plavac Mali, pale and dry. Limestone terraces, a short time on the skins.',
-      hr: 'Plavac mali, blijed i suh. Vapnenačke terase, kratka maceracija.', // REVIEW
+      en: 'Plavac Mali, pale and dry. From the same vineyard as our Plavac Mali, a short time on the skins.',
+      hr: 'Plavac mali, blijed i suh. Iz istog vinograda kao naš Plavac mali, uz kratku maceraciju.', // REVIEW
     },
     sheet: {
-      parcel: { en: 'TBD', hr: 'TBD' }, // TODO: parcel name
-      soil: { en: 'Limestone and terra rossa, well drained', hr: 'Vapnenac i crvenica, dobro drenirano' }, // REVIEW
-      area: '0.8 ha',
+      // Owner, 15 Dec 2026: same vineyard and vineyard data as the Plavac Mali.
+      parcel: { en: 'Sut Andrija', hr: 'Sut Andrija' },
+      soil: { en: 'Deep red soil (terra rossa)', hr: 'Duboka crvenica' }, // REVIEW
       variety: 'Plavac Mali',
+      planted: '2008',
       rootstock: 'Richter 110',
-      density: { en: '9,000 vines/ha', hr: '9.000 trsova/ha' }, // REVIEW
+      density: { en: '10,000 vines/ha', hr: '10.000 trsova/ha' }, // REVIEW
       training: { en: 'En gobelet', hr: 'Gobelet' },
       harvest: { en: 'By hand', hr: 'Ručna berba' },
-      fermentation: { en: 'Wild yeast. Short skin contact.', hr: 'Divlji kvasci. Kratka maceracija.' }, // REVIEW
-      ageing: { en: '4–6 months on fine lees in steel', hr: '4–6 mjeseci na finom talogu u inoxu' }, // REVIEW
+      fermentation: { en: 'Natural yeasts. Short skin contact.', hr: 'Prirodni kvasci. Kratka maceracija.' }, // REVIEW
+      ageing: { en: '4–6 months on fine lees in steel', hr: '4–6 mjeseci na finom talogu u inoxu' }, // REVIEW — not yet confirmed by the owner
+      alcohol: '12.8%',
       bottles: 2500,
     },
     tasting: {
@@ -133,6 +145,63 @@ export const wines = [
       ageing: { en: 'Drink young', hr: 'Piti mlado' }, // REVIEW
     },
   },
+  {
+    // Owner, 15 Dec 2026: the fourth wine. 65 € incl. VAT and delivery, about 500 bottles a year, limited.
+    // Never show how many bottles are left. Photos and the current vintage to follow.
+    slug: 'dingac-selekcija',
+    name: 'Dingač Selekcija',
+    style: { en: 'Red · Dingač PDO · the traditional expression', hr: 'Crno · ZOI Dingač · tradicionalni izraz' }, // REVIEW
+    vintage: 'TBD',
+    price: 65,
+    bottleSlot: 'bottle-selekcija',
+    summary: {
+      en: 'Dingač as my great-grandfather made it. Traditional and rustic, from our oldest vineyard in the heart of Dingac Superiore.',
+      hr: 'Dingač kakav je radio moj pradjed. Tradicionalan i rustikalan, iz našeg najstarijeg vinograda u srcu Dingača Superiore.', // REVIEW
+    },
+    story: [
+      {
+        en: 'The grapes come from the vineyard my great-grandfather planted some 120 to 130 years ago — the oldest we have, in the heart of Dingac Superiore.',
+        hr: 'Grožđe dolazi iz vinograda koji je moj pradjed posadio prije otprilike 120 do 130 godina — našeg najstarijeg, u srcu Dingača Superiore.', // REVIEW
+      },
+      {
+        en: 'We make it the way it was made in our family then: the wine ferments on its own, with natural yeasts, in large vessels and without temperature control, then rests two years in used barrique barrels. It reaches about 17% alcohol by itself and keeps around 10 g/L of residual sugar.',
+        hr: 'Radimo ga onako kako se u našoj obitelji nekad radilo: vino spontano fermentira na prirodnim kvascima, u velikim posudama i bez kontrole temperature, a zatim dvije godine odležava u korištenim barrique bačvama. Samo od sebe dosegne oko 17 % alkohola i zadrži oko 10 g/L ostatka šećera.', // REVIEW
+      },
+      {
+        en: 'It is the wine that keeps our family’s old way of making Dingač alive — and the one closest to him. About 500 bottles a year; availability is limited.',
+        hr: 'To je vino koje u našoj obitelji čuva stari način proizvodnje Dingača — i ono koje nas najviše veže uz njega. Oko 500 boca godišnje; dostupnost je ograničena.', // REVIEW
+      },
+    ],
+    sheet: {
+      parcel: { en: 'Dingač Superiore — our oldest vineyard', hr: 'Dingač Superiore — naš najstariji vinograd' }, // REVIEW
+      soil: { en: 'Red, shallow, stony', hr: 'Crvenica, plitka, kamenita' }, // REVIEW
+      variety: 'Plavac Mali',
+      planted: 'c. 1895–1905',
+      training: { en: 'En gobelet', hr: 'Gobelet' },
+      harvest: { en: 'By hand', hr: 'Ručna berba' },
+      fermentation: {
+        en: 'Spontaneous, natural yeasts, large vessels, no temperature control',
+        hr: 'Spontana, prirodni kvasci, velike posude, bez kontrole temperature', // REVIEW
+      },
+      ageing: { en: 'Two years in used barriques', hr: 'Dvije godine u korištenim barrique bačvama' }, // REVIEW
+      alcohol: 'c. 17%',
+      sugar: { en: 'About 10 g/L (official category to follow the analysis)', hr: 'Oko 10 g/L (službena kategorija prema analizi)' }, // REVIEW
+      bottles: 500,
+    },
+    tasting: {
+      en: 'A powerful, traditional Dingač: naturally high in alcohol, with a touch of sweetness. Full tasting note with the current vintage.',
+      hr: 'Snažan, tradicionalni Dingač: prirodno visokog alkohola, s dozom slatkoće. Puni opis okusa uz trenutnu berbu.', // REVIEW
+    },
+    serve: {
+      glass: { en: 'Burgundy glass', hr: 'Čaša za burgundac' }, // REVIEW
+      temperature: '16–18 °C',
+      pairing: {
+        en: 'Aged hard cheese, dark chocolate, dried figs',
+        hr: 'Zreli tvrdi sir, tamna čokolada, suhe smokve', // REVIEW
+      },
+      ageing: { en: 'Drinking now. Will age for many years.', hr: 'Spremno sada. Može dugo odležati.' }, // REVIEW
+    },
+  },
 ] satisfies Wine[];
 
 export const totalBottles = wines.reduce((n, w) => n + w.sheet.bottles, 0);
@@ -141,13 +210,13 @@ export const totalBottles = wines.reduce((n, w) => n + w.sheet.bottles, 0);
 export const winesCopy = {
   overview: {
     eyebrow: { en: 'The Wines', hr: 'Vina' },
-    title: { en: 'Three wines. One grape. No shortcuts.', hr: 'Tri vina. Jedna sorta. Bez prečaca.' }, // REVIEW
+    title: { en: 'Four wines. One grape. No shortcuts.', hr: 'Četiri vina. Jedna sorta. Bez prečaca.' }, // REVIEW
     lede: {
-      en: 'Three expressions of Plavac Mali, grown in our own vineyards on the Pelješac peninsula. Hand-harvested, fermented exclusively with wild yeasts and crafted with minimal intervention. All our wines — Dingač, Plavac Mali and Rosé — are certified organic. We ship our wines directly to customers across Croatia and the European Union, and through our partner shop to the United States, the United Kingdom, Switzerland and Norway.',
-      hr: 'Tri izraza plavca malog, uzgojena u našim vinogradima na poluotoku Pelješcu. Ručno brana, fermentirana isključivo divljim kvascima i rađena uz minimalnu intervenciju. Sva naša vina — Dingač, Plavac mali i Rosé — ekološki su certificirana. Vina šaljemo izravno kupcima diljem Hrvatske i Europske unije, a preko partnerskog shopa i u SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku.', // owner, Dec 2026; HR REVIEW
+      en: 'Four expressions of Plavac Mali, grown in our own vineyards on the Pelješac peninsula — two of them Dingač: the modern Dingač Superiore and the traditional Dingač Selekcija. Hand-harvested, fermented with natural yeasts and crafted with minimal intervention. All our wines are certified organic since 2017. Delivery across Croatia is included in the price; through our partner shop we also ship to the United States, the United Kingdom, Switzerland and Norway.',
+      hr: 'Četiri izraza plavca malog, uzgojena u našim vinogradima na poluotoku Pelješcu — od toga dva Dingača: moderni Dingač Superiore i tradicionalna Dingač Selekcija. Ručno brana, fermentirana na prirodnim kvascima i rađena uz minimalnu intervenciju. Sva naša vina ekološki su certificirana od 2017. Dostava diljem Hrvatske uključena je u cijenu, a preko partnerskog shopa šaljemo i u SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku.', // owner, Dec 2026; HR REVIEW
     },
     open: { en: 'View & buy', hr: 'Pogledajte i kupite' }, // REVIEW
-    total: { en: 'bottles in all, the three wines together', hr: 'boca ukupno, sva tri vina zajedno' }, // REVIEW
+    total: { en: 'bottles in all, the four wines together', hr: 'boca ukupno, sva četiri vina zajedno' }, // REVIEW
   },
   dossier: { en: 'Dossier', hr: 'Dosje' },
   estate: { en: 'Estate file', hr: 'Spis imanja' }, // REVIEW
@@ -168,6 +237,9 @@ export const winesCopy = {
     harvest: { en: 'Harvest', hr: 'Berba' },
     fermentation: { en: 'Fermentation', hr: 'Fermentacija' },
     ageing: { en: 'Ageing', hr: 'Dozrijevanje' },
+    planted: { en: 'Planted', hr: 'Godina sadnje' },
+    alcohol: { en: 'Alcohol', hr: 'Alkohol' },
+    sugar: { en: 'Residual sugar', hr: 'Ostatak šećera' },
     bottles: { en: 'Bottles produced', hr: 'Proizvedeno boca' },
     glass: { en: 'Glass', hr: 'Čaša' },
     temperature: { en: 'Temperature', hr: 'Temperatura' },
@@ -189,6 +261,7 @@ export const winesCopy = {
   gallery: { en: 'More of this wine', hr: 'Još o ovom vinu' }, // REVIEW
   taste: { en: 'Taste it on its terroir', hr: 'Kušajte ga na njegovom terroiru' }, // REVIEW
   shopSoon: { en: 'Online shop: prices to be confirmed.', hr: 'Web-trgovina: cijene za potvrdu.' }, // REVIEW
+  limited: { en: 'Limited availability', hr: 'Ograničena dostupnost' }, // REVIEW
   prev: { en: 'Previous dossier', hr: 'Prethodni dosje' },
   next: { en: 'Next dossier', hr: 'Sljedeći dosje' },
   all: { en: 'All wines', hr: 'Sva vina' },

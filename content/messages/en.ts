@@ -81,7 +81,7 @@ const en = {
     experience: { eyebrow: 'Tastings', title: 'The Experience' },
     dingac: { eyebrow: 'The grand cru of the Adriatic', title: 'Dingač' },
     family: { eyebrow: 'Dingač · Pelješac', title: 'The Family' },
-    wines: { eyebrow: 'Three wines', title: 'The Wines' },
+    wines: { eyebrow: 'Four wines', title: 'The Wines' },
     shop: { eyebrow: 'Bottles', title: 'Shop' },
     visit: { eyebrow: 'Dingač, Pelješac', title: 'Visit' },
     legal: { eyebrow: 'Legal', title: 'Legal' },

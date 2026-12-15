@@ -13,11 +13,15 @@ await p.evaluate(() => document.querySelectorAll('.reveal').forEach((el) => el.s
 await p.waitForTimeout(1200);
 await shot(p, '1-list', true);
 await p.goto(`${base}/en/wines/dingac`, { waitUntil: 'networkidle' });
-await p.getByText('Case of 6').click();
+// Single bottles only (owner, Dec 2026): pick 3 with the + button.
+await p.getByRole('button', { name: 'Quantity +' }).click();
+await p.getByRole('button', { name: 'Quantity +' }).click();
 await p.waitForTimeout(400);
 await shot(p, '2-product');
 await p.getByRole('button', { name: /Add to cart/ }).click();
 await p.goto(`${base}/en/wines/opolo-rose`, { waitUntil: 'networkidle' });
+await p.getByRole('button', { name: /Add to cart/ }).click();
+await p.goto(`${base}/en/wines/dingac-selekcija`, { waitUntil: 'networkidle' });
 await p.getByRole('button', { name: /Add to cart/ }).click();
 await p.goto(`${base}/en/shop/cart`, { waitUntil: 'networkidle' });
 await p.waitForTimeout(500);
@@ -39,6 +43,8 @@ await p.getByRole('button', { name: /\(demo\)/ }).click();
 await p.waitForURL(/ordered/);
 await p.waitForTimeout(800);
 await shot(p, '5-ordered');
+const total = await p.locator('body').innerText();
+console.log('total 35×3 + 18 + 65 = 188 shown:', total.includes('188'));
 const count = await p.evaluate(() => localStorage.getItem('vicelic_cart'));
 console.log('ordered →', p.url(), '| cart after:', count);
 await b.close();
