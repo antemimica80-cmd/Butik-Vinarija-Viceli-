@@ -10,7 +10,7 @@ export const experiencePage = {
   heroTitle: { en: ['Taste Dingač', 'where it is born.'], hr: ['Kušajte Dingač', 'ondje gdje nastaje.'] }, // REVIEW
   heroLede: {
     en: 'The most organic of wine-tasting experiences: two private tastings in our Grand Dingač vineyard, above the Adriatic — always hosted by the winemaker himself, by appointment only.',
-    hr: 'Najorganskije vinsko iskustvo: dvije privatne degustacije u našem vinogradu na Dingaču, iznad Jadrana — uvijek uz samog vinara, isključivo uz najavu.', // first clause from the estate brochure 2025; REVIEW
+    hr: 'Vinsko iskustvo u svom najprirodnijem obliku: dvije privatne degustacije u našem vinogradu na Dingaču, iznad Jadrana — uvijek uz samog vinara, isključivo uz najavu.', // first clause: owner, 15 Dec 2026
   },
   heroCta: { en: 'Book a tasting', hr: 'Rezerviraj degustaciju' },
   heroSecondary: { en: 'The two tastings', hr: 'Dvije degustacije' }, // REVIEW
