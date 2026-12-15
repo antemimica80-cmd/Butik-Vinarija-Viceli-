@@ -63,8 +63,8 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
       { h: { en: '5. Wine orders and delivery', hr: '5. Narudžbe vina i dostava' } },
       {
         p: {
-          en: 'We ship within Croatia with DPD; delivery is included in the price. For other EU countries, write to us and we will arrange it. Orders to the United States, United Kingdom, Switzerland and Norway are handled by our partner shop (Craft Technology) under its own terms. Delivery times: TODO (to be set by the estate). Collection at the estate is free.',
-          hr: 'Unutar Hrvatske šaljemo putem DPD-a; dostava je uključena u cijenu. Za ostale zemlje EU pišite nam i dogovorit ćemo dostavu. Narudžbe za SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku obrađuje naš partnerski shop (Craft Technology) prema vlastitim uvjetima. Rokovi dostave: TODO (odredit će vinarija). Preuzimanje na imanju je besplatno.',
+          en: 'We ship within Croatia and to the other EU countries with DPD; delivery is included in the price. Orders to the United States, United Kingdom, Switzerland and Norway are handled by our partner shop (Craft Technology) under its own terms. Delivery times: TODO (to be set by the estate). Collection at the estate is free.',
+          hr: 'Unutar Hrvatske i u ostale zemlje EU šaljemo putem DPD-a; dostava je uključena u cijenu. Narudžbe za SAD, Ujedinjeno Kraljevstvo, Švicarsku i Norvešku obrađuje naš partnerski shop (Craft Technology) prema vlastitim uvjetima. Rokovi dostave: TODO (odredit će vinarija). Preuzimanje na imanju je besplatno.',
         },
       },
       { h: { en: '6. Right of withdrawal (wine orders)', hr: '6. Pravo na jednostrani raskid (narudžbe vina)' } },

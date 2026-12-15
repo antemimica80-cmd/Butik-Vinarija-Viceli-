@@ -3,8 +3,9 @@
  * Delivery times and the maximum bottles per order are still to be set by the owner.
  *
  * ⚠ EU: selling wine to consumers in other EU countries means excise duty is due in
- * the buyer's country, usually through a tax representative. Switch the EU zone off
- * (enabled: false) until that is in place. See CONTENT_TODO.md.
+ * the buyer's country, usually through a tax representative. The owner switched the
+ * EU zone ON (15 Dec 2026, free delivery like Croatia) and will check the excise and
+ * admin duties himself before shipping orders. See CONTENT_TODO.md.
  *
  * Outside the EU (US, UK, CH, NO): orders go through the partner shop in site.exportShop.
  */
@@ -30,8 +31,8 @@ export const zones: Zone[] = [
   },
   {
     id: 'eu',
-    // Off until the excise / tax formalities for EU consumer sales are checked (owner, 15 Dec 2026).
-    enabled: false,
+    // On, free delivery like Croatia (owner, 15 Dec 2026); excise duties checked by the owner per order.
+    enabled: true,
     name: { en: 'European Union', hr: 'Europska unija' },
     countries: ['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'],
     rate: 0,

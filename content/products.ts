@@ -46,12 +46,12 @@ export const shopCopy = {
   eyebrow: { en: 'Shop', hr: 'Trgovina' },
   title: { en: 'From the cellar, to your table.', hr: 'Iz podruma, na vaš stol.' }, // REVIEW
   lede: {
-    en: 'Any number of bottles, mixed as you like. Delivery across Croatia is included in the price.',
-    hr: 'Bilo koji broj boca, kombinirajte po želji. Dostava diljem Hrvatske uključena je u cijenu.', // REVIEW
+    en: 'Any number of bottles, mixed as you like. Delivery across Croatia and the European Union is included in the price.',
+    hr: 'Bilo koji broj boca, kombinirajte po želji. Dostava na području Hrvatske i Europske unije uključena je u cijenu.', // REVIEW
   },
   proposal: { en: 'Proposal prices — to be confirmed by the estate.', hr: 'Predložene cijene — potvrđuje vinarija.' },
   from: { en: 'from', hr: 'od' },
-  vatIncl: { en: 'incl. VAT and delivery in Croatia', hr: 's PDV-om i dostavom po Hrvatskoj' }, // REVIEW
+  vatIncl: { en: 'incl. VAT and delivery in Croatia and the EU', hr: 's PDV-om i dostavom u Hrvatskoj i EU' }, // REVIEW
   format: { en: 'Format', hr: 'Pakiranje' },
   quantity: { en: 'Quantity', hr: 'Količina' },
   add: { en: 'Add to cart', hr: 'Dodaj u košaricu' },
@@ -62,8 +62,8 @@ export const shopCopy = {
   dossier: { en: 'Read the dossier', hr: 'Pročitajte dosje' },
   giftEyebrow: { en: 'Gift', hr: 'Poklon' },
   shipsTo: {
-    en: 'Free delivery across Croatia, or collect at the estate. Other EU countries: write to us and we will arrange it. United States, United Kingdom, Switzerland and Norway: through our partner shop.',
-    hr: 'Besplatna dostava diljem Hrvatske ili preuzimanje na imanju. Ostale zemlje EU: pišite nam i dogovorit ćemo dostavu. SAD, Ujedinjeno Kraljevstvo, Švicarska i Norveška: putem našeg partnerskog shopa.', // REVIEW
+    en: 'Free delivery across Croatia and the European Union, or collect at the estate. United States, United Kingdom, Switzerland and Norway: through our partner shop.',
+    hr: 'Besplatna dostava diljem Hrvatske i Europske unije ili preuzimanje na imanju. SAD, Ujedinjeno Kraljevstvo, Švicarska i Norveška: putem našeg partnerskog shopa.', // REVIEW
   },
   exportShop: {
     eyebrow: { en: 'Outside the EU', hr: 'Izvan EU' },
@@ -118,10 +118,10 @@ export const shopCopy = {
     pay: { en: 'Pay {total} securely', hr: 'Platite {total} sigurno' },
     paying: { en: 'Opening secure payment…', hr: 'Otvaramo sigurno plaćanje…' },
     notAvailable: {
-      en: 'For delivery to other EU countries, write to us (mvicelic@gmail.com or WhatsApp +385 95 396 8114) and we will arrange it.',
-      hr: 'Za dostavu u ostale zemlje EU pišite nam (mvicelic@gmail.com ili WhatsApp +385 95 396 8114) i dogovorit ćemo dostavu.', // REVIEW
+      en: 'For delivery to other countries, write to us (mvicelic@gmail.com or WhatsApp +385 95 396 8114) and we will arrange it.',
+      hr: 'Za dostavu u ostale zemlje pišite nam (mvicelic@gmail.com ili WhatsApp +385 95 396 8114) i dogovorit ćemo dostavu.', // REVIEW
     },
-    other: { en: 'Other EU country — write to us', hr: 'Druga država EU — pišite nam' }, // REVIEW
+    other: { en: 'Other country — write to us', hr: 'Druga država — pišite nam' }, // REVIEW
     errors: {
       out_of_stock: { en: 'Some bottles just sold out. Please check your cart.', hr: 'Dio boca upravo je rasprodan. Provjerite košaricu.' }, // REVIEW
       zone: { en: 'We cannot ship to that country.', hr: 'U tu državu ne možemo slati.' },

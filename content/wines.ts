@@ -151,7 +151,7 @@ export const wines = [
     slug: 'dingac-selekcija',
     name: 'Dingač Selekcija',
     style: { en: 'Red · Dingač PDO · the traditional expression', hr: 'Crno · ZOI Dingač · tradicionalni izraz' }, // REVIEW
-    vintage: 'TBD',
+    vintage: 2024, // owner, 15 Dec 2026 (poured at the tastings as Dingač Selekcija 2024)
     price: 65,
     bottleSlot: 'bottle-selekcija',
     summary: {

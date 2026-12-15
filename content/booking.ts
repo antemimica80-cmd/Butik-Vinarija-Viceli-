@@ -14,7 +14,7 @@ export const experiencePage = {
   },
   heroCta: { en: 'Book a tasting', hr: 'Rezerviraj degustaciju' },
   heroSecondary: { en: 'The two tastings', hr: 'Dvije degustacije' }, // REVIEW
-  archiveWine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' },
+  archiveWine: { en: 'Dingač Selekcija 2024', hr: 'Dingač Selekcija 2024' },
   metaWines: { en: 'wines', hr: 'vina' },
   metaGuests: { en: 'guests', hr: 'gostiju' },
   metaFood: { en: 'food pairing', hr: 'sparivanje s hranom' }, // REVIEW

@@ -116,7 +116,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
               </Reveal>
               <div id="buy" className="mt-12 scroll-mt-[calc(var(--nav-h)+1rem)] border-t-2 border-basalt pt-6">
                 <p className="font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
-                  {l(W.vintage)}: {w.vintage === 'TBD' ? tbd : w.vintage}
+                  {l(W.vintage)}: {String(w.vintage) === 'TBD' ? tbd : w.vintage}
                 </p>
                 {w.slug === 'dingac-selekcija' && <p className="label mt-2 text-sun-deep">{l(W.limited)}</p>}
                 <div className="mt-6">

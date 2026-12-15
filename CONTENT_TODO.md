@@ -143,3 +143,8 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - 🔴 At deploy: WINERY_NOTIFY_EMAIL=mvicelic@gmail.com
 - ✅ Imprint: OIB 41630406160, MIBPG 174617, VAT ID HR41630406160 (OPG in the VAT system). IBAN received but NOT published (not required on the site)
 - 🔴 Fiscalisation of card payments, record retention and the legal texts — with the accountant / lawyer before launch
+
+## Owner's answers, 15 Dec 2026 (evening) — applied
+- ✅ EU online shop switched ON, free delivery like Croatia. The owner will check the excise / tax-representative duties himself before shipping EU orders (⚠ still open on his side).
+- ✅ Tasting menus: Dingač Selekcija 2024 replaces "Archive Dingač Selection 2018"; olive oil with bread shown in the compare table; current vintages (Rosé 2025, Plavac Mali 2025, Dingač Superiore 2022).
+- ✅ Dingač Selekcija vintage set to 2024 (from the tasting answer) — owner to confirm it is also the vintage sold in the shop.

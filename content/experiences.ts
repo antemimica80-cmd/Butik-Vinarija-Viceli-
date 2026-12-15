@@ -22,18 +22,18 @@ export const experiences = [
       hr: 'Četiri vina i maslinovo ulje, svako uz zalogaj s Pelješca.', // REVIEW
     },
     description: {
-      en: 'A private tasting among the Dingač vines, hosted by the winemaker himself: our winemaking philosophy, our family’s history, and four wines, each paired with a small snack — from this year’s rosé to an archive Dingač.',
-      hr: 'Privatna degustacija u vinogradima Dingača koju vodi sam vinar: naša filozofija proizvodnje, povijest naše obitelji i četiri vina, svako uz malu zakusku — od ovogodišnjeg roséa do arhivskog Dingača.', // REVIEW
+      en: 'A private tasting among the Dingač vines, hosted by the winemaker himself: our winemaking philosophy, our family’s history, and four wines, each paired with a small snack — from this year’s rosé to our Dingač Selekcija.',
+      hr: 'Privatna degustacija u vinogradima Dingača koju vodi sam vinar: naša filozofija proizvodnje, povijest naše obitelji i četiri vina, svako uz malu zakusku — od ovogodišnjeg roséa do naše Dingač Selekcije.', // REVIEW
     },
     durationMinutes: 90,
     winesIncluded: 4,
-    wines: ['opolo-rose', 'plavac-mali', 'dingac', 'dingac-archive'],
+    wines: ['opolo-rose', 'plavac-mali', 'dingac', 'dingac-selekcija'],
     food: {
       en: 'Vicelić olive oil and bread · anchovies and olives · pancetta · hard cheese · dark chocolate',
       hr: 'Vicelić maslinovo ulje i kruh · inćuni i masline · panceta · tvrdi sir · crna čokolada',
     },
     includes: [
-      { en: 'Four estate wines, one from the archive', hr: 'Četiri vina, jedno iz arhive' }, // REVIEW
+      { en: 'Four estate wines, Dingač Selekcija among them', hr: 'Četiri naša vina, među njima Dingač Selekcija' }, // owner, 15 Dec 2026; REVIEW
       { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' },
       { en: 'A snack with every wine', hr: 'Zakuska uz svako vino' },
       { en: 'Private, hosted by the winemaker himself', hr: 'Privatno, uz samog vinara' }, // REVIEW
@@ -57,7 +57,7 @@ export const experiences = [
       { wine: { en: 'Opolo Rosé 2025', hr: 'Opolo rosé 2025' }, food: { en: 'anchovies and olives', hr: 'inćuni i masline' } },
       { wine: { en: 'Plavac Mali 2025', hr: 'Plavac mali 2025' }, food: { en: 'pancetta', hr: 'panceta' } },
       { wine: { en: 'Dingač Superiore 2022', hr: 'Dingač Superiore 2022' }, food: { en: 'hard cheese', hr: 'tvrdi sir' } },
-      { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'dark chocolate', hr: 'crna čokolada' } },
+      { wine: { en: 'Dingač Selekcija 2024', hr: 'Dingač Selekcija 2024' }, food: { en: 'dark chocolate', hr: 'crna čokolada' } },
     ],
     imageSlot: 'guests-vineyard-sip', // owner, 15 Dec 2026
     gallery: ['guests-three-vineyard', 'guests-dingac-board', 'guests-couple', 'private-pour', 'pouring-wine', 'dingac-2021-stone'],
@@ -77,13 +77,13 @@ export const experiences = [
     },
     durationMinutes: 120,
     winesIncluded: 4,
-    wines: ['opolo-rose', 'plavac-mali', 'dingac', 'dingac-archive'],
+    wines: ['opolo-rose', 'plavac-mali', 'dingac', 'dingac-selekcija'],
     food: {
       en: 'Olive oil and bread · wild oysters · sea bass sashimi · beef carpaccio · bottarga',
       hr: 'Maslinovo ulje i kruh · divlje kamenice · sashimi od brancina · goveđi carpaccio · butarga', // REVIEW
     },
     includes: [
-      { en: 'Four estate wines, one from the archive', hr: 'Četiri vina, jedno iz arhive' }, // REVIEW
+      { en: 'Four estate wines, Dingač Selekcija among them', hr: 'Četiri naša vina, među njima Dingač Selekcija' }, // owner, 15 Dec 2026; REVIEW
       { en: 'A private lunch or dinner, five courses', hr: 'Privatni ručak ili večera, pet sljedova' }, // REVIEW
       { en: 'A table set in the vineyard', hr: 'Stol postavljen u vinogradu' }, // REVIEW
       { en: 'Private, hosted by the winemaker himself', hr: 'Privatno, uz samog vinara' }, // REVIEW
@@ -107,7 +107,7 @@ export const experiences = [
       { wine: { en: 'Opolo Rosé 2025', hr: 'Opolo rosé 2025' }, food: { en: 'wild oysters', hr: 'divlje kamenice' } },
       { wine: { en: 'Plavac Mali 2025', hr: 'Plavac mali 2025' }, food: { en: 'Dalmatian sea bass sashimi', hr: 'dalmatinski sashimi od brancina' } },
       { wine: { en: 'Dingač Superiore 2022', hr: 'Dingač Superiore 2022' }, food: { en: 'beef carpaccio', hr: 'goveđi carpaccio' } },
-      { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'bottarga — cured coastal caviar', hr: 'butarga — sušeni kavijar s obale' } },
+      { wine: { en: 'Dingač Selekcija 2024', hr: 'Dingač Selekcija 2024' }, food: { en: 'bottarga — cured coastal caviar', hr: 'butarga — sušeni kavijar s obale' } },
     ],
     imageSlot: 'guests-three-table', // owner, 15 Dec 2026
     gallery: ['mateo-decanting', 'guests-couple-laugh', 'guests-board-bottle', 'vineyard-tasting', 'tasting-table-sun', 'rose-toast-swing'],

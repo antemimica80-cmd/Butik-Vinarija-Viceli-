@@ -25,8 +25,10 @@ describe('shop pricing', () => {
     expect(priceCart([{ sku: 'dingac-1', qty: 1 }], 'PICKUP').shipping).toBe(0);
   });
 
-  it('does not ship to other EU countries until the excise formalities are checked', () => {
-    expect(priceCart([{ sku: 'dingac-1', qty: 1 }], 'DE').zone).toBeUndefined();
+  it('ships free to the other EU countries (owner, 15 Dec 2026)', () => {
+    const p = priceCart([{ sku: 'dingac-1', qty: 1 }], 'DE');
+    expect(p.zone?.id).toBe('eu');
+    expect(p.shipping).toBe(0);
   });
 
   it('refuses countries outside the zones (e.g. Japan)', () => {
