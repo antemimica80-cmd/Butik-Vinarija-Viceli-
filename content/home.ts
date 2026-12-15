@@ -50,8 +50,8 @@ export const home = {
   hero: {
     title: { en: ['Experience Dingač.', 'Taste its extraordinary wines.'], hr: ['Doživite Dingač.', 'Kušajte njegova izvanredna vina.'] }, // owner, Dec 2026; HR REVIEW
     lede: {
-      en: 'Discover our certified organic wines through an exclusive private wine tasting in our Grand Dingač vineyard, overlooking the Adriatic Sea.',
-      hr: 'Otkrijte naša ekološki certificirana vina na ekskluzivnoj privatnoj degustaciji u našem vinogradu na Dingaču, s pogledom na Jadransko more.', // REVIEW
+      en: 'Discover our certified organic wines through a private tasting hosted by the winemaker himself, in our Grand Dingač vineyard overlooking the Adriatic Sea.', // owner, 15 Dec 2026
+      hr: 'Otkrijte naša ekološki certificirana vina na privatnoj degustaciji koju vodi sam vinar, u našem vinogradu na Dingaču s pogledom na Jadransko more.', // REVIEW
     },
     secondary: { en: 'Shop the wines', hr: 'Kupite vina' }, // REVIEW
   },
