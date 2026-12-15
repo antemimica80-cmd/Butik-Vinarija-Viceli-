@@ -54,9 +54,9 @@ export const experiences = [
     capacityPerSlot: 30,
     pairings: [
       { wine: { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' }, food: { en: 'with bread', hr: 's kruhom' } },
-      { wine: { en: 'Opolo Rosé 2024', hr: 'Opolo rosé 2024' }, food: { en: 'anchovies and olives', hr: 'inćuni i masline' } },
-      { wine: { en: 'Plavac Mali 2020', hr: 'Plavac mali 2020' }, food: { en: 'pancetta', hr: 'panceta' } },
-      { wine: { en: 'Dingač 2020', hr: 'Dingač 2020' }, food: { en: 'hard cheese', hr: 'tvrdi sir' } },
+      { wine: { en: 'Opolo Rosé 2025', hr: 'Opolo rosé 2025' }, food: { en: 'anchovies and olives', hr: 'inćuni i masline' } },
+      { wine: { en: 'Plavac Mali 2025', hr: 'Plavac mali 2025' }, food: { en: 'pancetta', hr: 'panceta' } },
+      { wine: { en: 'Dingač Superiore 2022', hr: 'Dingač Superiore 2022' }, food: { en: 'hard cheese', hr: 'tvrdi sir' } },
       { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'dark chocolate', hr: 'crna čokolada' } },
     ],
     imageSlot: 'guests-vineyard-sip', // owner, 15 Dec 2026
@@ -104,9 +104,9 @@ export const experiences = [
     capacityPerSlot: 15,
     pairings: [
       { wine: { en: 'Vicelić extra virgin olive oil', hr: 'Vicelić ekstra djevičansko maslinovo ulje' }, food: { en: 'with bread', hr: 's kruhom' } },
-      { wine: { en: 'Opolo Rosé 2024', hr: 'Opolo rosé 2024' }, food: { en: 'wild oysters', hr: 'divlje kamenice' } },
-      { wine: { en: 'Plavac Mali 2020', hr: 'Plavac mali 2020' }, food: { en: 'Dalmatian sea bass sashimi', hr: 'dalmatinski sashimi od brancina' } },
-      { wine: { en: 'Dingač 2020', hr: 'Dingač 2020' }, food: { en: 'beef carpaccio', hr: 'goveđi carpaccio' } },
+      { wine: { en: 'Opolo Rosé 2025', hr: 'Opolo rosé 2025' }, food: { en: 'wild oysters', hr: 'divlje kamenice' } },
+      { wine: { en: 'Plavac Mali 2025', hr: 'Plavac mali 2025' }, food: { en: 'Dalmatian sea bass sashimi', hr: 'dalmatinski sashimi od brancina' } },
+      { wine: { en: 'Dingač Superiore 2022', hr: 'Dingač Superiore 2022' }, food: { en: 'beef carpaccio', hr: 'goveđi carpaccio' } },
       { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'bottarga — cured coastal caviar', hr: 'butarga — sušeni kavijar s obale' } },
     ],
     imageSlot: 'guests-three-table', // owner, 15 Dec 2026
