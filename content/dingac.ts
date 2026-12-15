@@ -77,8 +77,8 @@ export const dingacPage = {
         hr: 'Svi naši vinogradi na Dingaču nalaze se unutar tog područja. Već su tada njegove čestice obojene ljubičasto i ucrtane malim simbolima vinove loze: upisane kao vinograd.', // REVIEW
       },
       {
-        en: 'Nearly two centuries later, our family tends the same slope, vine by vine, by hand.',
-        hr: 'Gotovo dva stoljeća kasnije naša obitelj obrađuje istu padinu, trs po trs, rukama.', // REVIEW
+        en: 'Nearly two centuries later, our family still cultivates the same hillside and the same plots, vine by vine, by hand.', // owner, 15 Dec 2026
+        hr: 'Gotovo dva stoljeća kasnije, naša obitelj i dalje obrađuje istu padinu i iste parcele, trs po trs, rukama.', // owner, 15 Dec 2026
       },
     ],
     caption: {
