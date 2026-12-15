@@ -84,9 +84,8 @@ export function Compare({ a, b, locale }: { a: Experience; b: Experience; locale
     { label: l(C.price), a: typeof a.pricePerPerson === 'number' ? formatEur(a.pricePerPerson, locale) : 'TBD', b: typeof b.pricePerPerson === 'number' ? formatEur(b.pricePerPerson, locale) : 'TBD' },
     { label: l(C.length), a: duration(a.durationMinutes, locale), b: duration(b.durationMinutes, locale) },
     { label: l(C.format), a: l(C.formatA), b: l(C.formatB) },
-    ...a.pairings
-      .map((p, i) => ({ label: l(p.wine), a: l(p.food), b: b.pairings[i] ? l(b.pairings[i].food) : '' }))
-      .filter((row) => row.a !== row.b), // the same in both (olive oil with bread) says nothing
+    // every course, olive oil with bread included (owner, 15 Dec 2026)
+    ...a.pairings.map((p, i) => ({ label: l(p.wine), a: l(p.food), b: b.pairings[i] ? l(b.pairings[i].food) : '' })),
   ];
   return (
     <section id="compare" className="surface-limestone grain scroll-mt-[var(--nav-h)] py-24 md:py-36" aria-labelledby="compare-title">
