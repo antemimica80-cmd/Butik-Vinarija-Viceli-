@@ -59,8 +59,8 @@ export const experiences = [
       { wine: { en: 'Dingač 2020', hr: 'Dingač 2020' }, food: { en: 'hard cheese', hr: 'tvrdi sir' } },
       { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'dark chocolate', hr: 'crna čokolada' } },
     ],
-    imageSlot: 'tasting-table',
-    gallery: ['guests-couple', 'dingac-2021-stone', 'vineyard-blue-sea'],
+    imageSlot: 'guests-vineyard-sip', // owner, 15 Dec 2026
+    gallery: ['guests-three-vineyard', 'guests-dingac-board', 'guests-couple', 'private-pour', 'pouring-wine', 'dingac-2021-stone'],
     proposalValues: false,
   },
   {
@@ -109,8 +109,8 @@ export const experiences = [
       { wine: { en: 'Dingač 2020', hr: 'Dingač 2020' }, food: { en: 'beef carpaccio', hr: 'goveđi carpaccio' } },
       { wine: { en: 'Archive Dingač Selection 2018', hr: 'Arhivska selekcija Dingač 2018' }, food: { en: 'bottarga — cured coastal caviar', hr: 'butarga — sušeni kavijar s obale' } },
     ],
-    imageSlot: 'vineyard-tasting',
-    gallery: ['mateo-decanting', 'tasting-table-sun', 'private-pour', 'pouring-wine', 'terrace-swing', 'rose-toast-swing'],
+    imageSlot: 'guests-three-table', // owner, 15 Dec 2026
+    gallery: ['mateo-decanting', 'guests-couple-laugh', 'guests-board-bottle', 'vineyard-tasting', 'tasting-table-sun', 'rose-toast-swing'],
     proposalValues: false,
   },
 ] satisfies Experience[];

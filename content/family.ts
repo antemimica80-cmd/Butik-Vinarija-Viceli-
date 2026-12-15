@@ -18,8 +18,8 @@ export const familyPage = {
     eyebrow: { en: 'The Family', hr: 'Obitelj' },
     title: { en: 'The Winemaker.', hr: 'Vinar.' }, // REVIEW
     lede: {
-      en: 'Some families make wine. This one makes it from Dingač — organically, by hand, with no shortcuts.',
-      hr: 'Neke obitelji rade vino. Ova ga radi s Dingača — ekološki, rukama, bez prečaca.', // REVIEW
+      en: 'Some families make wine. This one makes Dingač — organically, by hand, with no shortcuts.',
+      hr: 'Neke obitelji rade vino. Ova radi Dingač — ekološki, rukama, bez prečaca.', // REVIEW
     },
   },
   mateo: {

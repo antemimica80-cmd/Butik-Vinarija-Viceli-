@@ -15,6 +15,8 @@ export const imageSlotSchema = z.object({
   alt: localized,
   src: z.string().startsWith('/').nullable(),
   poster: z.string().startsWith('/').nullable().optional(),
+  /** Default Tailwind object-position for crops (e.g. square cards), unless the page sets one. */
+  position: z.string().optional(),
 });
 export type ImageSlotDef = z.infer<typeof imageSlotSchema>;
 

@@ -68,6 +68,7 @@ export default async function TastingPage({ params }: PageProps<'/[locale]/exper
         <ImageSlot id={e.imageSlot as ImageSlotId} fill priority sizes="100vw" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/35 to-transparent" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-basalt/70 to-transparent md:h-56" />
+        <div aria-hidden className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-basalt/55 via-basalt/20 to-transparent md:w-3/4" />
         <div className="container-x relative pt-[var(--nav-h)] pb-12 md:pb-16">
           <Link href="/experience" className="btn-link gate-in text-sm text-bone/80">
             ← {l(P.choose)}

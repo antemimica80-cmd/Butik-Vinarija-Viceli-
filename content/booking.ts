@@ -23,6 +23,11 @@ export const experiencePage = {
   viewExperience: { en: 'View the experience', hr: 'Pogledajte iskustvo' }, // REVIEW
   menu: { en: 'The menu', hr: 'Meni' },
   choose: { en: 'Choose your tasting', hr: 'Odaberite degustaciju' },
+  /** Guests at the estate (owner's photos, 15 Dec 2026). */
+  moments: {
+    eyebrow: { en: 'Guests at the estate', hr: 'Gosti na imanju' }, // REVIEW
+    title: { en: 'Around our table.', hr: 'Za našim stolom.' }, // REVIEW
+  },
   details: { en: 'See the tasting', hr: 'Pogledajte degustaciju' }, // REVIEW
   bookShort: { en: 'Book', hr: 'Rezerviraj' },
   other: { en: 'The other tasting', hr: 'Druga degustacija' },

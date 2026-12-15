@@ -794,6 +794,133 @@ export const imageSlots = {
     },
     src: '/media/katastar/katastar-1836-peljesac.jpg',
   },
+  'guests-vineyard-sip': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo 67280435: a guest tasting wine among the vines above the sea (Vineyard Tasting card, 15 Dec 2026).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A guest in a white dress tasting wine among the vines, the sea below.',
+      hr: 'Gošća u bijeloj haljini kuša vino među trsovima, a ispod je more.', // REVIEW
+    },
+    src: '/media/guests/vineyard-sip.jpg',
+    position: 'object-[50%_42%]',
+  },
+  'guests-three-table': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Owner photo 67432487: three guests at the table under the pergola with red wine (Vineyard Table card).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Three guests laughing at the table under the wooden pergola, glasses of red wine in hand.',
+      hr: 'Tri gošće se smiju za stolom pod drvenom pergolom, s čašama crnog vina.', // REVIEW
+    },
+    src: '/media/guests/three-table.jpg',
+    position: 'object-[50%_60%]',
+  },
+  'guests-three-toast': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo 67295120: three guests toasting at the table, bread and cured meats.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Three guests raising their glasses at the table, with bread and cured meats.',
+      hr: 'Tri gošće nazdravljaju za stolom uz kruh i suhomesnato.', // REVIEW
+    },
+    src: '/media/guests/three-toast.jpg',
+  },
+  'guests-three-vineyard': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo 67306525: three guests with glasses in the vineyard, the limestone ridge behind.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Three guests with glasses of wine in the vineyard, the limestone ridge behind them.',
+      hr: 'Tri gošće s čašama vina u vinogradu, iza njih vapnenački greben.', // REVIEW
+    },
+    src: '/media/guests/three-vineyard.jpg',
+    position: 'object-[50%_35%]',
+  },
+  'guests-couple-toast': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo 67408662: a couple toasting under the pergola.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A couple toasting with red wine under the wooden pergola.',
+      hr: 'Par nazdravlja crnim vinom pod drvenom pergolom.', // REVIEW
+    },
+    src: '/media/guests/couple-toast.jpg',
+    position: 'object-[50%_40%]',
+  },
+  'guests-couple-laugh': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo 67520088: a couple laughing at the tasting table.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A couple laughing at the tasting table, glasses of red wine in hand.',
+      hr: 'Par se smije za stolom za degustaciju, s čašama crnog vina.', // REVIEW
+    },
+    src: '/media/guests/couple-laugh.jpg',
+    position: 'object-[50%_45%]',
+  },
+  'guests-long-table': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Owner photo 67586021: guests around the long table, Mateo hosting.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Guests around the long table under the pergola, sharing bread, cheese and Dingač, with Mateo hosting.',
+      hr: 'Gosti oko dugog stola pod pergolom dijele kruh, sir i Dingač, a Mateo ih ugošćuje.', // REVIEW
+    },
+    src: '/media/guests/long-table.jpg',
+  },
+  'guests-group': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Owner photo 67559429: a group of guests with children on the terrace, vineyard behind.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A group of guests, children among them, smiling on the stone terrace with the vineyard behind.',
+      hr: 'Skupina gostiju s djecom smiješi se na kamenoj terasi, iza je vinograd.', // REVIEW
+    },
+    src: '/media/guests/group-terrace.jpg',
+  },
+  'guests-dingac-board': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo 67419707: Dingač bottle and a tasting board, two guests behind.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A bottle of Dingač and a tasting board on the table, two guests behind.',
+      hr: 'Boca Dingača i daska s narescima na stolu, iza dvoje gostiju.', // REVIEW
+    },
+    src: '/media/guests/dingac-board-couple.jpg',
+    position: 'object-[50%_60%]',
+  },
+  'guests-board-bottle': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo 67031478: cured meats, cheese and a bottle of Dingač on the table.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Cured ham, cheese and dried tomatoes on a wooden board beside a bottle of Dingač.',
+      hr: 'Pršut, sir i sušene rajčice na drvenoj dasci uz bocu Dingača.', // REVIEW
+    },
+    src: '/media/guests/board-bottle.jpg',
+    position: 'object-[50%_70%]',
+  },
   'bottle-selekcija': {
     kind: 'image',
     ratio: '2/3',

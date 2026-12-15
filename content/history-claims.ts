@@ -12,8 +12,8 @@ export const historyClaims = {
   'pdo-1964': {
     year: '1964',
     text: {
-      en: 'Dingač was Croatia’s first protected wine-growing area, granted international protection under the Geneva Convention in 1964.',
-      hr: 'Dingač je bio prvo zaštićeno vinogorje u Hrvatskoj, s međunarodnom zaštitom prema Ženevskoj konvenciji iz 1964. godine.', // REVIEW
+      en: 'Dingač is Croatia’s first protected wine-growing area, granted international protection under the Geneva Convention in 1964.',
+      hr: 'Dingač je prvo zaštićeno vinogorje u Hrvatskoj, s međunarodnom zaštitom prema Ženevskoj konvenciji iz 1964. godine.', // REVIEW
     },
     // Owner, Dec 2026 (replaces the earlier 1961 / 1962 dates).
     source: 'Owner (Dec 2026); Dingač – čuveno dalmatinsko vino, Matica hrvatska, Split, 1964.',

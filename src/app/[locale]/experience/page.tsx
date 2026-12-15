@@ -133,6 +133,32 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
         </div>
       </section>
 
+      {/* ── Guests at the estate: people, not only landscapes ── */}
+      <section className="surface-limestone grain py-16 md:py-24" aria-labelledby="moments-title">
+        <div className="container-x">
+          <Reveal>
+            <p className="label text-sun-deep">{l(P.moments.eyebrow)}</p>
+            <h2 id="moments-title" className="mt-4 text-display-m font-light">
+              {l(P.moments.title)}
+            </h2>
+          </Reveal>
+          <Reveal delay={120} className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-12 md:gap-6">
+            <div className="col-span-2 md:col-span-8">
+              <ImageSlot id="guests-long-table" zoom="moments" ratio="3/2" sizes="(min-width: 768px) 66vw, 100vw" />
+            </div>
+            <div className="col-span-1 md:col-span-4">
+              <ImageSlot id="guests-three-toast" zoom="moments" ratio="3/4" sizes="(min-width: 768px) 33vw, 50vw" />
+            </div>
+            <div className="col-span-1 md:col-span-4">
+              <ImageSlot id="guests-couple-toast" zoom="moments" ratio="3/4" sizes="(min-width: 768px) 33vw, 50vw" />
+            </div>
+            <div className="col-span-2 md:col-span-8">
+              <ImageSlot id="guests-group" zoom="moments" ratio="3/2" sizes="(min-width: 768px) 66vw, 100vw" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── Compare: why the Vineyard Table costs more ── */}
       {signature && first && <Compare a={first} b={signature} locale={locale} />}
       {experiences.some((e) => e.proposalValues) && <p className="surface-sun container-x py-4 text-center text-xs text-ink-soft">{l(P.proposal)}</p>}

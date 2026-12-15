@@ -78,7 +78,7 @@ export const home = {
       href: '/dingac',
       slot: 'vineyard-blue-sea',
       eyebrow: { en: 'The place', hr: 'Mjesto' }, // REVIEW
-      title: { en: 'Croatia\'s grand cru.', hr: 'Hrvatski grand cru.' }, // REVIEW
+      title: { en: 'Croatia\'s Vineyard Superiore.', hr: 'Hrvatski vinograd Superiore.' }, // owner, 15 Dec 2026 (the Mirošević quote keeps "grand cru"); HR REVIEW
       cta: { en: 'Discover Dingač', hr: 'Otkrijte Dingač' }, // REVIEW
     },
   ],

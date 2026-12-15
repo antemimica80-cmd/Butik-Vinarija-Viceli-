@@ -21,16 +21,32 @@ export function HelicopterArrival({ locale }: { locale: Locale }) {
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(l(H.prefill))}`;
   const poster = mediaUrl(H.video?.poster ?? H.still);
 
-  // Pick the file for the screen, then start it (not under reduced motion).
+  // Load nothing until the visitor nears the section; then pick the file for the screen
+  // and start it (not under reduced motion), so the film never slows the page down.
   useEffect(() => {
     const v = ref.current;
-    if (!v || !H.video) return;
-    const upright = Boolean(H.video.srcVertical) && window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+    const video = H.video;
+    if (!v || !video) return;
+    const upright = Boolean(video.srcVertical) && window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
     const small = window.matchMedia('(max-width: 1024px)').matches;
-    v.poster = mediaUrl((upright && H.video.posterVertical) || H.video.poster);
-    v.src = mediaUrl((upright && H.video.srcVertical) || (small ? H.video.src720 : H.video.src1080));
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    v.play().catch(() => {});
+    v.poster = mediaUrl((upright && video.posterVertical) || video.poster);
+    const load = () => {
+      v.src = mediaUrl((upright && video.srcVertical) || (small ? video.src720 : video.src1080));
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      v.play().catch(() => {});
+    };
+    if (!('IntersectionObserver' in window)) return load();
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          load();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(v);
+    return () => io.disconnect();
   }, []);
 
   const toggle = () => {
@@ -57,7 +73,7 @@ export function HelicopterArrival({ locale }: { locale: Locale }) {
           {H.video?.posterVertical && <source media="(max-width: 768px) and (orientation: portrait)" srcSet={mediaUrl(H.video.posterVertical)} />}
           <img src={poster} alt={l(H.alt)} className="absolute inset-0 size-full object-cover" loading="lazy" />
         </picture>
-        {has && <video ref={ref} className="absolute inset-0 size-full object-cover" muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden />}
+        {has && <video ref={ref} className="absolute inset-0 size-full object-cover" muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden />}
         <div className="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/0 to-basalt/0 md:via-basalt/35" aria-hidden />
         <div className="container-x absolute inset-x-0 bottom-0 pb-8 md:hidden" aria-hidden>{heading()}</div>
         {has && (
