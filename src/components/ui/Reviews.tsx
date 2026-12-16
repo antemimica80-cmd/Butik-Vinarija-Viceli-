@@ -7,8 +7,8 @@ import { ArrowRight } from '@/components/ui/icons';
 type Tone = 'light' | 'dark';
 
 /**
- * Guest reviews from Google: an editorial row of quotes. Swipeable on phones
- * (scroll-snap, no script), three columns from md up.
+ * Guest reviews from Google: an editorial row of quotes. Swipeable sideways on phones
+ * (scroll-snap, no script; no vertical scroll or bounce inside the row), three columns from md up.
  */
 export function Reviews({ locale, tone = 'light', paper = 'limestone', limit }: { locale: Locale; tone?: Tone; paper?: 'limestone' | 'sun'; limit?: number }) {
   const l = (x: { en: string; hr: string }) => x[locale];
@@ -36,16 +36,15 @@ export function Reviews({ locale, tone = 'light', paper = 'limestone', limit }: 
           </p>
         </Reveal>
 
+        <Reveal>
         <ul
           tabIndex={0}
           aria-label={l(R.title)}
-          className={`mt-12 focus-visible:outline-2 focus-visible:outline-offset-4 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden border-t ${rule}`}
+          className={`mt-12 focus-visible:outline-2 focus-visible:outline-offset-4 flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden overscroll-x-contain [touch-action:pan-x_pan-y] pb-4 [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden border-t ${rule}`}
         >
-          {list.map((r, i) => (
-            <Reveal
-              as="li"
+          {list.map((r) => (
+            <li
               key={r.author}
-              delay={(i % 3) * 120}
               className={`flex w-[84%] shrink-0 snap-start flex-col justify-between gap-8 pt-8 md:w-auto md:border-b md:py-12 ${rule} md:pr-10 md:[&:not(:nth-child(3n+1))]:border-l md:[&:not(:nth-child(3n+1))]:pl-10`}
             >
               <figure>
@@ -60,9 +59,10 @@ export function Reviews({ locale, tone = 'light', paper = 'limestone', limit }: 
                   {locale === 'hr' && <span className="mt-1 block normal-case tracking-normal italic">{l(R.translated)}</span>}
                 </figcaption>
               </figure>
-            </Reveal>
+            </li>
           ))}
         </ul>
+        </Reveal>
 
         <Reveal className="mt-10">
           <a href={site.tasting.reviewsUrl} target="_blank" rel="noopener noreferrer" className={`btn-link ${dark ? 'text-bone' : ''}`}>
