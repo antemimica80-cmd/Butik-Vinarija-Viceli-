@@ -154,6 +154,7 @@ export const wines = [
     vintage: 2024, // owner, 15 Dec 2026 (poured at the tastings as Dingač Selekcija 2024)
     price: 65,
     bottleSlot: 'bottle-selekcija',
+    dossierSlot: 'dossier-selekcija',
     summary: {
       en: 'Dingač as my great-grandfather made it. Traditional and rustic, from our oldest vineyard in the heart of Dingac Superiore.',
       hr: 'Dingač kakav je radio moj pradjed. Tradicionalan i rustikalan, iz našeg najstarijeg vinograda u srcu Dingača Superiore.', // REVIEW

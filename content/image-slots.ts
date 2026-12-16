@@ -933,6 +933,18 @@ export const imageSlots = {
     },
     src: '/media/bottle-selekcija-real.jpg',
   },
+  'dossier-selekcija': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'cellar',
+    shot: 'Owner photo, 16 Dec 2026: three bottles of Dingač Selekcija 2024 in the straw box (original).',
+    light: 'As photographed by the estate.',
+    alt: {
+      en: 'Three bottles of Dingač Selekcija 2024, gold labels side by side in a wooden box of straw.',
+      hr: 'Tri boce Dingač Selekcije 2024, zlatne etikete jedna uz drugu u drvenoj kutiji sa slamom.', // REVIEW
+    },
+    src: '/media/selekcija/selekcija-three.jpg',
+  },
   'selekcija-straw-box': {
     kind: 'image',
     ratio: '3/4',
