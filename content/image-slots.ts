@@ -302,6 +302,19 @@ export const imageSlots = {
     },
     src: '/media/three-bottles-dark.jpg',
   },
+  'wines-video': {
+    kind: 'video',
+    ratio: '29/43',
+    tone: 'shade',
+    shot: 'Owner video, 16 Dec 2026: the three wines in a cellar with drifting smoke (looped, muted).',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'The three Vicelić wines, Dingač, Plavac Mali and Opolo Rosé, in a cellar with drifting smoke.',
+      hr: 'Tri vina Vicelić, Dingač, Plavac mali i Opolo rosé, u podrumu s dimom.', // REVIEW
+    },
+    src: '/media/three-wines-smoke.mp4',
+    poster: '/media/three-wines-smoke-poster.jpg',
+  },
   'vineyard-tasting': {
     kind: 'image',
     ratio: '4/5',

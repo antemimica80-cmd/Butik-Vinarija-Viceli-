@@ -36,7 +36,7 @@ export default async function WinesPage({ params }: PageProps<'/[locale]/wines'>
             <p className="mt-6 max-w-2xl text-lede text-ink-soft">{l(W.overview.lede)}</p>
           </Reveal>
           <Reveal immediate delay={150} className="mx-auto w-5/6 max-w-md md:col-span-5 md:w-full">
-            <ImageSlot id="three-wines" zoom priority sizes="(min-width: 768px) 40vw, 83vw" />
+            <ImageSlot id="wines-video" priority sizes="(min-width: 768px) 40vw, 83vw" />
           </Reveal>
         </div>
       </section>
