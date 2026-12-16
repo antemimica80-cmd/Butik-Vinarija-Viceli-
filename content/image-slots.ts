@@ -294,26 +294,26 @@ export const imageSlots = {
     kind: 'image',
     ratio: '4/5',
     tone: 'shade',
-    shot: 'The three wines together on dark (estate label render).',
+    shot: 'The wines together on dark (estate label render), Dingač Selekcija added as the fourth bottle (16 Dec 2026; three-bottle original: /media/three-bottles-dark.jpg).',
     light: 'As supplied by the estate.',
     alt: {
-      en: 'The three Vicelić wines: Dingač, Plavac Mali and Opolo Rosé.',
-      hr: 'Tri vina Vicelić: Dingač, Plavac mali i Opolo rosé.', // REVIEW
+      en: 'The four Vicelić wines: Dingač, Plavac Mali, Opolo Rosé and Dingač Selekcija.',
+      hr: 'Četiri vina Vicelić: Dingač, Plavac mali, Opolo rosé i Dingač Selekcija.', // REVIEW
     },
-    src: '/media/three-bottles-dark.jpg',
+    src: '/media/four-bottles-dark.jpg',
   },
   'wines-video': {
     kind: 'video',
     ratio: '29/43',
     tone: 'shade',
-    shot: 'Owner video, 16 Dec 2026: the three wines in a cellar with drifting smoke (looped, muted).',
+    shot: 'Owner video, 16 Dec 2026, with Dingač Selekcija added as the fourth bottle (looped, muted). Three-bottle original: /media/three-wines-smoke.mp4.',
     light: 'As supplied by the estate.',
     alt: {
-      en: 'The three Vicelić wines, Dingač, Plavac Mali and Opolo Rosé, in a cellar with drifting smoke.',
-      hr: 'Tri vina Vicelić, Dingač, Plavac mali i Opolo rosé, u podrumu s dimom.', // REVIEW
+      en: 'The four Vicelić wines, Dingač, Plavac Mali, Opolo Rosé and Dingač Selekcija, in a cellar with drifting smoke.',
+      hr: 'Četiri vina Vicelić, Dingač, Plavac mali, Opolo rosé i Dingač Selekcija, u podrumu s dimom.', // REVIEW
     },
-    src: '/media/three-wines-smoke.mp4',
-    poster: '/media/three-wines-smoke-poster.jpg',
+    src: '/media/four-wines-smoke.mp4',
+    poster: '/media/four-wines-smoke-poster.jpg',
   },
   'vineyard-tasting': {
     kind: 'image',
