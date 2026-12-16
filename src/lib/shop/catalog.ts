@@ -9,7 +9,7 @@ export const products: Product[] = [
     name: w.name,
     kind: 'wine' as const,
     bottleSlot: w.bottleSlot,
-    detailSlots: ({ dingac: ['dingac-2021-stone', 'cellar-barrels', 'decanter-2020'], 'plavac-mali': ['cellar-bottles-barrel', 'tasting-table-sun'], 'opolo-rose': ['rose-bottle-single', 'rose-toast-swing'], 'dingac-selekcija': [] } as Record<string, string[]>)[w.slug],
+    detailSlots: ({ dingac: ['dingac-2021-stone', 'cellar-barrels', 'decanter-2020'], 'plavac-mali': ['cellar-bottles-barrel', 'tasting-table-sun'], 'opolo-rose': ['rose-bottle-single', 'rose-toast-swing'], 'dingac-selekcija': ['selekcija-straw-box', 'selekcija-lying'] } as Record<string, string[]>)[w.slug],
     summary: w.summary,
     // Owner, 15 Dec 2026: any number of bottles, any mix — no fixed cases.
     formats: [caseOf(w.slug, 1)],

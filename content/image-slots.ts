@@ -933,6 +933,30 @@ export const imageSlots = {
     },
     src: '/media/bottle-selekcija-real.jpg',
   },
+  'selekcija-straw-box': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'cellar',
+    shot: 'Owner photo, 16 Dec 2026: Dingač Selekcija 2024 in a wooden box of straw (original, uncut).',
+    light: 'As photographed by the estate.',
+    alt: {
+      en: 'Dingač Selekcija 2024 with its gold label, in a wooden box of straw.',
+      hr: 'Dingač Selekcija 2024 sa zlatnom etiketom u drvenoj kutiji sa slamom.', // REVIEW
+    },
+    src: '/media/selekcija/selekcija-straw-box.jpg',
+  },
+  'selekcija-lying': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'cellar',
+    shot: 'Owner photo, 16 Dec 2026: the bottle lying in the straw box (turned upright for the gallery; no other changes).',
+    light: 'As photographed by the estate.',
+    alt: {
+      en: 'A bottle of Dingač Selekcija 2024 resting in straw in a wooden box.',
+      hr: 'Boca Dingač Selekcije 2024 položena na slamu u drvenoj kutiji.', // REVIEW
+    },
+    src: '/media/selekcija/selekcija-lying.jpg',
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;
