@@ -50,7 +50,7 @@ export default async function WinesPage({ params }: PageProps<'/[locale]/wines'>
               return (
                 <Reveal as="li" key={p.slug} delay={i * 100} className={gift ? 'surface-plavac' : 'bg-limestone'}>
                   <Link href={{ pathname: '/wines/[slug]', params: { slug: p.slug } }} className="group flex h-full flex-col p-6 md:p-8">
-                    <div className="mx-auto w-3/5 max-w-60 transition-transform duration-[1.2s] ease-[var(--ease-settle)] group-hover:-translate-y-2">
+                    <div className="mx-auto w-full max-w-72 overflow-hidden transition-transform duration-[1.2s] ease-[var(--ease-settle)] group-hover:-translate-y-2">
                       <ImageSlot id={p.bottleSlot as ImageSlotId} compact sizes="(min-width: 768px) 240px, 60vw" />
                     </div>
                     <p className={`label mt-10 ${gift ? 'text-sun-pale' : 'text-sun-deep'}`}>{wine ? l(wine.style) : l(S.giftEyebrow)}</p>

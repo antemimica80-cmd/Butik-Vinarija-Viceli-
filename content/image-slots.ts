@@ -156,7 +156,7 @@ export const imageSlots = {
       en: 'A bottle of Vicelić Dingač.',
       hr: 'Boca vina Vicelić Dingač.', // REVIEW
     },
-    src: '/media/bottle-dingac-real.jpg',
+    src: '/media/renders/dingac.jpg', // owner's render set, 16 Dec 2026 (previous packshot: /media/bottle-dingac-real.jpg),
   },
   'bottle-plavac': {
     kind: 'image',
@@ -168,7 +168,7 @@ export const imageSlots = {
       en: 'A bottle of Vicelić Plavac Mali.',
       hr: 'Boca vina Vicelić Plavac mali.', // REVIEW
     },
-    src: '/media/bottle-plavac-real.jpg',
+    src: '/media/renders/plavac-mali.jpg', // owner's render set, 16 Dec 2026 (previous packshot: /media/bottle-plavac-real.jpg),
   },
   'bottle-rose': {
     kind: 'image',
@@ -180,7 +180,7 @@ export const imageSlots = {
       en: 'A bottle of Vicelić Opolo Rosé.',
       hr: 'Boca vina Vicelić Opolo rosé.', // REVIEW
     },
-    src: '/media/bottle-rose-real.jpg',
+    src: '/media/renders/opolo-rose.jpg', // owner's render set, 16 Dec 2026 (previous packshot: /media/bottle-rose-real.jpg),
   },
   'tasting-table': {
     kind: 'image',
@@ -931,7 +931,7 @@ export const imageSlots = {
       en: 'A bottle of Vicelić Dingač Selekcija 2024 with its gold label.',
       hr: 'Boca Vicelić Dingač Selekcija 2024 sa zlatnom etiketom.', // REVIEW
     },
-    src: '/media/bottle-selekcija-real.jpg',
+    src: '/media/renders/dingac-selekcija.jpg', // owner's render set, 16 Dec 2026 (previous packshot: /media/bottle-selekcija-real.jpg),
   },
   'dossier-selekcija': {
     kind: 'image',
