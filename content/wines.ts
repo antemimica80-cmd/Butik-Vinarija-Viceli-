@@ -147,7 +147,7 @@ export const wines = [
   },
   {
     // Owner, 15 Dec 2026: the fourth wine. 65 € incl. VAT and delivery, about 500 bottles a year, limited.
-    // Never show how many bottles are left. Photos and the current vintage to follow.
+    // Never show how many bottles are left. Bottle photo: owner, 16 Dec 2026.
     slug: 'dingac-selekcija',
     name: 'Dingač Selekcija',
     style: { en: 'Red · Dingač PDO · the traditional expression', hr: 'Crno · ZOI Dingač · tradicionalni izraz' }, // REVIEW

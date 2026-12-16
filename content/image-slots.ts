@@ -925,13 +925,13 @@ export const imageSlots = {
     kind: 'image',
     ratio: '2/3',
     tone: 'cellar',
-    shot: 'Dingač Selekcija bottle, packshot (owner to send the photo).',
-    light: 'As supplied by the estate.',
+    shot: 'Dingač Selekcija 2024: the owner\'s photo (16 Dec 2026), cut out of the straw box, straightened and set like the other packshots; label untouched.',
+    light: 'As photographed by the estate (no colour changes).',
     alt: {
-      en: 'A bottle of Vicelić Dingač Selekcija.',
-      hr: 'Boca Vicelić Dingač Selekcija.', // REVIEW
+      en: 'A bottle of Vicelić Dingač Selekcija 2024 with its gold label.',
+      hr: 'Boca Vicelić Dingač Selekcija 2024 sa zlatnom etiketom.', // REVIEW
     },
-    src: null,
+    src: '/media/bottle-selekcija-real.jpg',
   },
 } satisfies Record<string, ImageSlotDef>;
 
