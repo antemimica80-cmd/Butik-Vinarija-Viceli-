@@ -399,6 +399,18 @@ export const imageSlots = {
     },
     src: '/media/rose-bottle-cutout.png', // owner's packshot, white background removed (transparent PNG)
   },
+  'rose-terrace': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Owner render (VIDIKOVAC album): chilled Opolo Rosé with a glass and strawberries on a sunlit terrace; label year set to 2025.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A chilled bottle of Opolo Rosé 2025 with a glass of rosé and strawberries on a sunlit terrace above the sea.',
+      hr: 'Ohlađena boca Opolo roséa 2025 s čašom roséa i jagodama na sunčanoj terasi iznad mora.', // REVIEW
+    },
+    src: '/media/renders/opolo-rose-terrace.jpg',
+  },
   'rose-toast-swing': {
     kind: 'image',
     ratio: '3/2',

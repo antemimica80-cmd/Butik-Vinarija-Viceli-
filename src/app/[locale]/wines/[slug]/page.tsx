@@ -205,7 +205,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
                 <ul className={`mt-6 grid grid-cols-2 gap-4 ${product.detailSlots.length === 3 ? 'sm:grid-cols-3' : product.detailSlots.length === 4 ? 'sm:grid-cols-4' : ''}`}>
                   {product.detailSlots.map((id) => (
                     <li key={id}>
-                      <ImageSlot id={id as ImageSlotId} zoom={`wine-${w.slug}`} compact sizes="(min-width: 1024px) 20vw, 45vw" />
+                      <ImageSlot id={id as ImageSlotId} zoom={`wine-${w.slug}`} ratio="3/4" compact sizes="(min-width: 1024px) 20vw, 45vw" />
                     </li>
                   ))}
                 </ul>
