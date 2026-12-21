@@ -948,6 +948,18 @@ export const imageSlots = {
     src: '/media/guests/vineyard-glass-sea.jpg',
     position: 'object-[40%_45%]',
   },
+  'entrance-sign': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Owner photo 109 (mail 21 Dec 2026): the stone pillar and wooden sign “Vinogradi Vicelić” at the entrance, the sea behind.',
+    light: 'As supplied by the estate — original colours and composition.',
+    alt: {
+      en: 'The entrance to the estate: a dry-stone pillar with a hanging wooden sign “Vinogradi Vicelić”, the sea and islands behind.',
+      hr: 'Ulaz na imanje: kameni stup s visećim drvenim natpisom „Vinogradi Vicelić”, iza njega more i otoci.', // REVIEW
+    },
+    src: '/media/entrance-sign.jpg',
+  },
   'guests-couple-laugh': {
     kind: 'image',
     ratio: '4/5',

@@ -1,5 +1,13 @@
 /** Visit / Contact page copy (owner's instructions, Dec 2026: tastings at Dingač, winery in Pijavičino). */
 export const visitPage = {
+  /** Owner, 21 Dec 2026: the entrance photo, right before the map and directions. */
+  entrance: {
+    title: { en: 'Welcome to our little corner of Dingač.', hr: 'Dobrodošli u naš mali kutak Dingača.' }, // HR REVIEW
+    caption: {
+      en: 'Look for the stone pillar and the wooden sign “Vinogradi Vicelić” — this is the entrance to our vineyards.',
+      hr: 'Potražite kameni stup i drveni natpis „Vinogradi Vicelić” — to je ulaz u naše vinograde.', // REVIEW
+    },
+  },
   meta: {
     description: {
       en: 'Private wine tastings at Vicelić Grand Vineyard Dingač on the Pelješac peninsula, hosted by the winemaker, by appointment only. Map, directions, contact, and the winery and cellar in Pijavičino.',

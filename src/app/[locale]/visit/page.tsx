@@ -56,6 +56,23 @@ export default async function VisitPage({ params }: PageProps<'/[locale]/visit'>
         </div>
       </section>
 
+      {/* ── The entrance: what guests see when they arrive (owner, 21 Dec 2026) ── */}
+      <section className="surface-sun grain pt-16 md:pt-28" aria-labelledby="entrance-title">
+        <div className="container-x">
+          <Reveal>
+            <h2 id="entrance-title" className="max-w-3xl text-display-l font-light">
+              {l(V.entrance.title)}
+            </h2>
+          </Reveal>
+          <Reveal delay={120} className="mt-10 md:mt-14">
+            <figure>
+              <ImageSlot id="entrance-sign" zoom="visit" ratio="3/2" sizes="100vw" />
+              <figcaption className="mt-4 max-w-2xl text-ink-soft">{l(V.entrance.caption)}</figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── Where the tastings are: the vineyard at Dingač (primary) ── */}
       <section className="surface-sun grain py-16 md:py-28" aria-labelledby="tasting-location">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
