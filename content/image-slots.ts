@@ -1067,6 +1067,18 @@ export const imageSlots = {
     },
     src: '/media/archive/1960-letterhead.jpg',
   },
+  'archive-grape-statement': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Printed form "Obračun otkupljenog grožđa" with handwritten totals (owner photo IMG_20261220_110926, mail 21 Dec 2026).',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'A cooperative form titled “Obračun otkupljenog grožđa” (statement of purchased grapes) with handwritten figures, among old purchase cards.',
+      hr: 'Zadružni obrazac „Obračun otkupljenog grožđa” s rukom upisanim brojkama, među starim otkupnim karticama.', // REVIEW
+    },
+    src: '/media/archive/grape-statement.jpg',
+  },
   'archive-1967-potomje': {
     kind: 'image',
     ratio: '3/4',
