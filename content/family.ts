@@ -3,9 +3,10 @@
  * Anything the owner has not yet told us is a visible placeholder, never invented.
  */
 import type { ClaimId } from './history-claims';
+import type { ImageSlotId } from './image-slots';
 
 type L = { en: string; hr: string };
-export type Beat = { claim: ClaimId } | { year: L; title: L; text: L; placeholder?: boolean };
+export type Beat = ({ claim: ClaimId } | { year: L; title: L; text: L; placeholder?: boolean }) & { slot?: ImageSlotId };
 
 export const familyPage = {
   meta: {
@@ -48,6 +49,7 @@ export const familyPage = {
           en: 'A document of the Cooperative Union in Split (Zadružni savez u Splitu), dated 22 September 1914, from the time of Austria-Hungary, kept in our family archive.',
           hr: 'Dokument Zadružnog saveza u Splitu od 22. rujna 1914., iz vremena Austro-Ugarske, sačuvan u našem obiteljskom arhivu.', // REVIEW
         },
+        slot: 'archive-1914-letter',
       },
       { claim: 'prague-1935' },
       {
@@ -78,6 +80,7 @@ export const familyPage = {
           en: 'An original document of the Gornji Dingač agricultural cooperative in Pijavičino, dated 4 August 1960.',
           hr: 'Originalni dokument Poljoprivredne zadruge Gornji Dingač u Pijavičinu od 4. kolovoza 1960.', // REVIEW
         },
+        slot: 'archive-1960',
       },
       {
         year: { en: 'The 1960s', hr: 'Šezdesete' },
@@ -95,6 +98,7 @@ export const familyPage = {
           en: 'Original grape purchase cards of the PZ Dingač cooperative in Potomje, made out to Mato Vicelić. They record exceptionally high grape sugar readings — 24, 25 and even 26.',
           hr: 'Originalne otkupne kartice grožđa PZ Dingač u Potomju, na ime Mata Vicelića. Na njima su zabilježeni iznimno visoki sladori grožđa — 24, 25, pa i 26.', // REVIEW
         },
+        slot: 'archive-1967-sugar-26',
       },
       {
         year: { en: '2008', hr: '2008.' },
@@ -111,6 +115,35 @@ export const familyPage = {
         },
       },
     ] as Beat[],
+  },
+  /** Owner, 21 Dec 2026 (mail "Izmjene", THE FAMILY): original documents from the family archive. */
+  archive: {
+    label: { en: 'The Family', hr: 'Obitelj' },
+    title: { en: 'From Our Family Archives', hr: 'Iz našeg obiteljskog arhiva' }, // REVIEW
+    intro: [
+      {
+        en: 'In an old leather family suitcase we found what generations had kept: cooperative certificates, grape purchase cards and handwritten harvest records.',
+        hr: 'U starom obiteljskom kožnom kovčegu pronašli smo ono što su generacije čuvale: stare zadružne potvrde, otkupne kartice grožđa i rukom pisane evidencije berbi.', // REVIEW
+      },
+      {
+        en: 'They do not change our story. They prove it — in the original dates, the cooperative stamps and the name Vicelić, written by hand.',
+        hr: 'Oni ne mijenjaju našu priču. Oni je potvrđuju — originalnim datumima, zadružnim pečatima i imenom Vicelić, napisanim rukom.', // REVIEW
+      },
+    ],
+    hint: { en: 'Swipe through the documents · tap to enlarge', hr: 'Listajte dokumente · dodirnite za povećanje' }, // REVIEW
+    items: [
+      { slot: 'archive-1914-savez', year: { en: '1914', hr: '1914.' }, caption: { en: 'Zadružni savez u Splitu — Cooperative Union in Split, Austria-Hungary', hr: 'Zadružni savez u Splitu, Austro-Ugarska' } },
+      { slot: 'archive-1914-letter', year: { en: '22 Sept 1914', hr: '22. 9. 1914.' }, caption: { en: 'A letter of the Cooperative Union, dated Split, 22 September 1914', hr: 'Pismo Zadružnog saveza, Split, 22. rujna 1914.' } },
+      { slot: 'archive-1960', year: { en: '4 Aug 1960', hr: '4. 8. 1960.' }, caption: { en: 'PZ Gornji Dingač, Pijavičino — naming the Vicelić household', hr: 'PZ Gornji Dingač, Pijavičino — na ime domaćinstva Vicelić' } },
+      { slot: 'archive-1960-letterhead', year: { en: '1960', hr: '1960.' }, caption: { en: 'The Gornji Dingač letterhead, Pijavičino, Pelješac peninsula', hr: 'Zaglavlje zadruge Gornji Dingač, Pijavičino, poluotok Pelješac' } },
+      { slot: 'archive-1967-potomje', year: { en: '1967', hr: '1967.' }, caption: { en: 'Grape purchase cards of PZ “Dingač”, Potomje', hr: 'Otkupne kartice grožđa PZ „Dingač”, Potomje' } },
+      { slot: 'archive-1967-cards', year: { en: '1967', hr: '1967.' }, caption: { en: 'Cards in the name of Vicelić Mato — sugar readings of 24 and 26', hr: 'Kartice na ime Vicelić Mato — sladori 24 i 26' } },
+      { slot: 'archive-1967-sugar-26', year: { en: 'Sugar 26', hr: 'Slador 26' }, caption: { en: 'An exceptionally high grape sugar reading: 26', hr: 'Iznimno visok slador grožđa: 26' } },
+      { slot: 'archive-1967-sugar-25', year: { en: 'Sugar 25', hr: 'Slador 25' }, caption: { en: 'Another card for Vicelić: sugar 25', hr: 'Još jedna kartica na ime Vicelić: slador 25' } },
+      { slot: 'archive-1967-bundles', year: { en: 'The harvests', hr: 'Berbe' }, caption: { en: 'Bundles of purchase cards and handwritten harvest records', hr: 'Snopovi otkupnih kartica i rukom pisanih evidencija berbi' } },
+    ] as { slot: ImageSlotId; year: L; caption: L }[],
+    closing: 'Generations change. The land remains.', // owner's line, kept in English on both locales
+    closingHr: 'Generacije se mijenjaju. Zemlja ostaje.', // REVIEW
   },
   philosophy: {
     label: { en: 'How we work', hr: 'Kako radimo' }, // REVIEW

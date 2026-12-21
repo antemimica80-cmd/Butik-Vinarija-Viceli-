@@ -994,6 +994,139 @@ export const imageSlots = {
     },
     src: '/media/selekcija/selekcija-lying.jpg',
   },
+  // Owner, 21 Dec 2026 (mail "Izmjene", THE FAMILY): From Our Family Archives.
+  'archive-suitcase': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'The old family leather suitcase on a stone floor (owner photo, 20 Dec 2026).',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'The old leather family suitcase in which many of our documents were kept.',
+      hr: 'Stari obiteljski kožni kovčeg u kojem su sačuvani brojni dokumenti.', // REVIEW
+    },
+    src: '/media/archive/suitcase.jpg',
+  },
+  'archive-suitcase-open': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'The suitcase opened: diplomas, certificates and framed photographs inside.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'The suitcase opened, full of old diplomas, certificates and framed family photographs.',
+      hr: 'Otvoreni kovčeg pun starih diploma, svjedodžbi i uokvirenih obiteljskih fotografija.', // REVIEW
+    },
+    src: '/media/archive/suitcase-open.jpg',
+  },
+  'archive-1914-savez': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Letterhead of the Zadružni savez u Splitu, Austria-Hungary.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'A document of the Cooperative Union in Split (Zadružni savez u Splitu) from the time of Austria-Hungary.',
+      hr: 'Dokument Zadružnog saveza u Splitu iz vremena Austro-Ugarske.', // REVIEW
+    },
+    src: '/media/archive/1914-zadruzni-savez.jpg',
+  },
+  'archive-1914-letter': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Typed letter dated Split, 22 rujna 1914.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'A typed letter of the Cooperative Union, dated Split, 22 September 1914.',
+      hr: 'Strojem pisano pismo Zadružnog saveza, Split, 22. rujna 1914.', // REVIEW
+    },
+    src: '/media/archive/1914-split-letter.jpg',
+  },
+  'archive-1960': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'PZ Gornji Dingač letter, Pijavičino, 4.VIII.1960, naming the Vicelić household.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'A document of the Gornji Dingač cooperative, Pijavičino, dated 4 August 1960, naming the Vicelić household.',
+      hr: 'Dokument zadruge Gornji Dingač, Pijavičino, od 4. kolovoza 1960., na ime domaćinstva Vicelić.', // REVIEW
+    },
+    src: '/media/archive/1960-gornji-dingac.jpg',
+  },
+  'archive-1960-letterhead': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Green Gornji Dingač letterhead with a grape-vine emblem.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'The green Gornji Dingač letterhead with its grapevine emblem, Pijavičino, 1960.',
+      hr: 'Zeleno zaglavlje zadruge Gornji Dingač s grozdom, Pijavičino, 1960.', // REVIEW
+    },
+    src: '/media/archive/1960-letterhead.jpg',
+  },
+  'archive-1967-potomje': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Pink grape purchase cards stamped "Dingač" – Potomje, 1967.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'Pink grape purchase cards of the “Dingač” cooperative in Potomje, 1967.',
+      hr: 'Ružičaste otkupne kartice grožđa zadruge „Dingač” u Potomju, 1967.', // REVIEW
+    },
+    src: '/media/archive/1967-dingac-potomje.jpg',
+  },
+  'archive-1967-cards': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'A fan of 1967 purchase cards in the name of Vicelić Mato.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'Purchase cards in the name of Vicelić Mato, with the weights and sugar readings of each delivery.',
+      hr: 'Otkupne kartice na ime Vicelić Mato, s težinom i sladorom svake isporuke.', // REVIEW
+    },
+    src: '/media/archive/1967-cards.jpg',
+  },
+  'archive-1967-sugar-26': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Card detail: Šećera 26 %, Vicelić Mato.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'A card made out to Vicelić Mato recording a grape sugar reading of 26.',
+      hr: 'Kartica na ime Vicelić Mato sa zabilježenim sladorom grožđa od 26.', // REVIEW
+    },
+    src: '/media/archive/1967-sugar-26.jpg',
+  },
+  'archive-1967-sugar-25': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Card detail: Šećera 25 %, VICELIĆ.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'A card made out to Vicelić recording a grape sugar reading of 25.',
+      hr: 'Kartica na ime Vicelić sa zabilježenim sladorom grožđa od 25.', // REVIEW
+    },
+    src: '/media/archive/1967-sugar-25.jpg',
+  },
+  'archive-1967-bundles': {
+    kind: 'image',
+    ratio: '3/4',
+    tone: 'sun',
+    shot: 'Bundles of old purchase cards and harvest records.',
+    light: 'Owner photo from the family archive (21 Dec 2026) — original colours, no retouching.',
+    alt: {
+      en: 'Bundles of old purchase cards and handwritten harvest records, kept for decades.',
+      hr: 'Snopovi starih otkupnih kartica i rukom pisanih evidencija berbi, čuvani desetljećima.', // REVIEW
+    },
+    src: '/media/archive/1967-bundles.jpg',
+  },
 } satisfies Record<string, ImageSlotDef>;
 
 export type ImageSlotId = keyof typeof imageSlots;

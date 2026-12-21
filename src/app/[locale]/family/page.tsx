@@ -6,6 +6,7 @@ import { familyPage as F } from '@content/family';
 import { historyClaims } from '@content/history-claims';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
+import { Filmstrip } from '@/components/ui/Filmstrip';
 import { ArrowRight } from '@/components/ui/icons';
 import { alternates } from '@/lib/seo';
 
@@ -92,6 +93,11 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
                   <p className={`font-mono text-sm ${placeholder ? 'text-ink-soft' : 'text-sun-deep'}`}>{year}</p>
                   {title && <h3 className="mt-3 text-display-s font-light">{title}</h3>}
                   <p className={`mt-3 max-w-xl ${title ? 'text-ink-soft' : 'text-display-s font-light'}`}>{text}</p>
+                  {b.slot && (
+                    <div className="mt-6 w-40 md:w-48">
+                      <ImageSlot id={b.slot} zoom="archive-timeline" ratio="3/4" sizes="12rem" />
+                    </div>
+                  )}
                   {claim && !claim.verified && (
                     <p className="mt-2 font-mono text-xs text-ink-soft">{locale === 'hr' ? 'Izvor će biti dodan' : 'Source to be added'}</p>
                   )}
@@ -124,6 +130,58 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
               </p>
             ))}
             <p className="mt-8 text-display-s font-light italic">{F.heritage.signature}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── From Our Family Archives (owner, 21 Dec 2026) ── */}
+      <section className="surface-shade grain overflow-hidden py-24 md:py-36" aria-labelledby="archive-title">
+        <div className="container-x">
+          <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-6">
+              <ImageSlot id="archive-suitcase" zoom="archive" sizes="(min-width: 1024px) 45vw, 100vw" />
+            </Reveal>
+            <Reveal delay={150} className="lg:col-span-5 lg:col-start-8">
+              <p className="label text-sun">{l(F.archive.label)}</p>
+              <h2 id="archive-title" className="mt-5 text-display-l font-light">
+                {l(F.archive.title)}
+              </h2>
+              {F.archive.intro.map((p, i) => (
+                <p key={i} className="mt-6 text-lede text-bone/75">
+                  {l(p)}
+                </p>
+              ))}
+              <div className="mt-10 w-2/3 max-w-xs">
+                <ImageSlot id="archive-suitcase-open" zoom="archive" sizes="(min-width: 1024px) 20vw, 60vw" />
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal className="mt-20 md:mt-28">
+            <p className="label mb-6 text-bone/55">{l(F.archive.hint)}</p>
+            <Filmstrip label={l(F.archive.title)} prev={locale === 'hr' ? 'Prethodni' : 'Previous'} next={locale === 'hr' ? 'Sljedeći' : 'Next'}>
+              {F.archive.items.map((it) => (
+                <figure key={it.slot}>
+                  <ImageSlot id={it.slot} zoom="archive" ratio="3/4" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 78vw" />
+                  <figcaption className="mt-4">
+                    <span className="block font-mono text-sm text-sun">{l(it.year)}</span>
+                    <span className="mt-1 block text-sm text-bone/70">{l(it.caption)}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </Filmstrip>
+          </Reveal>
+
+          <Reveal className="mt-24 border-t border-bone/15 pt-20 text-center md:mt-32 md:pt-28">
+            <p lang="en" className="mx-auto max-w-5xl text-[clamp(2.25rem,1rem+5.5vw,6.5rem)] leading-[1] font-light tracking-[-0.02em]" style={{ fontFamily: 'var(--font-display)' }}>
+              {F.archive.closing.split('. ').map((part, i, all) => (
+                <span key={i} className={`block ${i === 1 ? 'text-sun-pale italic' : ''}`}>
+                  {part}
+                  {i < all.length - 1 ? '.' : ''}
+                </span>
+              ))}
+            </p>
+            {locale === 'hr' && <p className="mt-8 text-lede text-bone/60 italic">{F.archive.closingHr}</p>}
           </Reveal>
         </div>
       </section>
