@@ -16,7 +16,9 @@ export function FloatingActions() {
   const t = useTranslations();
   const pathname = usePathname();
   const showBar = !hideBookBarOn(pathname);
-  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t('whatsapp.prefill'))}`;
+  // Plain universal wa.me link (owner's request): no prefilled text and no
+  // app-specific scheme, so the phone opens whichever WhatsApp the visitor uses.
+  const wa = `https://wa.me/${site.whatsapp}`;
 
   return (
     <>
