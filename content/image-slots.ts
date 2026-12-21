@@ -909,6 +909,45 @@ export const imageSlots = {
     src: '/media/guests/two-toast-sea.jpg',
     position: 'object-[50%_38%]',
   },
+  'guests-girl-glass-vineyard': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Owner photo 12 (mail 21 Dec 2026): a young woman with a glass of wine in the vineyard.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A young woman in a white dress and headscarf holding a glass of rosé in the vineyard, the sea behind.',
+      hr: 'Djevojka u bijeloj haljini i s maramom drži čašu roséa u vinogradu, iza nje more.', // REVIEW
+    },
+    src: '/media/guests/girl-glass-vineyard.jpg',
+    position: 'object-[50%_35%]',
+  },
+  'guests-terrace-sea': {
+    kind: 'image',
+    ratio: '3/2',
+    tone: 'sun',
+    shot: 'Owner photo (mail 21 Dec 2026): a guest looking out to sea from the terrace.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A guest sitting on the terrace, looking out over the open sea.',
+      hr: 'Gošća sjedi na terasi i gleda prema otvorenom moru.', // REVIEW
+    },
+    src: '/media/guests/terrace-sea-view-guest.jpg',
+    position: 'object-[45%_50%]',
+  },
+  'guests-vineyard-glass-sea': {
+    kind: 'image',
+    ratio: '4/5',
+    tone: 'sun',
+    shot: 'Owner photo (mail 21 Dec 2026): a guest tasting wine among the Dingač vines, the sea below.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A guest in a white dress tasting wine among the Dingač vines, the sea below.',
+      hr: 'Gošća u bijeloj haljini kuša vino među trsovima Dingača, ispod nje more.', // REVIEW
+    },
+    src: '/media/guests/vineyard-glass-sea.jpg',
+    position: 'object-[40%_45%]',
+  },
   'guests-couple-laugh': {
     kind: 'image',
     ratio: '4/5',

@@ -60,7 +60,7 @@ export const experiences = [
       { wine: { en: 'Dingač Selekcija 2024', hr: 'Dingač Selekcija 2024' }, food: { en: 'dark chocolate', hr: 'crna čokolada' } },
     ],
     imageSlot: 'guests-vineyard-sip', // owner, 15 Dec 2026
-    gallery: ['guests-three-vineyard', 'guests-dingac-board', 'guests-couple', 'private-pour', 'pouring-wine', 'dingac-2021-stone'],
+    gallery: ['guests-three-vineyard', 'guests-dingac-board', 'guests-couple', 'guests-girl-glass-vineyard', 'guests-terrace-sea', 'guests-vineyard-glass-sea'], // owner, 21 Dec 2026: replace 859/860/861
     proposalValues: false,
   },
   {
