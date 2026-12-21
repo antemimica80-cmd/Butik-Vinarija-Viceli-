@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocale } from 'next-intl';
 
-type Item = { src: string; alt: string };
+type Item = { src: string; alt: string; caption?: string };
 
 const t = {
   open: { en: 'Enlarge image', hr: 'Povećaj sliku' },
@@ -16,7 +16,7 @@ const t = {
  * Click an image to see it full screen. Images that share a `group` (e.g. a wine's
  * gallery) can be paged with the arrows, the arrow keys or a swipe.
  */
-export function Zoom({ src, alt, group, children }: Item & { group?: string; children: ReactNode }) {
+export function Zoom({ src, alt, caption, group, children }: Item & { group?: string; children: ReactNode }) {
   const locale = useLocale() as 'en' | 'hr';
   const dialog = useRef<HTMLDialogElement>(null);
   const [items, setItems] = useState<Item[]>([]);
@@ -25,8 +25,8 @@ export function Zoom({ src, alt, group, children }: Item & { group?: string; chi
 
   function open() {
     const list = group
-      ? [...document.querySelectorAll<HTMLElement>(`[data-zoom-group="${group}"]`)].map((el) => ({ src: el.dataset.zoomSrc!, alt: el.dataset.zoomAlt ?? '' }))
-      : [{ src, alt }];
+      ? [...document.querySelectorAll<HTMLElement>(`[data-zoom-group="${group}"]`)].map((el) => ({ src: el.dataset.zoomSrc!, alt: el.dataset.zoomAlt ?? '', caption: el.dataset.zoomCaption }))
+      : [{ src, alt, caption }];
     setItems(list);
     setIndex(Math.max(0, list.findIndex((x) => x.src === src)));
     dialog.current?.showModal();
@@ -58,6 +58,7 @@ export function Zoom({ src, alt, group, children }: Item & { group?: string; chi
         data-zoom-group={group}
         data-zoom-src={src}
         data-zoom-alt={alt}
+        data-zoom-caption={caption}
         aria-label={`${t.open[locale]}: ${alt}`}
         className="group/zoom relative block w-full cursor-zoom-in text-left"
       >
@@ -88,11 +89,12 @@ export function Zoom({ src, alt, group, children }: Item & { group?: string; chi
           touchX.current = null;
         }}
       >
-        <div data-zoom-close className="flex h-full w-full items-center justify-center bg-basalt/[0.97] p-4 md:p-10">
+        <div data-zoom-close className="flex h-full w-full flex-col items-center justify-center gap-4 bg-basalt/[0.97] p-4 md:p-10">
           {current && (
             // eslint-disable-next-line @next/next/no-img-element -- full-size original in a modal
-            <img src={current.src} alt={current.alt} className="max-h-full max-w-full object-contain shadow-2xl" />
+            <img src={current.src} alt={current.alt} className={`${current.caption ? 'max-h-[calc(100%-6rem)]' : 'max-h-full'} max-w-full object-contain shadow-2xl`} />
           )}
+          {current?.caption && <p className="max-w-2xl text-center text-sm text-bone/80 md:text-base">{current.caption}</p>}
         </div>
         <button type="button" onClick={close} aria-label={t.close[locale]} className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-bone/10 text-bone hover:bg-bone/20">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">

@@ -31,13 +31,15 @@ type Props = {
   ratio?: string;
   /** Click to enlarge. A string groups images so they can be paged together. */
   zoom?: boolean | string;
+  /** Short explanation shown under the enlarged image. */
+  caption?: string;
 };
 
 /**
  * A named photography slot. Renders the real image when `src` is set in
  * content/image-slots.ts, otherwise a neutral tone with the art-direction label.
  */
-export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill, compact, labelTop, bare, ratio, zoom, position = '' }: Props) {
+export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill, compact, labelTop, bare, ratio, zoom, caption, position = '' }: Props) {
   const locale = useLocale() as 'en' | 'hr';
   const slot: ImageSlotDef = imageSlots[id];
   const style = {
@@ -77,7 +79,7 @@ export function ImageSlot({ id, sizes = '100vw', priority, className = '', fill,
     );
     if (!zoom || fill) return image;
     return (
-      <Zoom src={mediaUrl(slot.src)} alt={slot.alt[locale]} group={typeof zoom === 'string' ? zoom : undefined}>
+      <Zoom src={mediaUrl(slot.src)} alt={slot.alt[locale]} caption={caption} group={typeof zoom === 'string' ? zoom : undefined}>
         {image}
       </Zoom>
     );

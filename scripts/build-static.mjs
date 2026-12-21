@@ -93,7 +93,7 @@ for (const [from, to] of Object.entries(hrPaths)) {
   cpSync(src, join('out', 'hr', to), { recursive: true });
 }
 // Nested Croatian segments: /hr/trgovina/cart → /hr/trgovina/kosarica
-const nested = [['trgovina', 'cart', 'kosarica']];
+const nested = [['trgovina', 'cart', 'kosarica'], ['obitelj', 'archive', 'arhiv']];
 for (const [parent, from, to] of nested) {
   const src = join('out', 'hr', parent, from);
   if (existsSync(src)) cpSync(src, join('out', 'hr', parent, to), { recursive: true });

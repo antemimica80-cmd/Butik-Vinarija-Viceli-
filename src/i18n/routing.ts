@@ -16,6 +16,7 @@ export const routing = defineRouting({
     '/experience/booked': { en: '/experience/booked', hr: '/degustacije/potvrda' },
     '/dingac': '/dingac',
     '/family': { en: '/family', hr: '/obitelj' },
+    '/family/archive': { en: '/family/archive', hr: '/obitelj/arhiv' },
     '/wines': { en: '/wines', hr: '/vina' },
     '/wines/[slug]': { en: '/wines/[slug]', hr: '/vina/[slug]' },
     '/shop': { en: '/shop', hr: '/trgovina' },
