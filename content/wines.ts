@@ -169,8 +169,9 @@ export const wines = [
         hr: 'Radimo ga onako kako se u našoj obitelji nekad radilo: vino spontano fermentira na prirodnim kvascima, u velikim posudama i bez kontrole temperature, a zatim dvije godine odležava u korištenim barrique bačvama. Samo od sebe dosegne oko 17 % alkohola i zadrži oko 10 g/L ostatka šećera.', // REVIEW
       },
       {
-        en: 'It is the wine that keeps our family’s old way of making Dingač alive — and the one closest to him. About 500 bottles a year; availability is limited.',
-        hr: 'To je vino koje u našoj obitelji čuva stari način proizvodnje Dingača — i ono koje nas najviše veže uz njega. Oko 500 boca godišnje; dostupnost je ograničena.', // REVIEW
+        // Owner, 21 Dec 2026: in his own voice.
+        en: 'It is the wine that keeps our family’s traditional way of making Dingač alive — and the one closest to my heart. Only around 500 bottles are produced each year.',
+        hr: 'To je vino koje čuva tradicionalni način na koji naša obitelj radi Dingač — i ono koje mi je najbliže srcu. Svake godine proizvede se samo oko 500 boca.', // REVIEW
       },
     ],
     sheet: {
