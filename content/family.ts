@@ -40,6 +40,15 @@ export const familyPage = {
     label: { en: 'The story', hr: 'Priča' },
     title: { en: 'A long patience.', hr: 'Dugo strpljenje.' }, // REVIEW
     beats: [
+      // Owner, 21 Dec 2026 (mail "Izmjene", THE FAMILY): new dated beats from the family archive. Existing beats stay.
+      {
+        year: { en: '1914', hr: '1914.' },
+        title: { en: 'A cooperative document from Austria-Hungary', hr: 'Zadružni dokument iz doba Austro-Ugarske' }, // REVIEW
+        text: {
+          en: 'A document of the Cooperative Union in Split (Zadružni savez u Splitu), dated 22 September 1914, from the time of Austria-Hungary, kept in our family archive.',
+          hr: 'Dokument Zadružnog saveza u Splitu od 22. rujna 1914., iz vremena Austro-Ugarske, sačuvan u našem obiteljskom arhivu.', // REVIEW
+        },
+      },
       { claim: 'prague-1935' },
       {
         year: { en: 'The war', hr: 'Rat' }, // REVIEW
@@ -47,11 +56,44 @@ export const familyPage = {
         text: { en: 'In the Second World War production was shut down. For decades the family made wine only for its own table — but the vineyards were never abandoned.', hr: 'U Drugom svjetskom ratu proizvodnja je ugašena. Desetljećima je obitelj radila vino samo za svoj stol — ali vinogradi nikad nisu bili zapušteni.' }, // REVIEW
       },
       {
+        year: { en: 'After the Second World War', hr: 'Nakon Drugog svjetskog rata' },
+        title: { en: 'Within the cooperative', hr: 'Unutar zadruge' }, // REVIEW
+        text: {
+          en: 'With the change of the social and economic system, the family carried its winegrowing tradition on within the cooperative system.',
+          hr: 'Promjenom društvenog i gospodarskog sustava obitelj nastavlja vinogradarsku tradiciju unutar zadružnog sustava.',
+        },
+      },
+      {
         year: { en: '1957', hr: '1957.' },
         title: { en: 'The oldest known preserved Dingač.', hr: 'Najstariji poznati sačuvani Dingač.' }, // REVIEW
         text: {
           en: 'The Vicelić family is the proud custodian of what is believed to be the oldest preserved vintage of Dingač, dating back to 1957. This remarkable piece of Croatian winemaking history is preserved in a 20-litre glass demijohn in our family cellar in Pijavičino.',
           hr: 'Obitelj Vicelić s ponosom čuva ono što se smatra najstarijom sačuvanom berbom Dingača, iz 1957. godine. Ovaj iznimni dio hrvatske vinarske povijesti čuva se u staklenoj demižani od 20 litara u našem obiteljskom podrumu u Pijavičinu.', // REVIEW
+        },
+      },
+      {
+        year: { en: '1960', hr: '1960.' },
+        title: { en: 'PZ Gornji Dingač, Pijavičino', hr: 'PZ Gornji Dingač, Pijavičino' },
+        text: {
+          en: 'An original document of the Gornji Dingač agricultural cooperative in Pijavičino, dated 4 August 1960.',
+          hr: 'Originalni dokument Poljoprivredne zadruge Gornji Dingač u Pijavičinu od 4. kolovoza 1960.', // REVIEW
+        },
+      },
+      {
+        year: { en: 'The 1960s', hr: 'Šezdesete' },
+        title: { en: '128 families. 28.2 hectares.', hr: '128 obitelji. 28,2 hektara.' },
+        text: {
+          en: 'In the 1960s, 128 winegrowing families worked just 28.2 hectares of vineyards on Dingač.',
+          hr: 'Šezdesetih godina 128 vinogradarskih obitelji obrađivalo je svega 28,2 hektara vinograda na Dingaču.',
+        },
+      },
+      { claim: 'pdo-1964' },
+      {
+        year: { en: '1967', hr: '1967.' },
+        title: { en: 'Grape cards in the name of Mato Vicelić', hr: 'Otkupne kartice na ime Mata Vicelića' }, // REVIEW
+        text: {
+          en: 'Original grape purchase cards of the PZ Dingač cooperative in Potomje, made out to Mato Vicelić. They record exceptionally high grape sugar readings — 24, 25 and even 26.',
+          hr: 'Originalne otkupne kartice grožđa PZ Dingač u Potomju, na ime Mata Vicelića. Na njima su zabilježeni iznimno visoki sladori grožđa — 24, 25, pa i 26.', // REVIEW
         },
       },
       {
