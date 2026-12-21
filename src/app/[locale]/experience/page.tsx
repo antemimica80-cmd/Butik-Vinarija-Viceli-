@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { experiencePage as P, faq } from '@content/booking';
 import { experiences } from '@content/experiences';
 import { site } from '@content/site';
+import { experienceQuote, pressCopy } from '@content/press';
 import type { ImageSlotId } from '@content/image-slots';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
@@ -131,6 +132,26 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
             <p className="mx-auto max-w-3xl text-center text-display-s font-light text-ink-soft">{l(P.lede)}</p>
           </Reveal>
         </div>
+      </section>
+
+      {/* ── Press: The Boston Globe on the tasting (owner, 21 Dec 2026) ── */}
+      <section className="surface-shade grain py-20 md:py-28" aria-label={l(pressCopy.eyebrow)}>
+        <Reveal className="container-x text-center">
+          <p className="label text-sun-pale">{l(pressCopy.eyebrow)}</p>
+          <figure className="mx-auto mt-8 max-w-4xl">
+            <blockquote className="text-[clamp(2rem,1rem+4vw,4.5rem)] leading-[1.05] font-light italic">
+              <p lang="en">“{experienceQuote.quote.replace(/-/g, '\u2011')}”</p>
+            </blockquote>
+            <figcaption className="label mt-8 text-bone/70">
+              {experienceQuote.author} · {experienceQuote.role}
+            </figcaption>
+          </figure>
+          {experienceQuote.url && (
+            <a href={experienceQuote.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm text-sun-pale underline underline-offset-4 hover:text-bone">
+              {l(pressCopy.readArticle)} ↗
+            </a>
+          )}
+        </Reveal>
       </section>
 
       {/* ── Guests at the estate: people, not only landscapes ── */}

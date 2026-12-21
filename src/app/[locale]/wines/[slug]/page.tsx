@@ -244,6 +244,11 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
                   </blockquote>
                   <figcaption className="label mt-4 text-ink-soft">
                     {q.author} · {q.role}
+                    {q.url && (
+                      <a href={q.url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-sun-deep underline underline-offset-4 hover:text-ink">
+                        {l(pressCopy.readArticle)} ↗
+                      </a>
+                    )}
                   </figcaption>
                 </figure>
               ))}

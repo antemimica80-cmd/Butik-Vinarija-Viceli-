@@ -40,14 +40,14 @@ export const accolades: Accolade[] = [
 /** Images for the recognition carousel on the home page (owner's material). */
 export const awardImages = ['decanter-2020', 'award-kvarner', 'award-vivino'] as const;
 
-export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' | 'opolo-rose' };
+export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' | 'opolo-rose'; url?: string };
 
 /** Quotes as printed in the estate catalogue and brochure (2025) (English originals; typos in the catalogue corrected). */
 export const pressQuotes: PressQuote[] = [
   {
     quote: 'A full-bodied red wine made from the local Plavac Mali grape, a parent of Zinfandel. Red plum fruit, nuanced spice and oak are underpinned by a firm but ripe tannic structure. A real find from Croatia’s beautiful limestone coast.',
     author: 'Martin Hudson',
-    role: 'Berry Bros & Rudd',
+    role: 'Master of Wine · Berry Bros & Rudd', // owner, 21 Dec 2026
     wine: 'dingac',
   },
   {
@@ -55,6 +55,14 @@ export const pressQuotes: PressQuote[] = [
     author: 'Rose Murray Brown',
     role: 'Master of Wine',
     wine: 'dingac',
+  },
+  // Owner, 21 Dec 2026: original quote from The Boston Globe, also featured on the Wine Experience page.
+  {
+    quote: 'The most organic of wine-tasting experiences.',
+    author: 'Thomas Breathnach',
+    role: 'The Boston Globe · September 2013',
+    wine: 'dingac',
+    url: 'https://www.bostonglobe.com/lifestyle/travel/2013/09/15/culinary-tour-dubrovnik-croatia-hinterland/qkCPiE1Vy05DXEzEz1qAOO/story.html',
   },
   {
     quote: 'Mateo Vicelić has dedicated himself to revitalising his limestone vineyards. … This medium-bodied red from the Plavac Mali grape … displays plums, blackberries and a spicy perfume. It has a tannic structure backed up by dark cherry characters and a breezy freshness.',
@@ -90,4 +98,8 @@ export const pressCopy = {
     hr: 'U Londonu Vicelić Dingač prodaje Berry Bros & Rudd.', // REVIEW
   },
   quotes: { en: 'What they wrote', hr: 'Što su napisali' }, // REVIEW
+  readArticle: { en: 'Read the article', hr: 'Pročitajte članak' },
 };
+
+/** The Boston Globe quote, featured on the Wine Experience page (owner, 21 Dec 2026). */
+export const experienceQuote = pressQuotes.find((q) => q.author === 'Thomas Breathnach')!;
