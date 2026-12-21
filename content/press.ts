@@ -89,6 +89,13 @@ export const pressQuotes: PressQuote[] = [
     role: 'WSET Level 2',
     wine: 'opolo-rose',
   },
+  // Owner, 21 Dec 2026: text exactly as supplied; shown without attribution (the "ChatGPT · OpenAI" line was a mistake).
+  {
+    quote: 'Dingač Selekcija is more than a wine. It is a living expression of a tradition that refuses to disappear. Born from century-old vines and crafted as generations before us once did, it preserves the untamed character of Dingač. A rare wine that carries not only the intensity of its terroir, but also the memory of those who cultivated it.',
+    author: '',
+    role: '',
+    wine: 'dingac-selekcija',
+  },
 ];
 
 export const pressCopy = {
@@ -106,12 +113,13 @@ export const pressCopy = {
 /**
  * Owner, 21 Dec 2026 ("More of this wine"): instead of extra photos, each wine page highlights
  * one award and/or one critic's quote about that wine. Wines with nothing suitable show nothing
- * Rosé text supplied by the owner, 21 Dec 2026. Selekcija: none (the ChatGPT text was removed, owner via Ante, 21 Dec 2026).
+ * Rosé and Selekcija texts supplied by the owner, 21 Dec 2026.
  */
-export const featuredRecognition: Partial<Record<PressQuote['wine'], { award?: string; quoteAuthor?: string }>> = {
+export const featuredRecognition: Partial<Record<PressQuote['wine'], { award?: string; quoteAuthor?: string; firstQuote?: boolean }>> = {
   dingac: { award: 'Decanter World Wine Awards 2020', quoteAuthor: 'Martin Hudson' },
   'plavac-mali': { quoteAuthor: 'Will Heslop' },
   'opolo-rose': { quoteAuthor: 'Lucija Vicelić' }, // owner, 21 Dec 2026
+  'dingac-selekcija': { firstQuote: true }, // owner, 21 Dec 2026
 };
 
 /** The Boston Globe quote, featured on the Wine Experience page (owner, 21 Dec 2026). */

@@ -89,7 +89,7 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
   const awards = accolades.filter((a) => a.wine === w.slug);
   const feat = featuredRecognition[w.slug as keyof typeof featuredRecognition];
   const featAward = feat?.award ? awards.find((a) => `${a.source} ${a.year}` === feat.award) : undefined;
-  const featQuote = feat?.quoteAuthor ? quotes.find((q) => q.author === feat.quoteAuthor) : undefined;
+  const featQuote = feat?.firstQuote ? quotes[0] : feat?.quoteAuthor ? quotes.find((q) => q.author === feat.quoteAuthor) : undefined;
 
   return (
     <>
@@ -221,9 +221,11 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
                       <blockquote className="text-lede font-light italic">
                         <p lang="en">“{featQuote.quote}”</p>
                       </blockquote>
-                      <figcaption className="label mt-4 text-ink-soft">
-                        {featQuote.author} · {featQuote.role}
-                      </figcaption>
+                      {featQuote.author && (
+                        <figcaption className="label mt-4 text-ink-soft">
+                          {featQuote.author} · {featQuote.role}
+                        </figcaption>
+                      )}
                     </figure>
                   )}
                 </div>
@@ -256,12 +258,12 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
             )}
             <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
               {quotes.map((q) => (
-                <figure key={q.author} className="border-t border-basalt/20 pt-6">
+                <figure key={q.quote.slice(0, 40)} className="border-t border-basalt/20 pt-6">
                   <blockquote className="text-lede font-light italic">
                     <p lang="en">“{q.quote}”</p>
                   </blockquote>
                   <figcaption className="label mt-4 text-ink-soft">
-                    {q.author} · {q.role}
+                    {q.author && `${q.author} · ${q.role}`}
                     {q.url && (
                       <a href={q.url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-sun-deep underline underline-offset-4 hover:text-ink">
                         {l(pressCopy.readArticle)} ↗
