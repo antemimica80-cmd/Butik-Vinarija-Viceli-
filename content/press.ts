@@ -89,11 +89,11 @@ export const pressQuotes: PressQuote[] = [
     role: 'WSET Level 2',
     wine: 'opolo-rose',
   },
-  // Owner, 21 Dec 2026: text exactly as supplied; shown without attribution (the "ChatGPT · OpenAI" line was a mistake).
+  // Owner, 21 Dec 2026: text exactly as supplied; attribution as requested by the owner (later mail, same day).
   {
     quote: 'Dingač Selekcija is more than a wine. It is a living expression of a tradition that refuses to disappear. Born from century-old vines and crafted as generations before us once did, it preserves the untamed character of Dingač. A rare wine that carries not only the intensity of its terroir, but also the memory of those who cultivated it.',
-    author: '',
-    role: '',
+    author: 'ChatGPT',
+    role: 'OpenAI — AI editorial note',
     wine: 'dingac-selekcija',
   },
 ];
