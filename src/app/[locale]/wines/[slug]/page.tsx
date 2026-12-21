@@ -16,7 +16,7 @@ import { proposalPrices, shopCopy as S } from '@content/products';
 import { products } from '@/lib/shop/catalog';
 import { absolute, alternates, jsonLd } from '@/lib/seo';
 import { productLd } from '@/lib/shop/ld';
-import { accolades, pressCopy, pressQuotes } from '@content/press';
+import { accolades, featuredRecognition, pressCopy, pressQuotes } from '@content/press';
 
 export const dynamicParams = false;
 
@@ -87,6 +87,9 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
   const certified = true;
   const quotes = pressQuotes.filter((q) => q.wine === w.slug);
   const awards = accolades.filter((a) => a.wine === w.slug);
+  const feat = featuredRecognition[w.slug as keyof typeof featuredRecognition];
+  const featAward = feat?.award ? awards.find((a) => `${a.source} ${a.year}` === feat.award) : undefined;
+  const featQuote = feat?.quoteAuthor ? quotes.find((q) => q.author === feat.quoteAuthor) : undefined;
 
   return (
     <>
@@ -196,19 +199,34 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
               </dl>
             </Reveal>
 
-            {product.detailSlots && product.detailSlots.length > 0 && (
+            {/* Owner, 21 Dec 2026: recognition instead of extra photos; omitted when there is none. */}
+            {(featAward || featQuote) && (
               <Reveal delay={150} className="mt-16">
                 <h2 className="label flex items-center gap-4 text-basalt">
                   <span className="font-mono tracking-normal text-sun-deep">D</span>
-                  {l(W.gallery)}
+                  {l(pressCopy.featured)}
                 </h2>
-                <ul className={`mt-6 grid grid-cols-2 gap-4 ${product.detailSlots.length === 3 ? 'sm:grid-cols-3' : product.detailSlots.length === 4 ? 'sm:grid-cols-4' : ''}`}>
-                  {product.detailSlots.map((id) => (
-                    <li key={id}>
-                      <ImageSlot id={id as ImageSlotId} zoom={`wine-${w.slug}`} ratio="3/4" compact sizes="(min-width: 1024px) 20vw, 45vw" />
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-6 border-l-2 border-sun pl-6">
+                  {featAward && (
+                    <p>
+                      <span className="block font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
+                        {featAward.source} · {featAward.year}
+                      </span>
+                      <span className="mt-2 block text-display-s font-light">{l(featAward.title)}</span>
+                      <span className="mt-1 block text-sm text-ink-soft">{l(featAward.detail)}</span>
+                    </p>
+                  )}
+                  {featQuote && (
+                    <figure className={featAward ? 'mt-8' : ''}>
+                      <blockquote className="text-lede font-light italic">
+                        <p lang="en">“{featQuote.quote}”</p>
+                      </blockquote>
+                      <figcaption className="label mt-4 text-ink-soft">
+                        {featQuote.author} · {featQuote.role}
+                      </figcaption>
+                    </figure>
+                  )}
+                </div>
               </Reveal>
             )}
           </div>

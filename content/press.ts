@@ -99,6 +99,17 @@ export const pressCopy = {
   },
   quotes: { en: 'What they wrote', hr: 'Što su napisali' }, // REVIEW
   readArticle: { en: 'Read the article', hr: 'Pročitajte članak' },
+  featured: { en: 'Recognition', hr: 'Priznanje' }, // REVIEW
+};
+
+/**
+ * Owner, 21 Dec 2026 ("More of this wine"): instead of extra photos, each wine page highlights
+ * one award and/or one critic's quote about that wine. Wines with nothing suitable show nothing
+ * (the Rosé's only quote is from the family, the Selekcija has none yet).
+ */
+export const featuredRecognition: Partial<Record<PressQuote['wine'] | 'dingac-selekcija', { award?: string; quoteAuthor?: string }>> = {
+  dingac: { award: 'Decanter World Wine Awards 2020', quoteAuthor: 'Martin Hudson' },
+  'plavac-mali': { quoteAuthor: 'Will Heslop' },
 };
 
 /** The Boston Globe quote, featured on the Wine Experience page (owner, 21 Dec 2026). */
