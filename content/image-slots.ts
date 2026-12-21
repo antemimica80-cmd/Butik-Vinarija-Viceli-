@@ -883,6 +883,32 @@ export const imageSlots = {
     src: '/media/guests/couple-toast.jpg',
     position: 'object-[50%_40%]',
   },
+  'guests-rose-glass': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Owner photo 9 (mail 21 Dec 2026): a glass of rosé held by a guest in a white dress, vineyard behind.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'A guest in a white lace dress holding a glass of Opolo Rosé, sitting on a stone wall above the vineyard.',
+      hr: 'Gošća u bijeloj čipkastoj haljini drži čašu Opolo roséa, sjedeći na kamenom zidu iznad vinograda.', // REVIEW
+    },
+    src: '/media/guests/rose-glass-vineyard.jpg',
+    position: 'object-[50%_45%]',
+  },
+  'guests-two-toast-sea': {
+    kind: 'image',
+    ratio: '2/3',
+    tone: 'sun',
+    shot: 'Owner photo 14 (mail 21 Dec 2026): two guests toasting in the vineyard, the sea behind.',
+    light: 'As supplied by the estate.',
+    alt: {
+      en: 'Two guests raising their glasses in the vineyard, with a view of the sea.',
+      hr: 'Dvije gošće nazdravljaju u vinogradu s pogledom na more.', // REVIEW
+    },
+    src: '/media/guests/two-toast-sea.jpg',
+    position: 'object-[50%_38%]',
+  },
   'guests-couple-laugh': {
     kind: 'image',
     ratio: '4/5',

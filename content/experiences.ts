@@ -110,7 +110,7 @@ export const experiences = [
       { wine: { en: 'Dingač Selekcija 2024', hr: 'Dingač Selekcija 2024' }, food: { en: 'bottarga — cured coastal caviar', hr: 'butarga — sušeni kavijar s obale' } },
     ],
     imageSlot: 'guests-three-table', // owner, 15 Dec 2026
-    gallery: ['mateo-decanting', 'guests-couple-laugh', 'guests-board-bottle', 'vineyard-tasting', 'tasting-table-sun', 'rose-toast-swing'],
+    gallery: ['guests-two-toast-sea', 'guests-couple-laugh', 'guests-board-bottle', 'vineyard-tasting', 'guests-rose-glass', 'rose-toast-swing'], // owner, 21 Dec 2026: 14 + 9 replace decanter + olive oil
     proposalValues: false,
   },
 ] satisfies Experience[];
