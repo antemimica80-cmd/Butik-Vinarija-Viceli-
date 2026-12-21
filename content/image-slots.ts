@@ -586,8 +586,8 @@ export const imageSlots = {
     shot: 'Kvarner Trophy 2021 certificate and trophy (owner image).',
     light: 'As supplied by the estate.',
     alt: {
-      en: 'Kvarner International Eco Wine Trophy 2021: Best Organic Wine in Croatia, Dingač Vicelić 2021.',
-      hr: 'Kvarner International Eco Wine Trophy 2021: najbolje ekološko vino u Hrvatskoj, Dingač Vicelić 2021.', // REVIEW
+      en: 'Kvarner International Wine Trophy 2021: Best Organic Wine in Croatia, Dingač Vicelić 2021.',
+      hr: 'Kvarner International Wine Trophy 2021: najbolje ekološko vino u Hrvatskoj, Dingač Vicelić 2021.', // REVIEW
     },
     src: '/media/kvarner-eco-wine-trophy-2021.jpg',
   },

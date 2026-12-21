@@ -22,7 +22,7 @@ export const accolades: Accolade[] = [
     wine: 'dingac',
   },
   {
-    source: 'Kvarner International Eco Wine Trophy',
+    source: 'Kvarner International Wine Trophy', // name corrected by the owner, 21 Dec 2026
     year: '2021',
     title: { en: 'Best Organic Wine', hr: 'Najbolje ekološko vino' }, // owner, Dec 2026
     detail: { en: 'Dingač Vicelić 2021', hr: 'Dingač Vicelić 2021' },
