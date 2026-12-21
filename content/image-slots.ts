@@ -962,13 +962,13 @@ export const imageSlots = {
     kind: 'image',
     ratio: '2/3',
     tone: 'cellar',
-    shot: 'Owner photo, 16 Dec 2026: three bottles of Dingač Selekcija 2024 in the straw box (original).',
+    shot: 'Owner photo Winery_Vicelic17 (mail 21 Dec 2026): bottles of Dingač Selekcija in the estate gift box (previous: /media/selekcija/selekcija-three.jpg).',
     light: 'As photographed by the estate.',
     alt: {
-      en: 'Three bottles of Dingač Selekcija 2024, gold labels side by side in a wooden box of straw.',
-      hr: 'Tri boce Dingač Selekcije 2024, zlatne etikete jedna uz drugu u drvenoj kutiji sa slamom.', // REVIEW
+      en: 'Bottles of Vicelić Dingač Selekcija with gold labels lying in the estate’s cardboard box printed “Selekcija Dingač”.',
+      hr: 'Boce Vicelić Dingač Selekcije sa zlatnim etiketama položene u kartonsku kutiju vinarije s natpisom „Selekcija Dingač”.', // REVIEW
     },
-    src: '/media/selekcija/selekcija-three.jpg',
+    src: '/media/selekcija/selekcija-gift-box.jpg',
   },
   'selekcija-straw-box': {
     kind: 'image',
