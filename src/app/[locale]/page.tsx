@@ -9,7 +9,9 @@ import { home, organic } from '@content/home';
 import { Leaf, OrganicBadge } from '@/components/ui/OrganicBadge';
 import { OrganicLedger } from '@/components/signature/OrganicLedger';
 import { site } from '@content/site';
-import { accolades, awardImages, pressCopy } from '@content/press';
+import { accolades, awardImages, decanter2015, pressCopy } from '@content/press';
+import { ArticleViewer } from '@/components/ui/ArticleViewer';
+import { mediaUrl } from '@/lib/static';
 import { Carousel } from '@/components/ui/Carousel';
 import type { ImageSlotId } from '@content/image-slots';
 import type { Metadata } from 'next';
@@ -144,6 +146,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
                   <span>
                     <span className="block">{l(a.title)}</span>
                     <span className="block text-sm text-ink-soft">{l(a.detail)}</span>
+                    {a.source === 'Decanter' && a.year === '2015' && (
+                      <ArticleViewer
+                        label={l(decanter2015.link)}
+                        pages={decanter2015.pages.map((p) => ({ src: mediaUrl(p.src), alt: l(p.alt), caption: l(p.caption) }))}
+                        className="mt-2 block text-left text-sm text-sun-deep"
+                      />
+                    )}
                   </span>
                 </li>
               ))}

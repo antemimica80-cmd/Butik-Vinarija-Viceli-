@@ -16,7 +16,9 @@ import { proposalPrices, shopCopy as S } from '@content/products';
 import { products } from '@/lib/shop/catalog';
 import { absolute, alternates, jsonLd } from '@/lib/seo';
 import { productLd } from '@/lib/shop/ld';
-import { accolades, featuredRecognition, pressCopy, pressQuotes } from '@content/press';
+import { accolades, decanter2015, featuredRecognition, pressCopy, pressQuotes } from '@content/press';
+import { ArticleViewer } from '@/components/ui/ArticleViewer';
+import { mediaUrl } from '@/lib/static';
 
 export const dynamicParams = false;
 
@@ -270,6 +272,19 @@ export default async function Dossier({ params }: PageProps<'/[locale]/wines/[sl
                       </a>
                     )}
                   </figcaption>
+                  {q.article === 'decanter-2015' && (
+                    <div className="mt-6 border-l-2 border-sun pl-4">
+                      <p className="font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">{decanter2015.meta}</p>
+                      <p lang="en" className="mt-2 text-display-s font-light">
+                        {decanter2015.title}
+                      </p>
+                      <ArticleViewer
+                        label={l(decanter2015.link)}
+                        pages={decanter2015.pages.map((p) => ({ src: mediaUrl(p.src), alt: l(p.alt), caption: l(p.caption) }))}
+                        className="label mt-3 text-sun-deep"
+                      />
+                    </div>
+                  )}
                 </figure>
               ))}
             </div>

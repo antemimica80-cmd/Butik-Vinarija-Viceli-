@@ -40,7 +40,7 @@ export const accolades: Accolade[] = [
 /** Images for the recognition carousel on the home page (owner's material). */
 export const awardImages = ['decanter-2020', 'award-kvarner', 'award-vivino'] as const;
 
-export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' | 'opolo-rose' | 'dingac-selekcija'; url?: string };
+export type PressQuote = { quote: string; author: string; role: string; wine: 'dingac' | 'plavac-mali' | 'opolo-rose' | 'dingac-selekcija'; url?: string; article?: 'decanter-2015' };
 
 /** Quotes as printed in the estate catalogue and brochure (2025) (English originals; typos in the catalogue corrected). */
 export const pressQuotes: PressQuote[] = [
@@ -69,6 +69,7 @@ export const pressQuotes: PressQuote[] = [
     author: 'Christelle Guibert',
     role: 'Decanter, February 2015',
     wine: 'dingac',
+    article: 'decanter-2015', // owner, 21 Dec 2026
   },
   {
     quote: 'Bright red fruit aromas explode from the glass. Slightly slower to reveal itself is an attractive herbal note, redolent of oregano and green tea. Fresh acidity and minimal tannins make the palate lithe, limber and refreshing.',
@@ -120,6 +121,21 @@ export const featuredRecognition: Partial<Record<PressQuote['wine'], { award?: s
   'plavac-mali': { quoteAuthor: 'Will Heslop' },
   'opolo-rose': { quoteAuthor: 'Lucija Vicelić' }, // owner, 21 Dec 2026
   'dingac-selekcija': { firstQuote: true }, // owner, 21 Dec 2026
+};
+
+/**
+ * Owner, 21 Dec 2026: the original Decanter pages (Feb 2015), opened from a link under
+ * Christelle Guibert's review and on the home page. Order: cover, p. 30, p. 35.
+ */
+export const decanter2015 = {
+  meta: 'Decanter · February 2015 · 90+ points',
+  title: 'Broaden your wine horizons – 30 offbeat buys',
+  link: { en: 'View original Decanter article', hr: 'Pogledajte originalni članak u Decanteru' },
+  pages: [
+    { src: '/media/press/decanter-2015-cover.jpg', alt: { en: 'Cover of Decanter, February 2015: “30 offbeat buys to broaden your horizons”.', hr: 'Naslovnica časopisa Decanter, veljača 2015.: „30 offbeat buys to broaden your horizons”.' }, caption: { en: 'Decanter, February 2015 — the cover', hr: 'Decanter, veljača 2015. — naslovnica' } },
+    { src: '/media/press/decanter-2015-p30.jpg', alt: { en: 'Decanter, February 2015, page 30: “Broaden your wine horizons” — Christelle Guibert picks her 30 best buys.', hr: 'Decanter, veljača 2015., str. 30: „Broaden your wine horizons” — Christelle Guibert bira 30 najboljih vina.' }, caption: { en: 'Page 30 — “Broaden your wine horizons”, Christelle Guibert picks her 30 best buys', hr: 'Str. 30 — „Broaden your wine horizons”, izbor 30 vina Christelle Guibert' } },
+    { src: '/media/press/decanter-2015-p35.jpg', alt: { en: 'Decanter, February 2015, page 35: Mateo Vicelić, Dingač 2011, 17.25 (90+) points.', hr: 'Decanter, veljača 2015., str. 35: Mateo Vicelić, Dingač 2011, 17,25 (90+) bodova.' }, caption: { en: 'Page 35 — Mateo Vicelić, Dingač 2011: 17.25 (90+)', hr: 'Str. 35 — Mateo Vicelić, Dingač 2011: 17,25 (90+)' } },
+  ],
 };
 
 /** The Boston Globe quote, featured on the Wine Experience page (owner, 21 Dec 2026). */
