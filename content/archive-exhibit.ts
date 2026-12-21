@@ -1,7 +1,7 @@
 /**
- * Trial version (owner, 21 Dec 2026, mail "THE FAMILY – Family Archives"): the family archive as a
- * small private museum — chronological, original Croatian names kept, with a short English explanation.
- * Shown on /family/archive only (noindex) until the owner chooses between this and the current section.
+ * The family archive as a small private museum (owner, 21 Dec 2026, mail "THE FAMILY – Family Archives";
+ * trial version approved the same day) — chronological, original Croatian names kept, with a short
+ * English explanation. Rendered on the Family page by ArchiveExhibit.
  * Facts are only what can be read on the documents or what the owner wrote; nothing is added.
  */
 import type { ImageSlotId } from './image-slots';
@@ -13,14 +13,6 @@ export type Exhibit = { slot: ImageSlotId; terms: Term[]; text: L; zoomCaption: 
 export type Chapter = { year: string; era: L; exhibits: Exhibit[] };
 
 export const archiveExhibit = {
-  meta: {
-    title: { en: 'From Our Family Archives', hr: 'Iz našeg obiteljskog arhiva' },
-    description: {
-      en: 'Original documents from the Vicelić family archive: cooperative papers from 1914, 1960 and 1967, grape purchase cards and handwritten harvest records.',
-      hr: 'Originalni dokumenti iz arhiva obitelji Vicelić: zadružni papiri iz 1914., 1960. i 1967., otkupne kartice grožđa i rukom pisane evidencije berbi.', // REVIEW
-    },
-  },
-  preview: { en: 'Trial version · for comparison', hr: 'Probna verzija · za usporedbu' },
   eyebrow: { en: 'From Our Family Archives', hr: 'Iz našeg obiteljskog arhiva' },
   title: { en: 'History, preserved on paper.', hr: 'History, preserved on paper.' }, // owner's line, kept in English
   titleHr: 'Povijest, sačuvana na papiru.', // REVIEW
@@ -77,14 +69,23 @@ export const archiveExhibit = {
           },
           zoomCaption: { en: 'PZ Gornji Dingač, Pijavičino, 4 August 1960 — made out to the Vicelić household.', hr: 'PZ Gornji Dingač, Pijavičino, 4. 8. 1960. — na ime domaćinstva Vicelić.' },
         },
+      ],
+    },
+    {
+      year: '1965',
+      era: { en: 'Obračun otkupljenog grožđa', hr: 'Obračun otkupljenog grožđa' }, // date confirmed by the owner, 21 Dec 2026
+      exhibits: [
         {
           slot: 'archive-grape-statement',
-          terms: [{ original: 'Obračun otkupljenog grožđa', meaning: { en: 'Statement of the grapes bought by the cooperative', hr: 'Obračun otkupljenog grožđa' } }],
+          terms: [
+            { original: 'Obračun otkupljenog grožđa', meaning: { en: 'Statement of the grapes bought by the cooperative', hr: 'Obračun otkupljenog grožđa' } },
+            { original: '1965.', meaning: { en: 'The harvest of 1965', hr: 'Berba 1965.' } },
+          ],
           text: {
-            en: 'Every harvest ended on paper: the cooperative’s statement of the grapes it bought, the kilos and totals entered by hand.',
-            hr: 'Svaka berba završila je na papiru: zadružni obračun otkupljenog grožđa, s kilogramima i ukupnim iznosima upisanima rukom.', // REVIEW
+            en: 'Every harvest ended on paper: the cooperative’s statement of the grapes it bought in 1965, the kilos and totals entered by hand.',
+            hr: 'Svaka berba završila je na papiru: zadružni obračun otkupljenog grožđa iz 1965., s kilogramima i ukupnim iznosima upisanima rukom.', // REVIEW
           },
-          zoomCaption: { en: 'Obračun otkupljenog grožđa — the statement of purchased grapes.', hr: 'Obračun otkupljenog grožđa.' },
+          zoomCaption: { en: 'Obračun otkupljenog grožđa — the statement of purchased grapes, 1965.', hr: 'Obračun otkupljenog grožđa, 1965.' },
         },
       ],
     },
@@ -137,6 +138,4 @@ export const archiveExhibit = {
       ],
     },
   ] as Chapter[],
-  closing: 'Generations change. The land remains.',
-  back: { en: 'Back to The Family', hr: 'Natrag na Obitelj' },
 };

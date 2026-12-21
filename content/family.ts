@@ -118,8 +118,6 @@ export const familyPage = {
   },
   /** Owner, 21 Dec 2026 (mail "Izmjene", THE FAMILY): original documents from the family archive. */
   archive: {
-    label: { en: 'The Family', hr: 'Obitelj' },
-    title: { en: 'From Our Family Archives', hr: 'Iz našeg obiteljskog arhiva' }, // REVIEW
     intro: [
       {
         en: 'In an old leather family suitcase we found what generations had kept: cooperative certificates, grape purchase cards and handwritten harvest records.',
@@ -130,19 +128,6 @@ export const familyPage = {
         hr: 'Oni ne mijenjaju našu priču. Oni je potvrđuju — originalnim datumima, zadružnim pečatima i imenom Vicelić, napisanim rukom.', // REVIEW
       },
     ],
-    hint: { en: 'Swipe through the documents · tap to enlarge', hr: 'Listajte dokumente · dodirnite za povećanje' }, // REVIEW
-    items: [
-      { slot: 'archive-1914-savez', year: { en: '1914', hr: '1914.' }, caption: { en: 'Zadružni savez u Splitu — Cooperative Union in Split, Austria-Hungary', hr: 'Zadružni savez u Splitu, Austro-Ugarska' } },
-      { slot: 'archive-1914-letter', year: { en: '22 Sept 1914', hr: '22. 9. 1914.' }, caption: { en: 'A letter of the Cooperative Union, dated Split, 22 September 1914', hr: 'Pismo Zadružnog saveza, Split, 22. rujna 1914.' } },
-      { slot: 'archive-1960', year: { en: '4 Aug 1960', hr: '4. 8. 1960.' }, caption: { en: 'PZ Gornji Dingač, Pijavičino — naming the Vicelić household', hr: 'PZ Gornji Dingač, Pijavičino — na ime domaćinstva Vicelić' } },
-      { slot: 'archive-grape-statement', year: { en: 'Obračun', hr: 'Obračun' }, caption: { en: 'Obračun otkupljenog grožđa — the cooperative’s statement for the grapes it bought', hr: 'Obračun otkupljenog grožđa' } }, // owner, 21 Dec 2026
-      { slot: 'archive-1967-potomje', year: { en: '1967', hr: '1967.' }, caption: { en: 'Grape purchase cards of PZ “Dingač”, Potomje', hr: 'Otkupne kartice grožđa PZ „Dingač”, Potomje' } },
-      { slot: 'archive-1967-cards', year: { en: '1967', hr: '1967.' }, caption: { en: 'Cards in the name of Vicelić Mato — sugar readings of 24 and 26', hr: 'Kartice na ime Vicelić Mato — sladori 24 i 26' } },
-      { slot: 'archive-1967-sugar-26', year: { en: 'Sugar 26', hr: 'Slador 26' }, caption: { en: 'An exceptionally high grape sugar reading: 26', hr: 'Iznimno visok slador grožđa: 26' } },
-      { slot: 'archive-1967-sugar-25', year: { en: 'Sugar 25', hr: 'Slador 25' }, caption: { en: 'Another card for Vicelić: sugar 25', hr: 'Još jedna kartica na ime Vicelić: slador 25' } },
-      { slot: 'archive-1967-bundles', year: { en: 'The harvests', hr: 'Berbe' }, caption: { en: 'Bundles of purchase cards and handwritten harvest records', hr: 'Snopovi otkupnih kartica i rukom pisanih evidencija berbi' } },
-    ] as { slot: ImageSlotId; year: L; caption: L }[],
-    closing: 'Generations change. The land remains.', // owner's line, kept in English on both locales
     closingHr: 'Generacije se mijenjaju. Zemlja ostaje.', // REVIEW
   },
   philosophy: {
