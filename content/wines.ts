@@ -156,13 +156,13 @@ export const wines = [
     bottleSlot: 'bottle-selekcija',
     dossierSlot: 'dossier-selekcija',
     summary: {
-      en: 'Dingač as my great-grandfather made it. Traditional and rustic, from our oldest vineyard in the heart of Dingac Superiore.',
-      hr: 'Dingač kakav je radio moj pradjed. Tradicionalan i rustikalan, iz našeg najstarijeg vinograda u srcu Dingača Superiore.', // REVIEW
+      en: 'Dingač as our great-grandfather made it. Traditional and rustic, from our oldest vineyard in the heart of Dingac Superiore.',
+      hr: 'Dingač kakav je radio naš pradjed. Tradicionalan i rustikalan, iz našeg najstarijeg vinograda u srcu Dingača Superiore.', // REVIEW
     },
     story: [
       {
-        en: 'The grapes come from the vineyard my great-grandfather planted some 120 to 130 years ago — the oldest we have, in the heart of Dingac Superiore.',
-        hr: 'Grožđe dolazi iz vinograda koji je moj pradjed posadio prije otprilike 120 do 130 godina — našeg najstarijeg, u srcu Dingača Superiore.', // REVIEW
+        en: 'The grapes come from the vineyard our great-grandfather planted some 120 to 130 years ago — the oldest we have, in the heart of Dingac Superiore.',
+        hr: 'Grožđe dolazi iz vinograda koji je naš pradjed posadio prije otprilike 120 do 130 godina — našeg najstarijeg, u srcu Dingača Superiore.', // REVIEW
       },
       {
         en: 'We make it the way it was made in our family then: the wine ferments on its own, with natural yeasts, in large vessels and without temperature control, then rests two years in used barrique barrels. It reaches about 17% alcohol by itself and keeps around 10 g/L of residual sugar.',
