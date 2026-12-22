@@ -149,7 +149,7 @@ export const widget = {
   },
   /** Owner, 22 Dec 2026: deposit online, the rest at the tasting; cancellation shown clearly. */
   deposit: { en: 'Deposit today ({pct} %)', hr: 'Polog danas ({pct} %)' }, // REVIEW
-  balance: { en: 'Remaining, paid at the tasting', hr: 'Ostatak, plaća se na degustaciji' }, // REVIEW
+  balance: { en: 'Remaining, paid at the tasting (cash or card)', hr: 'Ostatak, na degustaciji (gotovina ili kartica)' }, // owner, 22 Dec 2026
   confirmPay: { en: 'Confirm & Pay Deposit', hr: 'Potvrdi i plati polog' }, // REVIEW
   available: { en: 'Available', hr: 'Slobodno' },
   cancelTitle: { en: 'Cancellation', hr: 'Otkazivanje' },
@@ -238,7 +238,7 @@ export const confirmation = {
   guests: { en: 'Guests', hr: 'Gosti' },
   paid: { en: 'Paid', hr: 'Plaćeno' },
   depositPaid: { en: 'Deposit paid', hr: 'Plaćeni polog' }, // REVIEW
-  balanceDue: { en: 'To pay at the tasting', hr: 'Za platiti na degustaciji' }, // REVIEW
+  balanceDue: { en: 'To pay at the tasting (cash or card)', hr: 'Za platiti na degustaciji (gotovina ili kartica)' }, // owner, 22 Dec 2026
   totalPrice: { en: 'Total price', hr: 'Ukupna cijena' },
   where: { en: 'Where', hr: 'Gdje' },
   addToCalendar: { en: 'Add to calendar', hr: 'Dodaj u kalendar' },
@@ -296,8 +296,8 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Cancellation', hr: 'Otkazivanje' }, // REVIEW
     a: {
-      en: 'When you book you pay a 30 % deposit; the rest is paid at the tasting. Cancel 48 hours or more before your tasting and we refund the deposit in full. Later than that, the deposit cannot be refunded, but we will always try to move you to another day.',
-      hr: 'Pri rezervaciji plaćate polog od 30 %, a ostatak na degustaciji. Otkažete li najkasnije 48 sati prije degustacije, vraćamo cijeli polog. Nakon toga polog se ne vraća, ali uvijek ćemo vas pokušati premjestiti na drugi dan.', // REVIEW
+      en: 'When you book you pay a 30 % deposit; the rest is paid at the tasting, in cash or by card. Cancel 48 hours or more before your tasting and we refund the deposit in full. Later than that, the deposit cannot be refunded, but we will always try to move you to another day.',
+      hr: 'Pri rezervaciji plaćate polog od 30 %, a ostatak na degustaciji, gotovinom ili karticom. Otkažete li najkasnije 48 sati prije degustacije, vraćamo cijeli polog. Nakon toga polog se ne vraća, ali uvijek ćemo vas pokušati premjestiti na drugi dan.', // REVIEW
     },
   },
   {

@@ -45,7 +45,7 @@ export const experiences = [
       en: 'Children under 18 come free, with grape juice for them.',
       hr: 'Djeca mlađa od 18 godina ne plaćaju; za njih je sok od grožđa.', // REVIEW
     },
-    depositPercent: 30, // owner, 22 Dec 2026: 30 % deposit by Stripe (to be confirmed)
+    depositPercent: 30, // owner, 22 Dec 2026: 30 % deposit by Stripe (confirmed)
     languages: ['en', 'hr'],
     seasons: [
       { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['10:00', '12:00', '14:00', '16:00', '18:00'], onRequestOnly: false }, // owner, 22 Dec 2026
@@ -95,7 +95,7 @@ export const experiences = [
       en: 'Children under 18 come free, with grape juice for them.',
       hr: 'Djeca mlađa od 18 godina ne plaćaju; za njih je sok od grožđa.', // REVIEW
     },
-    depositPercent: 30, // owner, 22 Dec 2026: 30 % deposit by Stripe (to be confirmed)
+    depositPercent: 30, // owner, 22 Dec 2026: 30 % deposit by Stripe (confirmed)
     languages: ['en', 'hr'],
     seasons: [
       { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['11:00', '13:30', '16:00', '18:30'], onRequestOnly: false }, // owner, 22 Dec 2026

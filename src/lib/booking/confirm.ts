@@ -164,8 +164,8 @@ export async function sendDepositLink(b: Booking, holdDays: number) {
     subject: { en: `Your tasting on ${d.when} is confirmed — pay the deposit`, hr: `Vaša degustacija ${d.when} je potvrđena — uplatite polog` },
     title: { en: 'Your date is confirmed.', hr: 'Vaš termin je potvrđen.' },
     body: {
-      en: `We have reserved the date you asked for. To secure it, please pay the deposit of ${d.deposit} within ${holdDays} days; the rest (${d.balance ?? '—'}) is paid at the tasting.`,
-      hr: `Rezervirali smo termin koji ste tražili. Da biste ga osigurali, uplatite polog od ${d.deposit} u roku od ${holdDays} dana; ostatak (${d.balance ?? '—'}) plaća se na degustaciji.`,
+      en: `We have reserved the date you asked for. To secure it, please pay the deposit of ${d.deposit} within ${holdDays} days; the rest (${d.balance ?? '—'}) is paid at the tasting, in cash or by card.`,
+      hr: `Rezervirali smo termin koji ste tražili. Da biste ga osigurali, uplatite polog od ${d.deposit} u roku od ${holdDays} dana; ostatak (${d.balance ?? '—'}) plaća se na degustaciji, gotovinom ili karticom.`,
     },
     button: { en: 'Pay the deposit', hr: 'Uplatite polog' },
   };

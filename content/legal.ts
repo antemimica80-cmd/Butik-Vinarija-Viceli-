@@ -50,7 +50,7 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
       { h: { en: '4. Tastings: booking and cancellation', hr: '4. Degustacije: rezervacija i otkazivanje' } },
       {
         ul: [
-          { en: 'A tasting is booked when the deposit (30 % of the price) is paid and you receive our confirmation email. The rest is paid at the tasting.', hr: 'Degustacija je rezervirana kad je plaćen polog (30 % cijene) i primite našu potvrdu e-poštom. Ostatak se plaća na degustaciji.' },
+          { en: 'A tasting is booked when the deposit (30 % of the price) is paid and you receive our confirmation email. The rest is paid at the tasting, in cash or by card.', hr: 'Degustacija je rezervirana kad je plaćen polog (30 % cijene) i primite našu potvrdu e-poštom. Ostatak se plaća na degustaciji, gotovinom ili karticom.' },
           { en: 'From November to March tastings are on request: once we confirm your date, we send you a link to pay the deposit.', hr: 'Od studenoga do ožujka degustacije su na upit: kad potvrdimo termin, šaljemo vam poveznicu za uplatu pologa.' },
           { en: 'Cancel 48 hours or more before the start: the deposit is refunded in full.', hr: 'Otkaz najkasnije 48 sati prije početka: polog se vraća u cijelosti.' },
           { en: 'Cancel less than 48 hours before, or no-show: the deposit is not refunded. We will try to move you to another day.', hr: 'Otkaz manje od 48 sati prije početka ili nedolazak: polog se ne vraća. Pokušat ćemo vas premjestiti na drugi dan.' },
