@@ -135,6 +135,29 @@ export default async function FamilyPage({ params }: PageProps<'/[locale]/family
       </section>
 
       {/* ── From Our Family Archives: a small private museum (owner, 21 Dec 2026) ── */}
+      {/* ── 1889: a legacy carved in stone (owner, 22 Dec 2026) — introduction to the archive ── */}
+      <section data-nav-tone="dark" className="surface-shade grain py-24 md:py-36" aria-labelledby="stone-title">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-7">
+            <figure>
+              <ImageSlot id="stone-1889" zoom="stone" ratio="4/3" sizes="(min-width: 1024px) 55vw, 100vw" />
+              <figcaption className="mt-4 font-mono text-xs tracking-[0.14em] text-bone/60 uppercase">{l(F.stone.caption)}</figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={150} className="lg:col-span-5">
+            <h2 id="stone-title" className="text-display-l font-light">
+              {l(F.stone.title)}
+            </h2>
+            {F.stone.body.map((p, i) => (
+              <p key={i} className="mt-6 text-lede text-bone/75">
+                {l(p)}
+              </p>
+            ))}
+            <p className="mt-10 border-l-2 border-sun pl-5 text-display-s font-light italic">{l(F.stone.closing)}</p>
+          </Reveal>
+        </div>
+      </section>
+
       <ArchiveExhibit locale={locale} />
 
       {/* ── Philosophy ── */}

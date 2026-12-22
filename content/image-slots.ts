@@ -960,6 +960,18 @@ export const imageSlots = {
     },
     src: '/media/entrance-sign.jpg',
   },
+  'stone-1889': {
+    kind: 'image',
+    ratio: '4/3',
+    tone: 'shade',
+    shot: 'Owner photo (mail 22 Dec 2026): the stone window frame of the old cellar in Pijavičino with the carved initials M V and the year 1889.',
+    light: 'As supplied by the estate — original colours.',
+    alt: {
+      en: 'Weathered stone window frame of the old family cellar in Pijavičino, with the initials M V (Mato Vicelić) and the year 1889 carved into it.',
+      hr: 'Istrošeni kameni okvir prozora starog obiteljskog podruma u Pijavičinu, s uklesanim inicijalima M V (Mato Vicelić) i godinom 1889.', // REVIEW
+    },
+    src: '/media/stone-1889.jpg',
+  },
   'guests-couple-laugh': {
     kind: 'image',
     ratio: '4/5',

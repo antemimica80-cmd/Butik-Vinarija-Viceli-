@@ -116,6 +116,22 @@ export const familyPage = {
       },
     ] as Beat[],
   },
+  /** Owner, 22 Dec 2026: the 1889 stone, as the introduction to the family history before the archive. */
+  stone: {
+    title: { en: '1889 – A Legacy Carved in Stone', hr: '1889. – Nasljeđe uklesano u kamen' }, // HR REVIEW
+    body: [
+      {
+        en: 'In the stone frame of a window of our old cellar in Pijavičino, someone carved the initials M V — Mato Vicelić — and the year 1889.',
+        hr: 'U kameni okvir prozora našeg starog podruma u Pijavičinu netko je uklesao inicijale M V — Mato Vicelić — i godinu 1889.', // REVIEW
+      },
+      {
+        en: 'We believe it is the year one of the buildings of today’s winery was built. The letters are worn by more than a century of sun, salt and wind, but they are still there.',
+        hr: 'Vjerujemo da je to godina gradnje jedne od zgrada naše današnje vinarije. Slova je istrošilo više od stoljeća sunca, soli i vjetra, ali još su tu.', // REVIEW
+      },
+    ],
+    closing: { en: 'Some stories are written on paper. Ours is also carved in stone.', hr: 'Neke su priče zapisane na papiru. Naša je i uklesana u kamen.' }, // HR REVIEW
+    caption: { en: 'M V · 1889 — window frame of the old cellar, Pijavičino', hr: 'M V · 1889. — okvir prozora starog podruma, Pijavičino' },
+  },
   /** Owner, 21 Dec 2026 (mail "Izmjene", THE FAMILY): original documents from the family archive. */
   archive: {
     intro: [
