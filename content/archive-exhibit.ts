@@ -15,7 +15,7 @@ export type Chapter = { year: string; era: L; exhibits: Exhibit[] };
 export const archiveExhibit = {
   eyebrow: { en: 'From Our Family Archives', hr: 'Iz našeg obiteljskog arhiva' },
   title: { en: 'History, preserved on paper.', hr: 'History, preserved on paper.' }, // owner's line, kept in English
-  titleHr: 'Povijest, sačuvana na papiru.', // REVIEW
+  titleHr: 'Povijest sačuvana na papiru.', // owner, 22 Dec 2026
   suitcaseCaption: {
     en: 'The old leather family suitcase — opened after decades.',
     hr: 'Stari obiteljski kožni kovčeg — otvoren nakon desetljeća.', // REVIEW

@@ -128,7 +128,6 @@ export const familyPage = {
         hr: 'Oni ne mijenjaju našu priču. Oni je potvrđuju — originalnim datumima, zadružnim pečatima i imenom Vicelić, napisanim rukom.', // REVIEW
       },
     ],
-    closingHr: 'Generacije se mijenjaju. Zemlja ostaje.', // REVIEW
   },
   philosophy: {
     label: { en: 'How we work', hr: 'Kako radimo' }, // REVIEW

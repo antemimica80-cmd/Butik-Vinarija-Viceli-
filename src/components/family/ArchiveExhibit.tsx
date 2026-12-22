@@ -24,17 +24,15 @@ export function ArchiveExhibit({ locale }: { locale: Locale }) {
       <div className="container-x pt-24 pb-10 md:pt-36">
         <Reveal className="max-w-4xl">
           <p className="label text-sun">{l(A.eyebrow)}</p>
+          {/* Owner, 22 Dec 2026: Croatian title on the HR page, no duplicate line below. */}
           <h2
             id="archive-title"
-            lang="en"
+            lang={locale}
             className="mt-6 text-[clamp(2.75rem,1.2rem+6vw,7rem)] leading-[0.95] font-light tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            {l(A.title)}
+            {locale === "hr" ? A.titleHr : l(A.title)}
           </h2>
-          {locale === "hr" && (
-            <p className="mt-4 text-lede text-bone/55 italic">{A.titleHr}</p>
-          )}
           {F.archive.intro.map((p, i) => (
             <p key={i} className="mt-8 max-w-2xl text-lede text-bone/75">
               {l(p)}
@@ -145,20 +143,15 @@ export function ArchiveExhibit({ locale }: { locale: Locale }) {
       <div className="border-t border-bone/10 py-28 text-center md:py-40">
         <Reveal className="container-x">
           <p
-            lang="en"
+            lang={locale}
             className="mx-auto max-w-5xl text-[clamp(2.25rem,1rem+5.5vw,6.5rem)] leading-[1] font-light tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            <span className="block">Generations change.</span>
+            <span className="block">{locale === "hr" ? "Generacije se mijenjaju." : "Generations change."}</span>
             <span className="block text-sun-pale italic">
-              The land remains.
+              {locale === "hr" ? "Zemlja ostaje." : "The land remains."}
             </span>
           </p>
-          {locale === "hr" && (
-            <p className="mt-8 text-lede text-bone/60 italic">
-              {F.archive.closingHr}
-            </p>
-          )}
         </Reveal>
       </div>
     </section>
