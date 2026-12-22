@@ -4,6 +4,7 @@ import { site } from '@content/site';
 import { navItems } from './nav-items';
 import { Wordmark } from './Wordmark';
 import { LogoSeal } from './LogoSeal';
+import { ContactLinks } from '@/components/ui/ContactLinks';
 import { CookieSettingsButton } from './CookieSettingsButton';
 import { STATIC_PREVIEW, staticNotice } from '@/lib/static';
 
@@ -54,33 +55,9 @@ export function SiteFooter() {
 
           <div>
             <h2 className="label text-sun">{t('footer.contact')}</h2>
-            <ul className="mt-4 space-y-2 text-bone/85">
-              <li>
-                <a href={site.phoneHref} className="hover:text-bone">
-                  {site.phone}
-                </a>
-              </li>
-              <li>
-                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-bone">
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${site.email}`} className="break-all hover:text-bone">
-                  {site.email}
-                </a>
-              </li>
-              <li>
-                <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-bone">
-                  Instagram {site.instagram.handle}
-                </a>
-              </li>
-              <li>
-                <a href={site.facebook.url} target="_blank" rel="noopener noreferrer" className="hover:text-bone">
-                  Facebook
-                </a>
-              </li>
-            </ul>
+            <div className="text-bone/85">
+              <ContactLinks compact />
+            </div>
           </div>
 
           <nav aria-labelledby="footer-explore">

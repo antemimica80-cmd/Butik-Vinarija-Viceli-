@@ -7,6 +7,7 @@ import { home } from '@content/home';
 import { site } from '@content/site';
 import { MapBlock } from '@/components/ui/MapBlock';
 import { ImageSlot } from '@/components/ui/ImageSlot';
+import { ContactLinks } from '@/components/ui/ContactLinks';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowRight, WhatsAppIcon } from '@/components/ui/icons';
 import { alternates, jsonLd, wineryLd } from '@/lib/seo';
@@ -120,33 +121,7 @@ export default async function VisitPage({ params }: PageProps<'/[locale]/visit'>
           </div>
           <div>
             <h2 className="label text-sun-deep">{l(V.contact)}</h2>
-            <ul className="mt-3 space-y-1">
-              <li>
-                <a className="hover:underline" href={site.phoneHref}>
-                  {site.phone}
-                </a>
-              </li>
-              <li>
-                <a className="hover:underline" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a className="break-all hover:underline" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
-              </li>
-              <li>
-                <a className="hover:underline" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
-                  Instagram {site.instagram.handle}
-                </a>
-              </li>
-              <li>
-                <a className="hover:underline" href={site.facebook.url} target="_blank" rel="noopener noreferrer">
-                  Facebook
-                </a>
-              </li>
-            </ul>
+            <ContactLinks />
           </div>
         </div>
       </section>
