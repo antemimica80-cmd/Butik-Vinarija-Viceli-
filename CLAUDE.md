@@ -46,7 +46,9 @@ npx tsx scripts/check-content.ts
 - Mobile first: test at 390 px width as well as desktop.
 
 ## Deploy
-- Production target: Vercel + Neon Postgres, with the domain vicelic.hr. See `PREDAJA.md` §2–4.
+- Production target: **Hostinger** (Business or Cloud plan, managed Node.js app connected to GitHub) + **Neon Postgres** (`DATABASE_URL`), with the domain vicelic.hr. See `PREDAJA.md` §2–4 and §6.
+  - Settings: Node 22, build `npm run build`, start `npm start`.
+  - Vercel also works without code changes; it is the fallback.
 - Keep the domain's MX records unchanged: the estate's email depends on them.
 - When replacing the old WordPress site, add a 301 redirect in `next.config.ts` (`redirects()`) for every old URL, especially Google Ads landing pages. After the DNS switch, check that each of them returns 200.
 - `scripts/build-static.mjs` and `.github/workflows/pages.yml` only build the static design preview on GitHub Pages. That preview is not needed in production.

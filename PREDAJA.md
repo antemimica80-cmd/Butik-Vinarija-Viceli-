@@ -33,24 +33,29 @@ Nova stranica **nije WordPress**. Rađena je u **Next.js** (Node.js), a booking,
 trebaju server koji pokreće Node.js te bazu **PostgreSQL**. Klasični cPanel hosting obično ima
 samo PHP i MySQL, pa se stranica na njemu najčešće ne može pokrenuti.
 
-**Preporuka:**
+**Preporuka: Hostinger, plan Business (ili Cloud Startup) + baza Neon Postgres.**
 
-- **Stranica:** na **Vercel** (tvrtka koja razvija Next.js). Za stranicu koja nešto prodaje
-  traži se plan **Pro (oko 20 $ mjesečno)**. U to su uključeni HTTPS, automatske objave i stabilnost.
-- **Baza:** **Neon Postgres**. Za ovu veličinu besplatni plan je dovoljan, a spaja se preko Vercela.
-- **Domena i e-pošta:** ostaju gdje jesu, kod Šime. Mijenjaju se **samo DNS zapisi za web** (A/CNAME).
-  **MX zapisi za mail se ne diraju**, pa web@vicelic.hr i preusmjeravanje na Gmail rade kao i dosad.
+- **Stranica:** **Hostinger** na Business planu ili jačem pokreće Node.js aplikacije, a Next.js je
+  izričito podržan (build, server i API rute). Cijena je fiksna, bez naplate po prometu.
+  Najjeftiniji planovi (Single, Premium) **nemaju** Node.js. Ako stranica bude spora, prelazi se na Cloud Startup.
+- **Baza:** **Neon Postgres** (neon.tech). Za ovu veličinu besplatni plan je dovoljan, a radi s bilo kojim hostingom.
+  Hostingerova MySQL baza ne odgovara jer stranica koristi Postgres.
+- **Domena i e-pošta:** ostaju gdje jesu, kod Šime. Mijenjaju se **samo DNS zapisi za web** (A/CNAME
+  prema Hostingeru). **MX zapisi za mail se ne diraju**, pa web@vicelic.hr i preusmjeravanje na Gmail
+  rade kao i dosad.
+- Stranica je provjerena lokalno, ali **na Hostingeru još nije isprobana**. Zato se prvo postavlja
+  na Hostingerovu privremenu adresu s demo plaćanjem i tamo se provjere booking i shop.
 
-**Alternativa:** ako Šime potvrdi da cPanel ima **„Setup Node.js App” s Node.js 20 ili novijim**
-i SSH pristup, stranica se može pokrenuti i tamo, uz bazu na Neonu. To je manje stabilno i teže
-za održavanje, pa je Vercel bolji izbor.
+**Alternative:**
+- **Vercel Pro** (oko 20 $ mjesečno, tvrtka koja razvija Next.js). Isti kod radi bez ikakvih izmjena.
+- Šimin cPanel, ali samo ako ima „Setup Node.js App” s Node.js 20+ i SSH pristup.
+  To je manje stabilno i teže za održavanje.
 
 ### Pitanja za Šimu Fabrisa
-1. Kod kojeg je registra domena vicelic.hr i možeš li mijenjati DNS zapise (A, CNAME, TXT)?
-2. Podržava li hosting Node.js aplikacije (verzija 20+) i SSH? (Treba samo za alternativu.)
-3. Molim **potpunu sigurnosnu kopiju** (cPanel → Backup → Full Backup) i izvoz WordPressa prije promjene.
-4. Gdje su MX zapisi i postavke maila? Moraju ostati netaknuti.
-5. Možeš li dodati TXT/CNAME zapise za slanje maila sa stranice (Resend: SPF i DKIM za vicelic.hr)?
+1. Kod kojeg je registra domena vicelic.hr i možeš li mijenjati DNS zapise (A, CNAME, TXT) da web pokazuje na Hostinger?
+2. Molim **potpunu sigurnosnu kopiju** (cPanel → Backup → Full Backup) i izvoz WordPressa prije promjene.
+3. Gdje su MX zapisi i postavke maila? Moraju ostati netaknuti.
+4. Možeš li dodati TXT/CNAME zapise za slanje maila sa stranice (Resend: SPF i DKIM za vicelic.hr)?
 
 Od Gregić Advisory i Glorije Lukačić ne treba ništa, osim ako imaju originalne fotografije ili
 popis stranica za koje se plaćaju Google Ads kampanje.
@@ -88,13 +93,13 @@ popis stranica za koje se plaćaju Google Ads kampanje.
 
 ## 4. Što treba za pravi booking, Stripe i webshop
 
-Sve se upisuje kao **Environment Variables** na hostingu (Vercel → Project → Settings).
+Sve se upisuje kao **Environment Variables** na hostingu (Hostinger hPanel → Websites → Node.js app → Environment variables).
 Popis je u datoteci `.env.example`.
 
 | Varijabla | Odakle |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://vicelic.hr` |
-| `DATABASE_URL` | Neon Postgres (automatski preko Vercela) |
+| `DATABASE_URL` | Neon Postgres: neon.tech → projekt (regija EU, Frankfurt) → Connection string |
 | `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe račun **na OPG Mateo Vicelić** → Developers → API keys (prvo test, pa live) |
 | `STRIPE_WEBHOOK_SECRET` | Stripe → Webhooks → endpoint `https://vicelic.hr/api/stripe/webhook`, događaji: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` |
 | `RESEND_API_KEY`, `EMAIL_FROM` | resend.com: dodati i potvrditi domenu vicelic.hr, npr. `Vicelić <rezervacije@vicelic.hr>` |
@@ -120,7 +125,7 @@ isprobati prije prave naplate. Testna kartica je `4242 4242 4242 4242`.
 Sve se mijenja u mapi `content/`. Dovoljno je reći Claude Codeu što želiš.
 
 - [ ] **Pravne stranice:** datum „Zadnja izmjena”; rok dostave vina; pružatelj hostinga i baze
-      (npr. Vercel i Neon); rok čuvanja podataka (računovođa); autori fotografija; tko je izradio stranicu.
+      (Hostinger i Neon); rok čuvanja podataka (računovođa); autori fotografija; tko je izradio stranicu.
 - [ ] **Webshop:** najveći broj boca po narudžbi (sada provizorno 60); cijene dostave; zalihe;
       berba za svako vino.
 - [ ] **Fotografije:** dopuštenje i navod fotografa za profesionalne fotografije; fotografija
@@ -144,16 +149,21 @@ Detaljniji, ali stariji popis je u `CONTENT_TODO.md`. Ovaj popis ima prednost.
    - „Promijeni cijenu The Vineyard Table na 160 € od 1. 4. 2027.”
    - „Napravi 301 preusmjeravanja sa starih adresa iz ovog sitemapa: …”
    - „Pripremi stranicu za objavu na Vercelu s domenom vicelic.hr i reci mi korak po korak što trebam kliknuti.”
-4. **Vercel:** vercel.com → prijava s GitHubom → *Add New → Project* → odaberi `vicelic-web` →
-   *Deploy*. Zatim *Storage → Neon Postgres* i Environment Variables iz točke 4. Svaka izmjena
-   koju Claude Code spremi (push na `main`) objavi se sama za 1–2 minute.
-5. **Domena** (zadnji korak, kad je sve isprobano na Vercelovoj adresi): Vercel → *Domains* →
-   dodaj `vicelic.hr` i `www.vicelic.hr` → Šime upiše zapise koje Vercel pokaže (A i CNAME).
-   MX zapisi ostaju isti.
+4. **Hostinger:**
+   - Uzmi plan **Business** ili Cloud.
+   - U hPanelu: *Websites → Add website → Node.js app* → poveži GitHub i odaberi `vicelic-web`, granu `main`.
+   - Postavke: Node.js **22** (ili barem 20), build naredba `npm run build`, start naredba `npm start`.
+   - Upiši Environment Variables iz točke 4 (baza s neon.tech).
+   - Svaka izmjena koju Claude Code spremi (push na `main`) objavi se sama.
+   - Ako nešto zapne, Claude Codeu kopiraj poruku greške iz Hostingerovog loga i reci mu da to popravi.
+5. **Domena** (zadnji korak, kad je sve isprobano na Hostingerovoj privremenoj adresi):
+   - U hPanelu poveži `vicelic.hr` i `www.vicelic.hr` s aplikacijom.
+   - Šime upiše **A/CNAME** zapise koje hPanel pokaže. **MX zapisi ostaju isti.**
+   - HTTPS (SSL) Hostinger uključuje besplatno.
 
 **Redoslijed objave:**
 1. sigurnosna kopija;
-2. Vercel s demo plaćanjem;
+2. Hostinger s demo plaćanjem i bazom Neon;
 3. provjera cijele stranice;
 4. Stripe test, pa Stripe live;
 5. 301 preusmjeravanja;
