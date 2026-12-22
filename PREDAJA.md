@@ -148,7 +148,7 @@ Detaljniji, ali stariji popis je u `CONTENT_TODO.md`. Ovaj popis ima prednost.
    kako se radi. Ti mu samo napišeš što želiš, npr.:
    - „Promijeni cijenu The Vineyard Table na 160 € od 1. 4. 2027.”
    - „Napravi 301 preusmjeravanja sa starih adresa iz ovog sitemapa: …”
-   - „Pripremi stranicu za objavu na Vercelu s domenom vicelic.hr i reci mi korak po korak što trebam kliknuti.”
+   - „Pripremi stranicu za objavu na Hostingeru s domenom vicelic.hr i reci mi korak po korak što trebam kliknuti.”
 4. **Hostinger:**
    - Uzmi plan **Business** ili Cloud.
    - U hPanelu: *Websites → Add website → Node.js app* → poveži GitHub i odaberi `vicelic-web`, granu `main`.
