@@ -15,8 +15,8 @@ export const helicopter = {
   /** Aerial still of the Dingač slope (VIDIKOVAC album), used as poster / fallback. */
   still: '/media/vidikovac/vk-137.jpg',
   eyebrow: { en: 'Private helicopter arrivals', hr: 'Privatni dolazak helikopterom' }, // REVIEW
-  title: { en: 'Arrive in extraordinary style.', hr: 'Stignite na izniman način.' }, // REVIEW
-  lede: { en: 'Arrive by helicopter directly at our vineyards in Dingač.', hr: 'Doletite helikopterom ravno u naše vinograde na Dingaču.' }, // REVIEW
+  title: { en: 'Arrive in extraordinary style.', hr: 'Dolazak koji se pamti.' }, // REVIEW
+  lede: { en: 'Arrive by helicopter directly at our vineyards in Dingač.', hr: 'Doletite helikopterom izravno u naše vinograde na Dingaču.' }, // REVIEW
   body: {
     en: 'Experience the breathtaking beauty of the Pelješac peninsula and the Adriatic coastline from above before joining us for an exclusive private wine tasting, personally hosted by the winemaker.',
     hr: 'Doživite zadivljujuću ljepotu poluotoka Pelješca i jadranske obale iz zraka, a zatim nam se pridružite na ekskluzivnoj privatnoj degustaciji koju osobno vodi vinar.', // REVIEW
