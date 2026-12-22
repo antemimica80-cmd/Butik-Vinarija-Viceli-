@@ -12,6 +12,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { MapBlock } from '@/components/ui/MapBlock';
 import { Reviews } from '@/components/ui/Reviews';
 import { HelicopterArrival } from '@/components/experience/HelicopterArrival';
+import { ExperienceFilm } from '@/components/experience/ExperienceFilm';
 import { ArrowRight } from '@/components/ui/icons';
 import { TradeForm } from '@/components/booking/TradeForm';
 import { Compare, duration, signatureTier } from '@/components/experience/parts';
@@ -204,6 +205,9 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
           </Reveal>
         </div>
       </section>
+
+      {/* ── Short films from the estate (owner's Dingač album, 21 Dec 2026) ── */}
+      <ExperienceFilm locale={locale} />
 
       {/* ── Compare: why the Vineyard Table costs more ── */}
       {signature && first && <Compare a={first} b={signature} locale={locale} />}

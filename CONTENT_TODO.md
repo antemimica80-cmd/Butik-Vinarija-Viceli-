@@ -150,3 +150,4 @@ The names "The Vineyard Tasting" / "The Vineyard Table" are a proposal (the owne
 - ✅ EU online shop switched ON, free delivery like Croatia. The owner will check the excise / tax-representative duties himself before shipping EU orders (⚠ still open on his side).
 - ✅ Tasting menus: Dingač Selekcija 2024 replaces "Archive Dingač Selection 2018"; olive oil with bread shown in the compare table; current vintages (Rosé 2025, Plavac Mali 2025, Dingač Superiore 2022).
 - ✅ Dingač Selekcija vintage set to 2024 (from the tasting answer) — owner to confirm it is also the vintage sold in the shop.
+- ✅ 21 Dec 2026: Wine Experience short films from the owner's "Dingač – Wine Experience Video" album (63 phone clips): three 17–20 s vertical cuts (Stol / Vinogradi i zalazak / Degustacija), stabilised, 720×1280, 2.5–3.5 MB each, lazy-loaded with a switcher. When the owner picks one, keep only that entry in content/experience-film.ts.
