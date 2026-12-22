@@ -142,7 +142,7 @@ export const decanter2015 = {
 export const fiftyBest = {
   label: '50 Best Discovery',
   source: 'The World’s 50 Best',
-  title: { en: 'One of Croatia’s 8 Must‑Try Food Experiences', hr: 'Jedno od 8 gastronomskih iskustava koja treba doživjeti u Hrvatskoj' }, // HR REVIEW
+  title: { en: 'Croatia’s 8 Must‑Try Food Experiences', hr: '8 gastronomskih iskustava koja ne smijete propustiti u Hrvatskoj' }, // owner, 22 Dec 2026 (19:59)
   text: {
     en: 'The World’s 50 Best named our wine experience on Dingač among the food experiences not to miss in Croatia.',
     hr: 'The World’s 50 Best uvrstio je naše vinsko iskustvo na Dingaču među gastronomska iskustva koja u Hrvatskoj ne treba propustiti.', // REVIEW
