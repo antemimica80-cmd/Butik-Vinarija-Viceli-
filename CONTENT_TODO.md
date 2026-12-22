@@ -1,5 +1,7 @@
 # CONTENT_TODO
 
+> **22 Dec 2026:** superseded by the open list in `PREDAJA.md` §5. Many items below are done (times, deposit, cancellation, OIB, prices).
+
 Everything below is a placeholder or an unverified fact. Nothing here should go live unchanged.
 Legend: 🔴 blocks launch · 🟡 needed for a convincing proposal · ⚪ nice to have
 
