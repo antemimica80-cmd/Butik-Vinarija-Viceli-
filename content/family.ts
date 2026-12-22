@@ -121,8 +121,9 @@ export const familyPage = {
     title: { en: '1889 – A Legacy Carved in Stone', hr: '1889. – Nasljeđe uklesano u kamen' }, // HR REVIEW
     body: [
       {
-        en: 'In the stone frame of a window of our old cellar in Pijavičino, someone carved the initials M V — Mato Vicelić — and the year 1889.',
-        hr: 'U kameni okvir prozora našeg starog podruma u Pijavičinu netko je uklesao inicijale M V — Mato Vicelić — i godinu 1889.', // REVIEW
+        // Owner, 22 Dec 2026 (17:02): his own wording.
+        en: 'In 1889, our great-grandfather, Mato Vicelić, carved his initials M V and the year into the stone window frame of our old family cellar in Pijavičino.',
+        hr: 'Godine 1889. naš pradjed Mato Vicelić uklesao je svoje inicijale M V i godinu u kameni okvir prozora našeg starog obiteljskog podruma u Pijavičinu.',
       },
       {
         en: 'We believe it is the year one of the buildings of today’s winery was built. The letters are worn by more than a century of sun, salt and wind, but they are still there.',
