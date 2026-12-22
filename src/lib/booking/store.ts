@@ -4,9 +4,12 @@ import { db, type Query } from '@/lib/db';
 import { availability } from '@content/availability';
 import { experiences } from '@content/experiences';
 import type { Experience } from '@/lib/content-schema';
-import { checkBookable, monthAvailability, slotKey, type Rules } from './slots';
+import { depositFor } from './deposit';
+import { checkBookable, monthAvailability, slotKey, terracesBusy, withSlotOverrides, type Rules } from './slots';
 
 export const rules: Rules = availability;
+
+export { depositFor, depositOf } from './deposit';
 
 export type Booking = {
   id: string;
@@ -32,7 +35,12 @@ export type Booking = {
   created_at: string;
   paid_at: string | null;
   emails_sent_at: string | null;
+  /** Owner, 22 Dec 2026: the part paid online (30 %); the rest is paid at the tasting. Null on old rows = paid in full. */
+  deposit_cents: number | null;
+  enquiry_id: string | null;
 };
+
+
 
 export function findExperience(slug: string): Experience | undefined {
   return experiences.find((e) => e.slug === slug);
@@ -40,12 +48,14 @@ export function findExperience(slug: string): Experience | undefined {
 
 /** Seats that count against capacity: paid bookings and holds that have not expired. */
 const LIVE = `(status = 'paid' OR (status = 'held' AND hold_expires_at > now()))`;
+/** With terraces each booking is one private group: count bookings, not seats. */
+const COUNT = rules.terraces ? 'COUNT(*)::int' : 'SUM(guests)::int';
 
 async function takenFor(q: Query, keys: string[]) {
   const taken = new Map<string, number>();
   if (keys.length === 0) return taken;
   const rows = await q<{ slot_key: string; n: number }>(
-    `SELECT slot_key, SUM(guests)::int AS n FROM bookings WHERE slot_key = ANY($1) AND ${LIVE} GROUP BY slot_key`,
+    `SELECT slot_key, ${COUNT} AS n FROM bookings WHERE slot_key = ANY($1) AND ${LIVE} GROUP BY slot_key`,
     [keys],
   );
   for (const r of rows) taken.set(r.slot_key, Number(r.n));
@@ -54,7 +64,7 @@ async function takenFor(q: Query, keys: string[]) {
 
 async function takenOnDate(q: Query, date: string) {
   const rows = await q<{ slot_key: string; n: number }>(
-    `SELECT slot_key, SUM(guests)::int AS n FROM bookings WHERE date = $1 AND ${LIVE} GROUP BY slot_key`,
+    `SELECT slot_key, ${COUNT} AS n FROM bookings WHERE date = $1 AND ${LIVE} GROUP BY slot_key`,
     [date],
   );
   return new Map(rows.map((r) => [r.slot_key, Number(r.n)]));
@@ -66,15 +76,32 @@ async function blockedSet(q: Query, datePrefix: string) {
   return new Set(rows.map((r) => r.key));
 }
 
-export async function getMonth(exp: Experience, month: string, now = new Date()) {
+export async function getMonth(base: Experience, month: string, now = new Date()) {
   const { query } = await db();
+  const exp = withSlotOverrides(base, await getSlotOverrides(query));
   const rows = await query<{ slot_key: string; n: number }>(
-    `SELECT slot_key, SUM(guests)::int AS n FROM bookings WHERE date LIKE $1 AND ${LIVE} GROUP BY slot_key`,
+    `SELECT slot_key, ${COUNT} AS n FROM bookings WHERE date LIKE $1 AND ${LIVE} GROUP BY slot_key`,
     [`${month}-%`],
   );
   const taken = new Map(rows.map((r) => [r.slot_key, Number(r.n)]));
   const blocked = await blockedSet(query, month);
   return monthAvailability(exp, month, { rules, now, taken, blocked });
+}
+
+// ── Slot times set by the owner in /admin (owner, 22 Dec 2026) ─────────────
+
+export async function getSlotOverrides(q?: Query): Promise<Record<string, string[]>> {
+  const query = q ?? (await db()).query;
+  const rows = await query<{ value: Record<string, string[]> }>(`SELECT value FROM settings WHERE key = 'slots'`);
+  return rows[0]?.value ?? {};
+}
+
+export async function setSlotOverride(experience: string, times: string[] | null) {
+  const { query } = await db();
+  const current = await getSlotOverrides(query);
+  if (times && times.length) current[experience] = times;
+  else delete current[experience];
+  await query(`INSERT INTO settings (key, value, updated_at) VALUES ('slots', $1, now()) ON CONFLICT (key) DO UPDATE SET value = $1, updated_at = now()`, [JSON.stringify(current)]);
 }
 
 function newId() {
@@ -102,24 +129,28 @@ export type HoldInput = {
  * "check remaining seats, then insert" atomic, so two guests can never take the last seats.
  */
 export async function createHold(input: HoldInput): Promise<{ ok: true; booking: Booking } | { ok: false; reason: string }> {
-  const { experience: exp, date, time, adults, children } = input;
+  const { date, time, adults, children } = input;
   const guests = adults + children;
-  const price = exp.pricePerPerson;
+  const price = input.experience.pricePerPerson;
   if (price === 'TBD') return { ok: false, reason: 'price_tbd' };
-  const key = slotKey(exp.slug, date, time, rules.sharedCapacity);
+  const total = adults * price * 100;
+  const deposit = depositFor(input.experience, total);
+  const key = slotKey(input.experience.slug, date, time, rules.sharedCapacity);
   const { tx } = await db();
 
   return tx(async (q) => {
-    // Exclusive calendar: lock the whole day and look at every booking on it.
-    await q(`SELECT pg_advisory_xact_lock(hashtext($1))`, [rules.exclusive ? `day|${date}` : key]);
-    const taken = rules.exclusive ? await takenOnDate(q, date) : await takenFor(q, [key]);
+    // Shared calendar (terraces / exclusive): lock the whole day and look at every booking on it.
+    const wholeDay = rules.terraces || rules.exclusive;
+    await q(`SELECT pg_advisory_xact_lock(hashtext($1))`, [wholeDay ? `day|${date}` : key]);
+    const exp = withSlotOverrides(input.experience, await getSlotOverrides(q));
+    const taken = wholeDay ? await takenOnDate(q, date) : await takenFor(q, [key]);
     const blocked = await blockedSet(q, date);
     const reason = checkBookable(exp, date, time, guests, { rules, now: new Date(), taken, blocked });
     if (reason) return { ok: false as const, reason };
 
     const rows = await q<Booking>(
-      `INSERT INTO bookings (id, token, experience, date, time, slot_key, adults, children, guests, amount_cents, name, email, phone, notes, locale, status, hold_expires_at, payment_mode)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'held', now() + ($16 || ' minutes')::interval, $17)
+      `INSERT INTO bookings (id, token, experience, date, time, slot_key, adults, children, guests, amount_cents, name, email, phone, notes, locale, status, hold_expires_at, payment_mode, deposit_cents)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'held', now() + ($16 || ' minutes')::interval, $17, $18)
        RETURNING *`,
       [
         newId(),
@@ -131,7 +162,7 @@ export async function createHold(input: HoldInput): Promise<{ ok: true; booking:
         adults,
         children,
         guests,
-        adults * price * 100,
+        total,
         input.name,
         input.email,
         input.phone,
@@ -139,6 +170,7 @@ export async function createHold(input: HoldInput): Promise<{ ok: true; booking:
         input.locale,
         String(availability.holdMinutes),
         input.paymentMode,
+        deposit,
       ],
     );
     return { ok: true as const, booking: rows[0] };
@@ -190,6 +222,11 @@ export async function slotOverbooked(b: Booking) {
   const exp = findExperience(b.experience);
   if (!exp) return false;
   const { query } = await db();
+  if (rules.terraces) {
+    // The booking itself is in the count, so more than the number of terraces means a clash.
+    const taken = await takenOnDate(query, b.date);
+    return terracesBusy(exp, b.date, b.time, { rules, now: new Date(), taken, blocked: new Set() }) > rules.terraces;
+  }
   const taken = await takenFor(query, [b.slot_key]);
   return (taken.get(b.slot_key) ?? 0) > exp.capacityPerSlot;
 }
@@ -217,4 +254,91 @@ export async function saveEnquiry(kind: 'trade' | 'winter', payload: Record<stri
   const id = `${kind}-${Date.now()}-${randomBytes(3).toString('hex')}`;
   await query(`INSERT INTO enquiries (id, kind, payload) VALUES ($1, $2, $3)`, [id, kind, JSON.stringify(payload)]);
   return id;
+}
+
+// ── Winter tastings on request (owner, 22 Dec 2026) ───────────────────────
+// The guest sends a request; once the owner confirms a time in /admin, a booking is held for
+// a few days and the guest gets a link to pay the deposit.
+
+export type WinterEnquiry = {
+  id: string;
+  created_at: string;
+  booking_id: string | null;
+  payload: {
+    experience: string;
+    date: string;
+    time?: string;
+    guests: number;
+    adults?: number;
+    children?: number;
+    name: string;
+    email: string;
+    phone?: string;
+    message?: string;
+    locale?: string;
+  };
+};
+
+export async function listWinterEnquiries(limit = 30) {
+  const { query } = await db();
+  return query<WinterEnquiry>(`SELECT id, created_at, booking_id, payload FROM enquiries WHERE kind = 'winter' ORDER BY created_at DESC LIMIT $1`, [limit]);
+}
+
+/** Days a confirmed winter request stays reserved while the guest pays the deposit. */
+export const REQUEST_HOLD_DAYS = 5;
+
+export async function holdFromEnquiry(
+  enquiryId: string,
+  time: string,
+  paymentMode: 'demo' | 'stripe',
+): Promise<{ ok: true; booking: Booking } | { ok: false; reason: string }> {
+  const { tx } = await db();
+  return tx(async (q) => {
+    const rows = await q<WinterEnquiry>(`SELECT id, created_at, booking_id, payload FROM enquiries WHERE id = $1`, [enquiryId]);
+    const e = rows[0];
+    if (!e) return { ok: false as const, reason: 'not_found' };
+    if (e.booking_id) return { ok: false as const, reason: 'already_confirmed' };
+    const p = e.payload;
+    const exp = findExperience(p.experience);
+    if (!exp || exp.pricePerPerson === 'TBD') return { ok: false as const, reason: 'experience' };
+    if (!/^\d{2}:\d{2}$/.test(time)) return { ok: false as const, reason: 'time' };
+    const adults = Math.max(1, p.adults ?? p.guests);
+    const children = Math.max(0, p.children ?? p.guests - adults);
+    await q(`SELECT pg_advisory_xact_lock(hashtext($1))`, [`day|${p.date}`]);
+    const taken = await takenOnDate(q, p.date);
+    const blocked = await blockedSet(q, p.date);
+    if (blocked.has(p.date)) return { ok: false as const, reason: 'blocked' };
+    if (rules.terraces && terracesBusy(exp, p.date, time, { rules, now: new Date(), taken, blocked }) >= rules.terraces) {
+      return { ok: false as const, reason: 'busy' };
+    }
+    const total = adults * exp.pricePerPerson * 100;
+    const ins = await q<Booking>(
+      `INSERT INTO bookings (id, token, experience, date, time, slot_key, adults, children, guests, amount_cents, name, email, phone, notes, locale, status, hold_expires_at, payment_mode, deposit_cents, enquiry_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'held', now() + ($16 || ' days')::interval, $17, $18, $19)
+       RETURNING *`,
+      [
+        newId(),
+        randomBytes(18).toString('base64url'),
+        exp.slug,
+        p.date,
+        time,
+        slotKey(exp.slug, p.date, time, rules.sharedCapacity),
+        adults,
+        children,
+        adults + children,
+        total,
+        p.name,
+        p.email,
+        p.phone ?? '',
+        p.message ?? '',
+        p.locale === 'hr' ? 'hr' : 'en',
+        String(REQUEST_HOLD_DAYS),
+        paymentMode,
+        depositFor(exp, total),
+        e.id,
+      ],
+    );
+    await q(`UPDATE enquiries SET booking_id = $2 WHERE id = $1`, [e.id, ins[0].id]);
+    return { ok: true as const, booking: ins[0] };
+  });
 }

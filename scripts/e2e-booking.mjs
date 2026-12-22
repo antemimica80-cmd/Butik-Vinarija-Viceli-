@@ -25,23 +25,19 @@ for (let i = 0; i < 8; i++) {
   await p.waitForTimeout(600);
 }
 await p.waitForTimeout(300);
+// One page (owner, 22 Dec 2026): time → guests → details → deposit → Confirm & Pay Deposit
 await p.locator('#book input[name="time"]:not([disabled])').first().locator('..').click();
-const nextBtn = () => p.locator('#booking-form').getByRole('button', { name: 'Next' });
-await nextBtn().click();
 await p.getByRole('button', { name: 'Adults +' }).first().click();
 await p.getByRole('button', { name: 'Children +' }).first().click();
 await p.waitForTimeout(300);
 await shot(p, '2-selected');
-await nextBtn().click();
 await p.fill('#f-name', 'Jane Traveller');
 await p.fill('#f-email', 'jane@example.com');
 await p.fill('#f-phone', '+1 555 0100');
 await p.fill('#f-notes', 'No shellfish, please.');
-await shot(p, '3-details');
-await nextBtn().click();
 await p.locator('input[name="terms"]').check();
-await shot(p, '3b-review');
-await p.locator('#booking-form').getByRole('button', { name: /Continue to payment/ }).click();
+await shot(p, '3-details');
+await p.locator('#booking-form').getByRole('button', { name: /Confirm & Pay Deposit/ }).click();
 await p.waitForURL(/checkout/);
 await p.waitForTimeout(500);
 await shot(p, '4-checkout');

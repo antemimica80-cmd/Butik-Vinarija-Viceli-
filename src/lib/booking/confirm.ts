@@ -5,7 +5,7 @@ import { resendEnabled, sendMail } from '@/lib/email';
 import { fill, formatEur } from '@/lib/format';
 import { siteUrl } from '@/lib/stripe';
 import { bookingIcs } from './ics';
-import { claimEmails, findExperience, markPaid, slotOverbooked, type Booking } from './store';
+import { claimEmails, depositOf, findExperience, markPaid, slotOverbooked, type Booking } from './store';
 import { formatDate } from './time';
 
 type Loc = 'en' | 'hr';
@@ -20,7 +20,17 @@ export function describe(b: Booking) {
   const when = `${formatDate(b.date, l)}, ${b.time}`;
   const words = { adults: b.adults, children: b.children, adultWord: b.adults === 1 ? 'adult' : 'adults', childWord: b.children === 1 ? 'child' : 'children' };
   const guests = fill(b.children > 0 ? confirmation.adultsChildren[l] : confirmation.adultsOnly[l], words);
-  return { l, exp, when, guests, total: formatEur(b.amount_cents / 100, l), title: `${exp?.name ?? b.experience} — ${site.nameEn}` };
+  const { deposit, balance } = depositOf(b);
+  return {
+    l,
+    exp,
+    when,
+    guests,
+    total: formatEur(b.amount_cents / 100, l),
+    deposit: formatEur(deposit / 100, l),
+    balance: balance > 0 ? formatEur(balance / 100, l) : null,
+    title: `${exp?.name ?? b.experience} — ${site.nameEn}`,
+  };
 }
 
 export function icsFor(b: Booking) {
@@ -62,7 +72,7 @@ ${row(confirmation.reference[l], `<strong>${b.id}</strong>`)}
 ${row(l === 'hr' ? 'Degustacija' : 'Tasting', esc(d.exp?.name ?? b.experience))}
 ${row(confirmation.when[l], d.when)}
 ${row(confirmation.guests[l], d.guests)}
-${row(confirmation.paid[l], d.total)}
+${d.balance ? `${row(confirmation.totalPrice[l], d.total)}${row(confirmation.depositPaid[l], d.deposit)}${row(confirmation.balanceDue[l], d.balance)}` : row(confirmation.paid[l], d.total)}
 ${row(confirmation.where[l], `${esc(address)}<br><a href="${site.tasting.mapsUrl}" style="color:#3b0a12">${confirmation.directions[l]}</a>`)}
 </table>
 <p style="margin:28px 0 0"><a href="${wa}" style="display:inline-block;background:#3b0a12;color:#ede7dc;padding:14px 22px;font:600 12px/1 Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none">WhatsApp</a>
@@ -81,7 +91,7 @@ ${row(confirmation.where[l], `${esc(address)}<br><a href="${site.tasting.mapsUrl
     `${confirmation.reference[l]}: ${b.id}`,
     `${d.exp?.name}: ${d.when}`,
     `${confirmation.guests[l]}: ${d.guests}`,
-    `${confirmation.paid[l]}: ${d.total}`,
+    ...(d.balance ? [`${confirmation.totalPrice[l]}: ${d.total}`, `${confirmation.depositPaid[l]}: ${d.deposit}`, `${confirmation.balanceDue[l]}: ${d.balance}`] : [`${confirmation.paid[l]}: ${d.total}`]),
     `${confirmation.where[l]}: ${address}`,
     site.tasting.mapsUrl,
     `WhatsApp: ${wa}`,
@@ -101,7 +111,7 @@ function wineryEmail(b: Booking, overbooked: boolean) {
     `${b.id} · ${d.exp?.name}`,
     `${formatDate(b.date, 'hr')} u ${b.time}`,
     `Odraslih: ${b.adults}, djece: ${b.children}`,
-    `Plaćeno: ${formatEur(b.amount_cents / 100, 'hr')} (${b.payment_mode === 'stripe' ? 'Stripe' : 'DEMO'})`,
+    `Ukupno: ${formatEur(b.amount_cents / 100, 'hr')} · polog plaćen: ${formatEur(depositOf(b).deposit / 100, 'hr')} (${b.payment_mode === 'stripe' ? 'Stripe' : 'DEMO'}) · ostatak na degustaciji: ${formatEur(depositOf(b).balance / 100, 'hr')}`,
     '',
     `Gost: ${b.name}`,
     `E-pošta: ${b.email}`,
@@ -140,4 +150,46 @@ export async function finalizeBooking(id: string) {
     ]).then((r) => r.forEach((x) => x.status === 'rejected' && console.error('[email]', x.reason)));
   }
   return booking;
+}
+
+/**
+ * Winter request confirmed by the owner (22 Dec 2026): the guest gets a link to pay the
+ * deposit. Once paid, the usual confirmation email follows from finalizeBooking().
+ */
+export async function sendDepositLink(b: Booking, holdDays: number) {
+  const d = describe(b);
+  const l = d.l;
+  const link = `${siteUrl()}/api/booking/pay?b=${b.id}&t=${b.token}`;
+  const t = {
+    subject: { en: `Your tasting on ${d.when} is confirmed — pay the deposit`, hr: `Vaša degustacija ${d.when} je potvrđena — uplatite polog` },
+    title: { en: 'Your date is confirmed.', hr: 'Vaš termin je potvrđen.' },
+    body: {
+      en: `We have reserved the date you asked for. To secure it, please pay the deposit of ${d.deposit} within ${holdDays} days; the rest (${d.balance ?? '—'}) is paid at the tasting.`,
+      hr: `Rezervirali smo termin koji ste tražili. Da biste ga osigurali, uplatite polog od ${d.deposit} u roku od ${holdDays} dana; ostatak (${d.balance ?? '—'}) plaća se na degustaciji.`,
+    },
+    button: { en: 'Pay the deposit', hr: 'Uplatite polog' },
+  };
+  const html = `<!doctype html><html lang="${l}"><body style="margin:0;background:#ede7dc">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ede7dc"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#f7f4ee">
+<tr><td style="background:#121110;padding:28px 32px;color:#ede7dc;font:24px/1 Georgia,serif;letter-spacing:.2em">VICELIĆ<div style="font:10px/1.8 Helvetica,Arial,sans-serif;letter-spacing:.4em;color:#a39c90;margin-top:6px">DINGAČ · PELJEŠAC</div></td></tr>
+<tr><td style="padding:32px">
+<h1 style="margin:0 0 20px;font:400 30px/1.15 Georgia,serif;color:#121110">${t.title[l]}</h1>
+<p style="margin:0 0 12px;font:15px/1.6 Helvetica,Arial,sans-serif;color:#121110">${esc(fill(copy.greeting[l], { name: b.name }))}</p>
+<p style="margin:0 0 24px;font:15px/1.6 Helvetica,Arial,sans-serif;color:#5c564d">${t.body[l]}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+${row(confirmation.reference[l], `<strong>${b.id}</strong>`)}
+${row(l === 'hr' ? 'Degustacija' : 'Tasting', esc(d.exp?.name ?? b.experience))}
+${row(confirmation.when[l], d.when)}
+${row(confirmation.guests[l], d.guests)}
+${row(confirmation.totalPrice[l], d.total)}
+</table>
+<p style="margin:28px 0 0"><a href="${link}" style="display:inline-block;background:#3b0a12;color:#ede7dc;padding:14px 22px;font:600 12px/1 Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none">${t.button[l]} · ${d.deposit}</a></p>
+<p style="margin:24px 0 0;font:13px/1.6 Helvetica,Arial,sans-serif;color:#5c564d">${confirmation.cancellation[l]}</p>
+<p style="margin:28px 0 0;font:15px/1.6 Georgia,serif;color:#121110">${copy.signoff[l]}<br>${copy.family[l]}</p>
+</td></tr>
+<tr><td style="padding:20px 32px;background:#121110;color:#a39c90;font:12px/1.6 Helvetica,Arial,sans-serif">${site.legalName} · ${esc(address)}<br>${site.phone} · ${site.email}</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = [fill(copy.greeting[l], { name: b.name }), '', t.body[l], '', `${confirmation.reference[l]}: ${b.id}`, `${d.exp?.name}: ${d.when}`, `${confirmation.guests[l]}: ${d.guests}`, '', `${t.button[l]}: ${link}`, '', confirmation.cancellation[l]].join('\n');
+  return sendMail({ to: b.email, subject: t.subject[l], html, text, replyTo: site.email });
 }

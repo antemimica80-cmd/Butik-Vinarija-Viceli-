@@ -18,6 +18,14 @@ export type Rules = {
    * experience whose time overlaps it is full too.
    */
   exclusive?: boolean;
+  /**
+   * Owner, 22 Dec 2026: two separate terraces, so two private groups can be hosted at the same
+   * time, whatever the tasting. Each booking holds one terrace from its start for the tasting's
+   * length plus `prepMinutes` to reset the terrace. With `terraces` set, the taken map counts
+   * BOOKINGS per slot key (not seats) and `exclusive` is ignored.
+   */
+  terraces?: number;
+  prepMinutes?: number;
 };
 
 export type SlotStatus = 'open' | 'full' | 'past' | 'blocked';
@@ -56,6 +64,10 @@ export function dayAvailability(exp: Experience, date: string, ctx: Ctx): Day {
     const start = zonedToUtc(date, time, rules.timezone).getTime();
     if (start < earliest) return { time, status: 'past', remaining: 0 };
     if (ctx.blocked.has(slotKey(exp.slug, date, time))) return { time, status: 'blocked', remaining: 0 };
+    if (rules.terraces) {
+      if (terracesBusy(exp, date, time, ctx) >= rules.terraces) return { time, status: 'full', remaining: 0 };
+      return { time, status: exp.maxGuests >= exp.minGuests ? 'open' : 'full', remaining: exp.maxGuests };
+    }
     const taken = ctx.taken.get(slotKey(exp.slug, date, time, rules.sharedCapacity)) ?? 0;
     if (rules.exclusive && clashes(exp, date, time, ctx)) return { time, status: 'full', remaining: 0 };
     const remaining = Math.max(0, Math.min(capacity - taken, exp.maxGuests));
@@ -65,6 +77,38 @@ export function dayAvailability(exp: Experience, date: string, ctx: Ctx): Day {
   const bookable = slots.filter((s) => s.status !== 'past');
   if (bookable.length === 0) return { date, status: 'closed', slots };
   return { date, status: bookable.some((s) => s.status === 'open') ? 'open' : 'full', slots };
+}
+
+/**
+ * Terraces: the most bookings (any tasting) running at the same moment during this slot's
+ * window [start, start + duration + prep). Bookings are read from the taken map, whose keys
+ * carry experience, date and time, so admin-changed slot times still count correctly.
+ */
+export function terracesBusy(exp: Experience, date: string, time: string, ctx: Ctx) {
+  const { timezone, prepMinutes = 0 } = ctx.rules;
+  const span = (e: Pick<Experience, 'durationMinutes'>) => (e.durationMinutes + prepMinutes) * 60_000;
+  const start = zonedToUtc(date, time, timezone).getTime();
+  const end = start + span(exp);
+  const intervals: [number, number][] = [];
+  for (const [key, n] of ctx.taken) {
+    const [slug, d, t] = key.split('|');
+    if (d !== date || !t || n <= 0) continue;
+    const other = slug === exp.slug ? exp : allExperiences.find((e) => e.slug === slug);
+    if (!other) continue;
+    const s2 = zonedToUtc(date, t, timezone).getTime();
+    const e2 = s2 + span(other);
+    if (s2 < end && start < e2) for (let i = 0; i < n; i++) intervals.push([s2, e2]);
+  }
+  // The peak overlap inside the window is reached at the window start or at some booking's start.
+  const points = [start, ...intervals.map(([a]) => a).filter((a) => a > start && a < end)];
+  return Math.max(0, ...points.map((p) => intervals.filter(([a, b]) => a <= p && p < b).length));
+}
+
+/** Admin-set slot times (per tasting) replace the content times in the bookable (non-request) seasons. */
+export function withSlotOverrides(exp: Experience, overrides: Record<string, string[]>): Experience {
+  const times = overrides[exp.slug];
+  if (!times?.length) return exp;
+  return { ...exp, seasons: exp.seasons.map((s) => (s.onRequestOnly ? s : { ...s, slots: times })) };
 }
 
 /** Exclusive calendar: does any live booking (this or another experience) overlap this slot? */

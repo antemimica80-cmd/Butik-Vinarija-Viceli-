@@ -77,6 +77,14 @@ CREATE TABLE IF NOT EXISTS enquiries (
   payload jsonb NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS deposit_cents integer;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS enquiry_id text;
+ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS booking_id text;
+CREATE TABLE IF NOT EXISTS settings (
+  key text PRIMARY KEY,
+  value jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
 `;
 
 async function createDriver(): Promise<Driver> {

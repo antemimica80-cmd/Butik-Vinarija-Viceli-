@@ -37,17 +37,29 @@ export default async function DemoCheckout({ params, searchParams }: PageProps<'
             <dt className="text-ink-soft">{l(C.guests)}</dt>
             <dd>{d.guests}</dd>
           </div>
+          {d.balance && (
+            <div className="flex justify-between gap-6">
+              <dt className="text-ink-soft">{l(C.totalPrice)}</dt>
+              <dd>{d.total}</dd>
+            </div>
+          )}
           <div className="flex justify-between gap-6 border-t border-basalt/15 pt-4">
-            <dt className="text-ink-soft">{locale === 'hr' ? 'Za platiti' : 'To pay'}</dt>
-            <dd className="text-display-s font-light">{d.total}</dd>
+            <dt className="text-ink-soft">{d.balance ? (locale === 'hr' ? 'Polog za platiti sada' : 'Deposit to pay now') : locale === 'hr' ? 'Za platiti' : 'To pay'}</dt>
+            <dd className="text-display-s font-light">{d.deposit}</dd>
           </div>
+          {d.balance && (
+            <div className="flex justify-between gap-6">
+              <dt className="text-ink-soft">{l(C.balanceDue)}</dt>
+              <dd>{d.balance}</dd>
+            </div>
+          )}
         </dl>
         <p className="mt-6 text-sm text-ink-soft">
           {locale === 'hr'
             ? 'Kad se dodaju Stripe ključevi, ovdje se otvara Stripe Checkout (kartica, Apple Pay, Google Pay). Mjesta su zadržana dok gost plaća.'
             : 'Once Stripe keys are added, Stripe Checkout opens here instead (card, Apple Pay, Google Pay). Seats are held while the guest pays.'}
         </p>
-        <DemoPay locale={locale} id={booking.id} token={booking.token} expiresAt={booking.hold_expires_at} status={booking.status} total={d.total} />
+        <DemoPay locale={locale} id={booking.id} token={booking.token} expiresAt={booking.hold_expires_at} status={booking.status} total={d.deposit} />
       </div>
     </section>
   );

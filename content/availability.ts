@@ -22,4 +22,11 @@ export const availability = {
   sharedCapacity: false,
   /** One shared calendar: every tasting is private and hosted by the owner (15 Dec 2026). */
   exclusive: true,
+  /**
+   * Owner, 22 Dec 2026: two separate terraces — two private tastings can run at the same time,
+   * of either kind. Each one keeps its terrace for the tasting plus 30 minutes to prepare it.
+   * Replaces `exclusive` above.
+   */
+  terraces: 2,
+  prepMinutes: 30,
 };

@@ -144,9 +144,20 @@ export const widget = {
   phoneHint: { en: 'So we can reach you on the day.', hr: 'Kako bismo vas mogli dobiti na dan dolaska.' }, // REVIEW
   notes: { en: 'Notes — dietary needs, occasion', hr: 'Napomena — prehrana, prigoda' }, // REVIEW
   terms: {
-    en: 'I accept the {terms}. Full refund if cancelled 48 hours or more before the tasting.',
-    hr: 'Prihvaćam {terms}. Puni povrat novca za otkaz najkasnije 48 sati prije degustacije.', // REVIEW
+    en: 'I accept the {terms}.',
+    hr: 'Prihvaćam {terms}.', // REVIEW
   },
+  /** Owner, 22 Dec 2026: deposit online, the rest at the tasting; cancellation shown clearly. */
+  deposit: { en: 'Deposit today ({pct} %)', hr: 'Polog danas ({pct} %)' }, // REVIEW
+  balance: { en: 'Remaining, paid at the tasting', hr: 'Ostatak, plaća se na degustaciji' }, // REVIEW
+  confirmPay: { en: 'Confirm & Pay Deposit', hr: 'Potvrdi i plati polog' }, // REVIEW
+  available: { en: 'Available', hr: 'Slobodno' },
+  cancelTitle: { en: 'Cancellation', hr: 'Otkazivanje' },
+  cancelTerms: {
+    en: 'Cancel 48 hours or more before your tasting and we refund your deposit in full. Later cancellations and no-shows: the deposit is not refunded, but we will always try to move you to another day.',
+    hr: 'Otkažete li najkasnije 48 sati prije degustacije, vraćamo cijeli polog. Kod kasnijeg otkaza ili nedolaska polog se ne vraća, ali uvijek ćemo vas pokušati premjestiti na drugi dan.', // REVIEW
+  },
+  experienceLabel: { en: 'Wine experience', hr: 'Vinsko iskustvo' },
   termsLink: { en: 'terms of booking', hr: 'uvjete rezervacije' },
   total: { en: 'Total', hr: 'Ukupno' },
   vat: { en: 'VAT included', hr: 'PDV uključen' },
@@ -170,8 +181,8 @@ export const widget = {
   request: {
     title: { en: 'Winter tastings are by appointment.', hr: 'Zimske degustacije su uz najavu.' }, // REVIEW
     body: {
-      en: 'Tell us the day and the size of your group. We confirm within a day, then send a payment link.',
-      hr: 'Javite nam dan i veličinu grupe. Potvrdit ćemo unutar jednog dana i poslati poveznicu za plaćanje.', // REVIEW
+      en: 'From November to March tastings are on request. Tell us the day and the size of your group: we confirm within a day, then send you a link to pay the 30 % deposit.',
+      hr: 'Od studenoga do ožujka degustacije su na upit. Javite nam dan i veličinu grupe: potvrdit ćemo unutar jednog dana i poslati vam poveznicu za uplatu pologa od 30 %.', // REVIEW
     },
     time: { en: 'Preferred time', hr: 'Željeno vrijeme' },
     submit: { en: 'Send request', hr: 'Pošaljite upit' },
@@ -226,14 +237,17 @@ export const confirmation = {
   when: { en: 'When', hr: 'Kada' },
   guests: { en: 'Guests', hr: 'Gosti' },
   paid: { en: 'Paid', hr: 'Plaćeno' },
+  depositPaid: { en: 'Deposit paid', hr: 'Plaćeni polog' }, // REVIEW
+  balanceDue: { en: 'To pay at the tasting', hr: 'Za platiti na degustaciji' }, // REVIEW
+  totalPrice: { en: 'Total price', hr: 'Ukupna cijena' },
   where: { en: 'Where', hr: 'Gdje' },
   addToCalendar: { en: 'Add to calendar', hr: 'Dodaj u kalendar' },
   directions: { en: 'Directions', hr: 'Upute za dolazak' },
   whatsapp: { en: 'Message us on WhatsApp', hr: 'Pišite nam na WhatsApp' },
   whatsappText: { en: 'Hello, this is about my booking {ref}.', hr: 'Dobar dan, javljam se u vezi rezervacije {ref}.' }, // REVIEW
   cancellation: {
-    en: 'Plans change. Cancel 48 hours or more before your tasting for a full refund — just reply to the confirmation email or message us.',
-    hr: 'Planovi se mijenjaju. Otkažite najkasnije 48 sati prije degustacije za puni povrat — odgovorite na e-poruku s potvrdom ili nam pišite.', // REVIEW
+    en: 'Plans change. Cancel 48 hours or more before your tasting and we refund your deposit in full — just reply to the confirmation email or message us. Later cancellations and no-shows: the deposit is not refunded.',
+    hr: 'Planovi se mijenjaju. Otkažite najkasnije 48 sati prije degustacije i vraćamo cijeli polog — odgovorite na e-poruku s potvrdom ili nam pišite. Kod kasnijeg otkaza ili nedolaska polog se ne vraća.', // REVIEW
   },
   // EN plural forms are chosen in code (adult/adults, child/children); HR uses a count form that needs no plural.
   adultsChildren: { en: '{adults} {adultWord}, {children} {childWord}', hr: 'odraslih: {adults}, djece: {children}' }, // REVIEW
@@ -282,8 +296,8 @@ export const faq: { q: L; a: L }[] = [
   {
     q: { en: 'Cancellation', hr: 'Otkazivanje' }, // REVIEW
     a: {
-      en: 'Cancel 48 hours or more before your tasting and we refund you in full. Later than that, the booking cannot be refunded, but we will always try to move you to another day.',
-      hr: 'Otkažete li najkasnije 48 sati prije degustacije, vraćamo cijeli iznos. Nakon toga povrat nije moguć, ali uvijek ćemo vas pokušati premjestiti na drugi dan.', // REVIEW
+      en: 'When you book you pay a 30 % deposit; the rest is paid at the tasting. Cancel 48 hours or more before your tasting and we refund the deposit in full. Later than that, the deposit cannot be refunded, but we will always try to move you to another day.',
+      hr: 'Pri rezervaciji plaćate polog od 30 %, a ostatak na degustaciji. Otkažete li najkasnije 48 sati prije degustacije, vraćamo cijeli polog. Nakon toga polog se ne vraća, ali uvijek ćemo vas pokušati premjestiti na drugi dan.', // REVIEW
     },
   },
   {

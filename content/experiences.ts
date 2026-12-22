@@ -45,11 +45,11 @@ export const experiences = [
       en: 'Children under 18 come free, with grape juice for them.',
       hr: 'Djeca mlađa od 18 godina ne plaćaju; za njih je sok od grožđa.', // REVIEW
     },
-    depositPercent: 100,
+    depositPercent: 30, // owner, 22 Dec 2026: 30 % deposit by Stripe (to be confirmed)
     languages: ['en', 'hr'],
     seasons: [
-      { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['11:00', '14:00', '17:30', '19:30'], onRequestOnly: false },
-      { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['12:00'], onRequestOnly: true },
+      { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['10:00', '12:00', '14:00', '16:00', '18:00'], onRequestOnly: false }, // owner, 22 Dec 2026
+      { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['10:00', '12:00', '14:00', '16:00', '18:00'], onRequestOnly: true }, // preferred times for a request
     ],
     capacityPerSlot: 30,
     pairings: [
@@ -95,11 +95,11 @@ export const experiences = [
       en: 'Children under 18 come free, with grape juice for them.',
       hr: 'Djeca mlađa od 18 godina ne plaćaju; za njih je sok od grožđa.', // REVIEW
     },
-    depositPercent: 100,
+    depositPercent: 30, // owner, 22 Dec 2026: 30 % deposit by Stripe (to be confirmed)
     languages: ['en', 'hr'],
     seasons: [
-      { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['13:00', '19:00'], onRequestOnly: false },
-      { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['13:00'], onRequestOnly: true },
+      { name: summer, from: '04-01', to: '10-31', days: everyDay, slots: ['11:00', '13:30', '16:00', '18:30'], onRequestOnly: false }, // owner, 22 Dec 2026
+      { name: winter, from: '11-01', to: '03-31', days: everyDay, slots: ['11:00', '13:30', '16:00', '18:30'], onRequestOnly: true }, // preferred times for a request
     ],
     capacityPerSlot: 15,
     pairings: [

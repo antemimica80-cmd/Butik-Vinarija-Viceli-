@@ -22,6 +22,8 @@ const body = z.discriminatedUnion('kind', [
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     time: z.string().max(20).default(''),
     guests: z.number().int().min(1).max(60),
+    adults: z.number().int().min(1).max(60).optional(),
+    children: z.number().int().min(0).max(60).optional(),
     ...base,
   }),
 ]);

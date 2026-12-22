@@ -50,10 +50,11 @@ export const legal: Record<'terms' | 'privacy' | 'cookies' | 'imprint', LegalPag
       { h: { en: '4. Tastings: booking and cancellation', hr: '4. Degustacije: rezervacija i otkazivanje' } },
       {
         ul: [
-          { en: 'A tasting is booked when payment is complete and you receive our confirmation email.', hr: 'Degustacija je rezervirana kad je plaćanje dovršeno i primite našu potvrdu e-poštom.' },
-          { en: 'Cancel 48 hours or more before the start: full refund.', hr: 'Otkaz najkasnije 48 sati prije početka: puni povrat novca.' },
-          { en: 'Cancel less than 48 hours before, or no-show: no refund. We will try to move you to another day.', hr: 'Otkaz manje od 48 sati prije početka ili nedolazak: bez povrata novca. Pokušat ćemo vas premjestiti na drugi dan.' },
-          { en: 'If we must cancel (harvest, force majeure), you choose a new date or a full refund.', hr: 'Ako mi moramo otkazati (berba, viša sila), birate novi termin ili puni povrat novca.' },
+          { en: 'A tasting is booked when the deposit (30 % of the price) is paid and you receive our confirmation email. The rest is paid at the tasting.', hr: 'Degustacija je rezervirana kad je plaćen polog (30 % cijene) i primite našu potvrdu e-poštom. Ostatak se plaća na degustaciji.' },
+          { en: 'From November to March tastings are on request: once we confirm your date, we send you a link to pay the deposit.', hr: 'Od studenoga do ožujka degustacije su na upit: kad potvrdimo termin, šaljemo vam poveznicu za uplatu pologa.' },
+          { en: 'Cancel 48 hours or more before the start: the deposit is refunded in full.', hr: 'Otkaz najkasnije 48 sati prije početka: polog se vraća u cijelosti.' },
+          { en: 'Cancel less than 48 hours before, or no-show: the deposit is not refunded. We will try to move you to another day.', hr: 'Otkaz manje od 48 sati prije početka ili nedolazak: polog se ne vraća. Pokušat ćemo vas premjestiti na drugi dan.' },
+          { en: 'If we must cancel (harvest, force majeure), you choose a new date or a full refund of the deposit.', hr: 'Ako mi moramo otkazati (berba, viša sila), birate novi termin ili puni povrat pologa.' },
           {
             en: 'Tastings are leisure services on a fixed date, so the 14-day right of withdrawal for distance contracts does not apply to them; the cancellation terms above apply instead.',
             hr: 'Degustacije su usluge slobodnog vremena na određeni datum, pa se na njih ne primjenjuje pravo na jednostrani raskid ugovora sklopljenog na daljinu u roku od 14 dana; umjesto toga vrijede gornji uvjeti otkazivanja.',

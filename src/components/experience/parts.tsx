@@ -145,6 +145,7 @@ export function toWidget(e: Experience, locale: Locale): WidgetExperience {
     maxGuests: e.maxGuests,
     durationLabel: duration(e.durationMinutes, locale),
     winterSlots: e.seasons.find((s) => s.onRequestOnly)?.slots ?? [],
+    depositPercent: e.depositPercent,
     tagline: l(e.tagline),
     menu: e.pairings.map((p) => ({ wine: l(p.wine), food: l(p.food) })),
   };

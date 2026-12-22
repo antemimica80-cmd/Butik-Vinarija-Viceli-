@@ -79,7 +79,13 @@ export default async function Booked({ params, searchParams }: PageProps<'/[loca
               [locale === 'hr' ? 'Degustacija' : 'Tasting', d.exp?.name ?? '', false],
               [l(C.when), d.when, false],
               [l(C.guests), d.guests, false],
-              [l(C.paid), d.total, false],
+              ...(d.balance
+                ? [
+                    [l(C.totalPrice), d.total, false],
+                    [l(C.depositPaid), d.deposit, false],
+                    [l(C.balanceDue), d.balance, false],
+                  ]
+                : [[l(C.paid), d.total, false]]),
               [l(C.where), address, false],
             ].map(([k, v, mono]) => (
               <div key={String(k)}>

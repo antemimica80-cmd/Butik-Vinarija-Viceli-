@@ -131,7 +131,7 @@ export default async function TastingPage({ params }: PageProps<'/[locale]/exper
           <h2 id="book-title" className="mt-4 mb-10 max-w-3xl text-display-m font-light">
             {l(P.bookingTitle)}
           </h2>
-          <BookingWidget locale={locale} experiences={[toWidget(e, locale)]} today={todayIn(availability.timezone)} demo={!stripeEnabled()} />
+          <BookingWidget locale={locale} experiences={experiences.map((x) => toWidget(x, locale))} initial={e.slug} today={todayIn(availability.timezone)} demo={!stripeEnabled()} />
           {e.proposalValues && <p className="mt-10 text-xs text-ink-soft">{l(P.proposal)}</p>}
         </div>
       </section>
