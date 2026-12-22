@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { experiencePage as P, faq } from '@content/booking';
 import { experiences } from '@content/experiences';
 import { site } from '@content/site';
-import { experienceQuote, pressCopy } from '@content/press';
+import { experienceQuote, fiftyBest, pressCopy } from '@content/press';
 import type { ImageSlotId } from '@content/image-slots';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
@@ -84,6 +84,31 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
           </h1>
           <p className="gate-in mt-10 max-w-md text-lede text-bone/85">{l(P.heroLede)}</p>
         </div>
+      </section>
+
+      {/* ── The World's 50 Best: 50 Best Discovery (owner, 22 Dec 2026) ── */}
+      <section className="surface-limestone grain border-b border-basalt/10 py-10 md:py-14" aria-labelledby="fiftybest-title">
+        <Reveal className="container-x flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-12">
+          <div className="flex items-start gap-5 md:gap-7">
+            <span aria-hidden className="mt-1 grid size-16 shrink-0 place-items-center rounded-full border border-sun-deep/60 text-center font-mono text-[10px] leading-tight tracking-[0.12em] text-sun-deep uppercase md:size-20 md:text-[11px]">
+              50
+              <br />
+              Best
+            </span>
+            <div>
+              <p className="font-mono text-xs tracking-[0.18em] text-sun-deep uppercase">
+                {fiftyBest.label} · {fiftyBest.source}
+              </p>
+              <h2 id="fiftybest-title" lang={locale === 'hr' ? 'hr' : 'en'} className="mt-3 text-display-s font-light md:text-display-m">
+                {l(fiftyBest.title)}
+              </h2>
+              <p className="mt-2 max-w-2xl text-ink-soft">{l(fiftyBest.text)}</p>
+            </div>
+          </div>
+          <a href={fiftyBest.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost shrink-0 self-start md:self-center">
+            {l(fiftyBest.link)} ↗
+          </a>
+        </Reveal>
       </section>
 
       {/* ── The tastings at a glance: tap one for its page ── */}

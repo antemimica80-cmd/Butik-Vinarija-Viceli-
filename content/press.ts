@@ -138,5 +138,19 @@ export const decanter2015 = {
   ],
 };
 
+/** Owner, 22 Dec 2026: The World's 50 Best (50 Best Discovery) feature, shown near the top of the Wine Experience page. */
+export const fiftyBest = {
+  label: '50 Best Discovery',
+  source: 'The World’s 50 Best',
+  title: { en: 'One of Croatia’s 8 Must‑Try Food Experiences', hr: 'Jedno od 8 gastronomskih iskustava koja treba doživjeti u Hrvatskoj' }, // HR REVIEW
+  text: {
+    en: 'The World’s 50 Best named our wine experience on Dingač among the food experiences not to miss in Croatia.',
+    hr: 'The World’s 50 Best uvrstio je naše vinsko iskustvo na Dingaču među gastronomska iskustva koja u Hrvatskoj ne treba propustiti.', // REVIEW
+  },
+  article: 'Croatia’s under-the-radar food experiences',
+  url: 'https://www.theworlds50best.com/stories/News/croatias-under-the-radar-food-experiences.html',
+  link: { en: 'Read the article', hr: 'Pročitajte članak' },
+};
+
 /** The Boston Globe quote, featured on the Wine Experience page (owner, 21 Dec 2026). */
 export const experienceQuote = pressQuotes.find((q) => q.author === 'Thomas Breathnach')!;
