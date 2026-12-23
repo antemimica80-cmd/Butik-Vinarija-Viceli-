@@ -285,7 +285,7 @@ export const imageSlots = {
     shot: 'Vines and the sea from the tasting terrace (estate photo Dingač Medium) — formerly the Wine Experience hero.',
     light: 'As supplied by the estate.',
     alt: {
-      en: 'Young vines and the open sea seen from the tasting terrace on Dingač.',
+      en: 'Young vines and the open sea seen from the tasting terrace in Dingač.',
       hr: 'Mlada loza i otvoreno more s terase za kušanje na Dingaču.', // REVIEW
     },
     src: '/media/vidikovac-deck.jpg',

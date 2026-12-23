@@ -258,7 +258,7 @@ export const email = {
   guestSubject: { en: 'Your tasting at Vicelić — {when}', hr: 'Vaša degustacija u vinariji Vicelić — {when}' }, // REVIEW
   greeting: { en: 'Dear {name},', hr: 'Poštovani/a {name},' }, // REVIEW
   intro: {
-    en: 'Your tasting on Dingač is booked. We look forward to welcoming you.',
+    en: 'Your tasting in Dingač is booked. We look forward to welcoming you.',
     hr: 'Vaša degustacija na Dingaču je rezervirana. Veselimo se vašem dolasku.', // REVIEW
   },
   ics: { en: 'The calendar invitation is attached.', hr: 'Pozivnica za kalendar je u privitku.' }, // REVIEW

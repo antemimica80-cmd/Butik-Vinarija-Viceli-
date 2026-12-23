@@ -9,7 +9,7 @@ const en = {
     defaultDescription:
       'Certified organic Dingač. A family winery on the Dingač terroir of Pelješac, Croatia — private tastings in the Dingač vineyard, hosted by the winemaker, by appointment.',
   },
-  masterLine: 'Certified organic. Grown on Dingač.',
+  masterLine: 'Certified organic. Grown in Dingač.',
   nav: {
     experience: 'Wine Experience',
     dingac: 'Dingač',

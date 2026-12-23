@@ -41,7 +41,7 @@ export const dingacPage = {
     title: { en: 'Sky, sea, stone.', hr: 'Nebo, more, kamen.' }, // REVIEW
     subtitle: { en: 'We call it triple insolation.', hr: 'Mi to zovemo trostruka insolacija.' }, // owner, Dec 2026; HR REVIEW
     body: {
-      en: 'On Dingač the vine gets three suns: the sun from the sky, the sun thrown back off the sea, and the heat stored in the white stone. It is why the grapes ripen as they do here, and nowhere else quite the same way.',
+      en: 'In Dingač the vine gets three suns: the sun from the sky, the sun thrown back off the sea, and the heat stored in the white stone. It is why the grapes ripen as they do here, and nowhere else quite the same way.',
       hr: 'Na Dingaču loza dobiva tri sunca: sunce s neba, sunce koje se odbija od mora i toplinu pohranjenu u bijelom kamenu. Zato grožđe ovdje sazrijeva onako kako sazrijeva, i nigdje drugdje baš tako.', // REVIEW
     },
   },
@@ -59,7 +59,7 @@ export const dingacPage = {
     },
   },
   /**
-   * Owner, 14 Dec 2026 (change 16): the Austrian cadastre of 1836. All Vicelić vineyards on Dingač lie
+   * Owner, 14 Dec 2026 (change 16): the Austrian cadastre of 1836. All Vicelić vineyards in Dingač lie
    * within the area marked "Dingac Superiore". Speak ONLY of Dingac Superiore — no other positions.
    * The owner's EN/HR texts were not attached; this wording is ours, owner to approve.
    */
@@ -73,7 +73,7 @@ export const dingacPage = {
         hr: 'Godine 1836. geodeti Austrijskog Carstva izmjerili su Pelješac česticu po česticu za zemljišni katastar. Na listu za Pijavičino službenik je preko naše padine rukom upisao dvije riječi: Dingac Superiore.', // REVIEW
       },
       {
-        en: 'Every one of our vineyards on Dingač lies within that area. Already then, its parcels were coloured lilac and drawn with small vine symbols: recorded as vineyard.',
+        en: 'Every one of our vineyards in Dingač lies within that area. Already then, its parcels were coloured lilac and drawn with small vine symbols: recorded as vineyard.',
         hr: 'Svi naši vinogradi na Dingaču nalaze se unutar tog područja. Već su tada njegove čestice obojene ljubičasto i ucrtane malim simbolima vinove loze: upisane kao vinograd.', // REVIEW
       },
       {

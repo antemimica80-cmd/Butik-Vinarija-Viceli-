@@ -144,7 +144,7 @@ export const fiftyBest = {
   source: 'The World’s 50 Best',
   title: { en: 'Croatia’s 8 Must‑Try Food Experiences', hr: '8 gastronomskih iskustava koja ne smijete propustiti u Hrvatskoj' }, // owner, 22 Dec 2026 (19:59)
   text: {
-    en: 'The World’s 50 Best named our wine experience on Dingač among the food experiences not to miss in Croatia.',
+    en: 'The World’s 50 Best named our wine experience in Dingač among the food experiences not to miss in Croatia.',
     hr: 'The World’s 50 Best uvrstio je naše vinsko iskustvo na Dingaču među gastronomska iskustva koja u Hrvatskoj ne treba propustiti.', // REVIEW
   },
   article: 'Croatia’s under-the-radar food experiences',

@@ -61,7 +61,7 @@ export default async function DesignPage({ params }: PageProps<'/[locale]/design
           <h1 className="mt-6 text-display-xl font-light">Stone, sun, silence, weight.</h1>
           <p className="mt-8 max-w-2xl text-lede text-bone/80">
             The palette is taken from the terroir: limestone, basalt, the black-red of Plavac, sun-bleached gold. Dark and light sections
-            alternate like shade and sun on Dingač.
+            alternate like shade and sun in Dingač.
           </p>
         </div>
       </section>
@@ -108,7 +108,7 @@ export default async function DesignPage({ params }: PageProps<'/[locale]/design
           <div className="space-y-12 overflow-hidden">
             <div>
               <p className="label mb-3 text-ink-soft">Display XL · Newsreader 300 (display optical size)</p>
-              <p className="text-display-xl font-light">Certified organic. Grown on Dingač.</p>
+              <p className="text-display-xl font-light">Certified organic. Grown in Dingač.</p>
             </div>
             <div>
               <p className="label mb-3 text-ink-soft">Display L · 300 italic</p>
@@ -125,7 +125,7 @@ export default async function DesignPage({ params }: PageProps<'/[locale]/design
             <div className="max-w-2xl">
               <p className="label mb-3 text-ink-soft">Lede · Hanken Grotesk 400</p>
               <p className="text-lede">
-                On Dingač the vine gets three suns: the sun from the sky, the sun reflected off the sea, and the heat the white stone gives back
+                In Dingač the vine gets three suns: the sun from the sky, the sun reflected off the sea, and the heat the white stone gives back
                 at night.
               </p>
             </div>

@@ -99,7 +99,7 @@ export const home = {
   stone: {
     title: { en: 'Three suns.', hr: 'Tri sunca.' }, // REVIEW
     body: {
-      en: 'On Dingač the vine gets three suns. The first falls from the sky. The second comes back off the sea. The third is the heat the white stone stores all day and gives back to the vines.',
+      en: 'In Dingač the vine gets three suns. The first falls from the sky. The second comes back off the sea. The third is the heat the white stone stores all day and gives back to the vines.',
       hr: 'Na Dingaču loza dobiva tri sunca. Prvo pada s neba. Drugo se vraća s mora. Treće je toplina koju bijeli kamen skuplja cijeli dan i vraća lozi.', // REVIEW
     },
     suns: [

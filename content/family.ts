@@ -11,7 +11,7 @@ export type Beat = ({ claim: ClaimId } | { year: L; title: L; text: L; placehold
 export const familyPage = {
   meta: {
     description: {
-      en: 'The Vicelić family makes something rare on Dingač: organic Plavac Mali, wild yeast, nothing added. The family behind a certified organic Dingač.',
+      en: 'The Vicelić family makes something rare in Dingač: organic Plavac Mali, wild yeast, nothing added. The family behind a certified organic Dingač.',
       hr: 'Obitelj Vicelić stvara nešto rijetko na Dingaču: ekološki plavac mali, divlji kvasci, ništa dodano. Obitelj iza ekološki certificiranog Dingača.', // REVIEW
     },
   },
@@ -86,7 +86,7 @@ export const familyPage = {
         year: { en: 'The 1960s', hr: 'Šezdesete' },
         title: { en: '128 families. 28.2 hectares.', hr: '128 obitelji. 28,2 hektara.' },
         text: {
-          en: 'In the 1960s, 128 winegrowing families worked just 28.2 hectares of vineyards on Dingač.',
+          en: 'In the 1960s, 128 winegrowing families worked just 28.2 hectares of vineyards in Dingač.',
           hr: 'Šezdesetih godina 128 vinogradarskih obitelji obrađivalo je svega 28,2 hektara vinograda na Dingaču.',
         },
       },
@@ -103,7 +103,7 @@ export const familyPage = {
       {
         year: { en: '2008', hr: '2008.' },
         title: { en: 'Mateo comes back', hr: 'Mateo se vraća' }, // REVIEW
-        text: { en: 'Mateo Vicelić replants the old family plots on Dingač and starts making wine again — the fourth generation.', hr: 'Mateo Vicelić ponovno sadi stare obiteljske parcele na Dingaču i opet počinje raditi vino — četvrta generacija.' }, // REVIEW
+        text: { en: 'Mateo Vicelić replants the old family plots in Dingač and starts making wine again — the fourth generation.', hr: 'Mateo Vicelić ponovno sadi stare obiteljske parcele na Dingaču i opet počinje raditi vino — četvrta generacija.' }, // REVIEW
       },
       { claim: 'organic-certified' },
       {
