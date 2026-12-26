@@ -132,7 +132,8 @@ Sve se mijenja u mapi `content/`. Dovoljno je reći Claude Codeu što želiš.
       tunela za stranicu Dingač; video za naslovnicu (12–20 s, do 8 MB).
 - [ ] **Videi za Wine Experience:** izbor verzije i pristanak gostiju koji se vide u videu.
 - [ ] **Hrvatski tekstovi:** jednom pročitati cijelu HR verziju (redovi označeni `// REVIEW` u kodu).
-- [ ] **Preusmjeravanja** sa starih WordPress adresa (vidi točku 3).
+- [x] **Preusmjeravanja** sa starih WordPress adresa: napravljena 26. 12. 2026. u `next.config.ts` (`oldPages`), prema
+      sitemapu i izborniku stare stranice. Još provjeriti popis adresa iz Google Adsa.
 
 Detaljniji, ali stariji popis je u `CONTENT_TODO.md`. Ovaj popis ima prednost.
 

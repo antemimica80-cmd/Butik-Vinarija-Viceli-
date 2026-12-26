@@ -9,11 +9,12 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ArchiveExhibit } from '@/components/family/ArchiveExhibit';
 import { ArrowRight } from '@/components/ui/icons';
 import { alternates } from '@/lib/seo';
+import { seo } from '@content/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/family'>): Promise<Metadata> {
   const { locale } = await params;
   const l = (x: { en: string; hr: string }) => x[locale as Locale];
-  return { title: `${l(F.hero.title)} — ${l(F.hero.eyebrow)}`.replace('. —', ' —'), description: l(F.meta.description), alternates: alternates(locale as Locale, '/family') };
+  return { title: { absolute: l(seo.family.title) }, description: l(seo.family.description), alternates: alternates(locale as Locale, '/family') };
 }
 
 export default async function FamilyPage({ params }: PageProps<'/[locale]/family'>) {

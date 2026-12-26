@@ -12,11 +12,12 @@ import { ImageSlot } from '@/components/ui/ImageSlot';
 import { Reveal } from '@/components/ui/Reveal';
 import { OrganicBadge } from '@/components/ui/OrganicBadge';
 import { alternates } from '@/lib/seo';
+import { seo } from '@content/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/wines'>): Promise<Metadata> {
   const { locale } = await params;
   const l = (x: { en: string; hr: string }) => x[locale as Locale];
-  return { title: l(W.overview.eyebrow), description: l(W.overview.lede), alternates: alternates(locale as Locale, '/wines') };
+  return { title: { absolute: l(seo.wines.title) }, description: l(seo.wines.description), alternates: alternates(locale as Locale, '/wines') };
 }
 
 /** The wines and the shop in one place: every card opens the wine's page, where it can be bought. */

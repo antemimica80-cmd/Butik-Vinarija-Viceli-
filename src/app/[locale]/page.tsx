@@ -16,10 +16,12 @@ import { Carousel } from '@/components/ui/Carousel';
 import type { ImageSlotId } from '@content/image-slots';
 import type { Metadata } from 'next';
 import { absolute, alternates, jsonLd, siteUrl, wineryLd } from '@/lib/seo';
+import { seo } from '@content/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
-  return { alternates: alternates(locale as Locale, '/') };
+  const l = (x: L) => x[locale as Locale];
+  return { title: { absolute: l(seo.home.title) }, description: l(seo.home.description), alternates: alternates(locale as Locale, '/') };
 }
 
 type L = { en: string; hr: string };

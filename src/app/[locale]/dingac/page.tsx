@@ -13,11 +13,12 @@ import { ThreeSuns } from '@/components/signature/ThreeSuns';
 import { alternates } from '@/lib/seo';
 import { mediaUrl } from '@/lib/static';
 import { imageSlots, type ImageSlotId } from '@content/image-slots';
+import { seo } from '@content/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/dingac'>): Promise<Metadata> {
   const { locale } = await params;
   const l = (x: { en: string; hr: string }) => x[locale as Locale];
-  return { title: `Dingač — ${l(D.hero.eyebrow)}`, description: l(D.meta.description), alternates: alternates(locale as Locale, '/dingac') };
+  return { title: { absolute: l(seo.dingac.title) }, description: l(seo.dingac.description), alternates: alternates(locale as Locale, '/dingac') };
 }
 
 /** Claims in the order they appear on the page → footnote numbers. */

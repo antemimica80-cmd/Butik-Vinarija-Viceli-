@@ -17,13 +17,14 @@ import { TradeForm } from '@/components/booking/TradeForm';
 import { Compare, duration, signatureTier } from '@/components/experience/parts';
 import { formatEur } from '@/lib/format';
 import { absolute, alternates, jsonLd, siteUrl } from '@/lib/seo';
+import { seo } from '@content/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/experience'>): Promise<Metadata> {
   const { locale } = await params;
   const l = (x: { en: string; hr: string }) => x[locale as Locale];
   return {
-    title: l(P.title),
-    description: l(P.heroLede),
+    title: { absolute: l(seo.experience.title) },
+    description: l(seo.experience.description),
     alternates: alternates(locale as Locale, '/experience'),
   };
 }

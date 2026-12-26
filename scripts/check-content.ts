@@ -9,6 +9,7 @@ import { wines } from '../content/wines';
 import { experiences } from '../content/experiences';
 import { bottlePrice, initialStock } from '../content/products';
 import { zones } from '../content/shipping';
+import { experienceSeo, seo, wineSeo } from '../content/seo';
 import { experienceSchema, historyClaimSchema, imageSlotSchema, wineSchema } from '../src/lib/content-schema';
 
 let failed = false;
@@ -49,6 +50,16 @@ for (const w of wines) {
 }
 for (const z of zones) if (z.rate < 0 || z.maxBottles < 1) fail(`shipping zone ${z.id}: bad rate or maxBottles`);
 console.log('✓ products & shipping');
+
+// Google titles and descriptions: every wine and tasting has one, and none is too long to be shown.
+for (const w of wines) if (!wineSeo[w.slug]) fail(`seo: no title for wine ${w.slug}`);
+for (const e of experiences) if (!experienceSeo[e.slug]) fail(`seo: no title for experience ${e.slug}`);
+for (const [id, s] of Object.entries({ ...seo, ...experienceSeo, ...wineSeo }))
+  for (const lang of ['en', 'hr'] as const) {
+    if (s.title[lang].length > 65) fail(`seo.${id}.title.${lang}: ${s.title[lang].length} characters, max 65`);
+    if (s.description[lang].length > 160) fail(`seo.${id}.description.${lang}: ${s.description[lang].length} characters, max 160`);
+  }
+console.log('✓ seo');
 
 const unverified = Object.entries(historyClaims).filter(([, c]) => !c.verified).map(([id]) => id);
 if (unverified.length) console.log(`  ${unverified.length} history claims are unverified: ${unverified.join(', ')}`);

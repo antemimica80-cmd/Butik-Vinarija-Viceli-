@@ -11,11 +11,12 @@ import { ContactLinks } from '@/components/ui/ContactLinks';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowRight, WhatsAppIcon } from '@/components/ui/icons';
 import { alternates, jsonLd, wineryLd } from '@/lib/seo';
+import { seo } from '@content/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/visit'>): Promise<Metadata> {
   const { locale } = await params;
   const l = (x: { en: string; hr: string }) => x[locale as Locale];
-  return { title: l(V.eyebrow), description: l(V.meta.description), alternates: alternates(locale as Locale, '/visit') };
+  return { title: { absolute: l(seo.visit.title) }, description: l(seo.visit.description), alternates: alternates(locale as Locale, '/visit') };
 }
 
 export default async function VisitPage({ params }: PageProps<'/[locale]/visit'>) {

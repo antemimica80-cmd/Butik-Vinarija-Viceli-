@@ -19,6 +19,7 @@ import { productLd } from '@/lib/shop/ld';
 import { accolades, decanter2015, featuredRecognition, pressCopy, pressQuotes } from '@content/press';
 import { ArticleViewer } from '@/components/ui/ArticleViewer';
 import { mediaUrl } from '@/lib/static';
+import { wineSeo } from '@content/seo';
 
 export const dynamicParams = false;
 
@@ -34,8 +35,8 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/wines/[s
   const l = (x: { en: string; hr: string }) => x[locale as Locale];
   if (!w) return { title: p.name, description: l(p.summary), alternates: alternates(locale as Locale, { pathname: '/wines/[slug]', params: { slug } }) };
   return {
-    title: `${w.name} — ${l(W.dossier)}`,
-    description: `${l(w.summary)} ${l(w.tasting)}`,
+    title: { absolute: l(wineSeo[slug].title) },
+    description: l(wineSeo[slug].description),
     alternates: alternates(locale as Locale, { pathname: '/wines/[slug]', params: { slug } }),
   };
 }

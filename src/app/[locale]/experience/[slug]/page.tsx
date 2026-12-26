@@ -19,6 +19,7 @@ import { absolute, alternates, jsonLd, siteUrl } from '@/lib/seo';
 import { formatEur } from '@/lib/format';
 import { mediaUrl } from '@/lib/static';
 import { site } from '@content/site';
+import { experienceSeo } from '@content/seo';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => experiences.map((e) => ({ locale, slug: e.slug })));
@@ -30,8 +31,8 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/experien
   if (!e) return {};
   const l = (x: { en: string; hr: string }) => x[locale as Locale];
   return {
-    title: e.name,
-    description: `${l(e.tagline)} ${l(e.description)}`,
+    title: { absolute: l(experienceSeo[slug].title) },
+    description: l(experienceSeo[slug].description),
     alternates: alternates(locale as Locale, { pathname: '/experience/[slug]', params: { slug } }),
   };
 }

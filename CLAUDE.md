@@ -11,6 +11,7 @@ Start with `PREDAJA.md`: it covers the handover, what is still open, and the lau
 - **All copy and data are in `content/*.ts`.** Never hard-code text in components.
   - Every text has `{ en, hr }`.
   - The zod schemas in `src/lib/content-schema.ts` validate content on build.
+- Google titles and descriptions: `content/seo.ts` (title up to 65 characters, description up to 160; checked on build).
 - Images are named slots in `content/image-slots.ts`; the files are in `public/media/`.
   - Rule (owner): use photos as originals. Never colour-edit them; only resize or crop for the web.
 - Booking engine: `src/lib/booking/`.
@@ -50,5 +51,5 @@ npx tsx scripts/check-content.ts
   - Settings: Node 22, build `npm run build`, start `npm start`.
   - Vercel also works without code changes; it is the fallback.
 - Keep the domain's MX records unchanged: the estate's email depends on them.
-- When replacing the old WordPress site, add a 301 redirect in `next.config.ts` (`redirects()`) for every old URL, especially Google Ads landing pages. After the DNS switch, check that each of them returns 200.
+- 301 redirects from the old WordPress URLs are in `next.config.ts` (`oldPages`). Add any missing Google Ads landing pages before the switch. After the DNS switch, check that each of them returns 200.
 - `scripts/build-static.mjs` and `.github/workflows/pages.yml` only build the static design preview on GitHub Pages. That preview is not needed in production.
